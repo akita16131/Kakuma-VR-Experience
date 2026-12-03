@@ -444,7 +444,7 @@ function WeldReport({ attempt, cfg, result }: { attempt: AttemptRecord; cfg: Wel
       <div class="report-grid">
         <Card>
           <h3>{t('report.params')}</h3>
-          <table class="params">
+          <div class="tscroll"><table class="params">
             <thead>
               <tr>
                 <th>{t('report.param')}</th>
@@ -473,7 +473,7 @@ function WeldReport({ attempt, cfg, result }: { attempt: AttemptRecord; cfg: Wel
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <p class="muted">{t('report.events', { strikes: result.strikes, breaks: result.breaks, sticks: result.sticks, out: result.strikesOutside })}</p>
         </Card>
         <Card>

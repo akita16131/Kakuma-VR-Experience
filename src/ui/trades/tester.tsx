@@ -200,7 +200,7 @@ function TesterReport({ attempt, result }: { attempt: AttemptRecord; cfg: Tester
       </Card>
       <Card>
         <h3>{t('iso.readings')}</h3>
-        <table class="params" dir="ltr">
+        <div class="tscroll"><table class="params" dir="ltr">
           <thead>
             <tr>
               <th>s</th>
@@ -219,7 +219,7 @@ function TesterReport({ attempt, result }: { attempt: AttemptRecord; cfg: Tester
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         {result.warnings.length > 0 && <p class="muted">{t('iso.warnings', { n: result.warnings.length })}</p>}
       </Card>
     </div>

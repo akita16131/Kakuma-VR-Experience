@@ -279,7 +279,7 @@ function TorqueReport({ attempt, result, cfg }: { attempt: AttemptRecord; cfg: T
       <div class="report-grid">
         <Card>
           <h3>{t('report.params')}</h3>
-          <table class="params">
+          <div class="tscroll"><table class="params">
             <tbody>
               {(['accuracy', 'sequence', 'smoothness', 'angle'] as const).map((k) =>
                 result.scores[k] === null ? null : (
@@ -292,9 +292,9 @@ function TorqueReport({ attempt, result, cfg }: { attempt: AttemptRecord; cfg: T
                 ),
               )}
             </tbody>
-          </table>
+          </table></div>
           <h4>{t('tq.bolts')}</h4>
-          <table class="params" dir="ltr">
+          <div class="tscroll"><table class="params" dir="ltr">
             <thead>
               <tr>
                 <th>{t('tq.passH')}</th>
@@ -326,7 +326,7 @@ function TorqueReport({ attempt, result, cfg }: { attempt: AttemptRecord; cfg: T
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Card>
         <Card>
           <h3>

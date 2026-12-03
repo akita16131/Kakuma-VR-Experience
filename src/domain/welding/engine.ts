@@ -509,13 +509,14 @@ export function topFix(r: WeldResult, c: WeldConfig): TopFix {
       if (p.n && p.score < 85) add(k + 'spread', W[k] * (100 - p.score) * 0.7, { key: `fix.${k}.spread`, param: k, dir: 'ok', value: p.std, band: { lo: p.lo, hi: p.hi } });
       continue;
     }
-    add(k + p.tendency, W[k] * (100 - p.score), { key: `fix.${k}.${p.tendency}`, param: k, dir: p.tendency, value: p.mean, band: { lo: p.lo, hi: p.hi } });
+    // a sideways drift is reported as a distance ("drifted 5 mm to one side"), not a signed offset
+    add(k + p.tendency, W[k] * (100 - p.score), { key: `fix.${k}.${p.tendency}`, param: k, dir: p.tendency, value: k === 'position' ? Math.abs(p.mean) : p.mean, band: { lo: p.lo, hi: p.hi } });
   }
   for (const d of r.defects) {
     const cs = d.cause;
     const len = Math.max(2, d.posEnd - d.posStart);
     const key = cs.param === 'polarity' || cs.param === 'storage' || cs.param === 'strikePosition' ? `fix.${cs.param}` : `fix.${cs.param}.${cs.dir === 'wrong' ? 'high' : cs.dir}`;
-    add(cs.param + cs.dir, len * 0.6 + (cs.param === 'polarity' || cs.param === 'storage' ? 30 : 0), { key, param: cs.param, dir: cs.dir, value: cs.value, band: cs.band });
+    add(cs.param + cs.dir, len * 0.6 + (cs.param === 'polarity' || cs.param === 'storage' ? 30 : 0), { key, param: cs.param, dir: cs.dir, value: cs.param === 'position' && cs.value !== undefined ? Math.abs(cs.value) : cs.value, band: cs.band });
   }
   if (r.breaks) add('breaks', r.penalties.arcBreaks * 2.5, { key: 'fix.arcBreaks', param: 'arcBreaks', dir: 'high', value: r.breaks });
   if (r.sticks) add('sticks', r.penalties.sticks * 2.5, { key: 'fix.sticks', param: 'sticks', dir: 'high', value: r.sticks });

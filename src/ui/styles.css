@@ -1172,3 +1172,8 @@ td {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+/* wide data tables scroll sideways on a phone instead of cutting off a column */
+.tscroll {
+  overflow-x: auto;
+  max-width: 100%;
+}

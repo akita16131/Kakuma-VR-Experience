@@ -1,11 +1,18 @@
 {
- "_meta": {
-  "lang": "tuv",
-  "name": "Ŋaturkana",
-  "dir": "ltr",
-  "needs_review": true,
-  "translator": "placeholder (stage 9)",
-  "reviewed_keys": []
- },
- "strings": {}
+  "_meta": {
+    "lang": "tuv",
+    "name": "Ŋaturkana",
+    "dir": "ltr",
+    "needs_review": true,
+    "translator": "DRAFT ONLY: a few words, low confidence. Everything else is shown in English.",
+    "notes": "Turkana was not machine-translated: no translation source was reliable enough for safety instructions, and an invented translation would be worse than English. Only the word for good (ejok) is used. A Turkana-speaking trainer at Kakuma should translate the strings in en.json, starting with the prompt.*, prompt.tq.*, prompt.iso.*, fix.*, tfix.* and ifix.* keys that learners read while working.",
+    "reviewed_keys": []
+  },
+  "strings": {
+    "common.ok": "Ejok",
+    "status.ok": "EJOK",
+    "demo.good": "Ejok",
+    "verdict.good": "Ejok",
+    "tverdict.good": "Ejok"
+  }
 }
