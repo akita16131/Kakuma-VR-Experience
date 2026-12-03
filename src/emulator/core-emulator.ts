@@ -167,11 +167,13 @@ export class CoreEmulator {
 }
 
 /** Run a scripted pilot to completion and return every delivered chunk (for tests and golden files). */
-export function recordSession(pilot: Pilot, cfg?: SensorConfig, link?: LinkConfig, durationMs?: number) {
+export function recordSession(pilot: Pilot, cfg?: SensorConfig, link?: LinkConfig, durationMs?: number, commands: { atMs: number; bytes: Uint8Array }[] = []) {
   const emu = new CoreEmulator(pilot, cfg ?? defaultSensorConfig(), link ?? defaultLink());
   const chunks: Delivery[] = [];
+  const pending = [...commands].sort((a, b) => a.atMs - b.atMs);
   const end = () => durationMs ?? pilot.durationMs ?? 10000;
   for (let t = 0; t < end() && t < 600_000; t += 100) {
+    while (pending.length && pending[0].atMs <= t) emu.write(pending.shift()!.bytes);
     emu.runUntil(t + 100);
     chunks.push(...emu.take(emu.nowMs));
   }

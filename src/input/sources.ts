@@ -6,6 +6,7 @@ import { BLE_CMD_UUID, BLE_DATA_UUID, BLE_NAME_PREFIX, BLE_SERVICE_UUID } from '
 import { CoreEmulator, defaultLink, type LinkConfig } from '../emulator/core-emulator';
 import { defaultSensorConfig, type Pilot, type PhysicalState, type SensorConfig } from '../emulator/types';
 import type { Prefs } from '../emulator/firmware';
+import { qslerp } from '../math/quat';
 import { FrameSource, type RecordedChunk } from './types';
 
 const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -164,14 +165,33 @@ export class OffsetPilot implements Pilot {
   }
 }
 
-/** A pilot whose inner pilot can be swapped while the emulated core keeps running. */
+/**
+ * A pilot whose inner pilot can be swapped while the emulated core keeps running. A person does
+ * not teleport a tool: the switch blends from the old pose to the new pilot's first pose over
+ * `blendMs` (an instant 45° jump would saturate the ±500 dps gyro and upset the attitude filter).
+ */
 export class SwitchablePilot implements Pilot {
-  constructor(public cur: Pilot) {}
+  private from: PhysicalState | null = null;
+  private t0 = 0;
+  constructor(
+    public cur: Pilot,
+    public blendMs = 1800,
+  ) {}
   get station() {
     return this.cur.station;
   }
-  state(t: number) {
-    return this.cur.state(t);
+  switchTo(next: Pilot, nowMs: number, lastState: PhysicalState) {
+    this.from = lastState;
+    this.t0 = nowMs;
+    this.cur = next;
+  }
+  state(t: number): PhysicalState {
+    const s = this.cur.state(t);
+    if (!this.from || t >= this.t0 + this.blendMs) return s;
+    const u = Math.max(0, (t - this.t0) / this.blendMs);
+    const k = u * u * (3 - 2 * u);
+    const f = this.from;
+    return { ...s, p: [f.p[0] + (s.p[0] - f.p[0]) * k, f.p[1] + (s.p[1] - f.p[1]) * k, f.p[2] + (s.p[2] - f.p[2]) * k], q: qslerp(f.q, s.q, k) };
   }
   update(fb: { tMs: number; haptic: boolean }) {
     this.cur.update?.(fb);
@@ -204,9 +224,11 @@ export class EmulatorSource extends FrameSource {
     this.deviceName = 'KAKUMA-CORE-EMU1';
   }
 
-  /** Replace what the simulated learner is doing, from now on. */
+  /** Replace what the simulated learner is doing: they pick the tool up (blend), then start. */
   setPilot(p: Pilot) {
-    this.pilot.cur = new OffsetPilot(p, this.emu.nowMs);
+    const now = this.emu.nowMs;
+    const last = this.pilot.state(now);
+    this.pilot.switchTo(new OffsetPilot(p, now + this.pilot.blendMs), now, last);
   }
   get emuMs() {
     return this.emu.nowMs;

@@ -108,6 +108,7 @@ export interface WeldResult {
 }
 
 const SETTLE_MS = 400; // ignore the first 0.4 s after each strike when scoring
+const RULE_SETTLE_MS = 1500;
 
 export class WeldingEngine {
   readonly trade = 'welding' as const;
@@ -133,6 +134,8 @@ export class WeldingEngine {
   private litMs = 0;
   private startPos = 0;
   private startLat = 0;
+  private jointSlope: number | null = null;
+  private axisPts: [number, number][] = [];
   private touchPos = 0;
   private touchLat = 0;
   private maxPos = 0;
@@ -180,22 +183,39 @@ export class WeldingEngine {
       this.lastGapT = m.t;
     } else if (m.t - this.lastGapT <= 200) gap = this.lastGap;
 
-    // weave: lateral oscillation about its 1.5 s mean
-    this.latHist.push({ t: m.t, lat: m.lat - this.startLat });
-    while (this.latHist.length > 2 && this.latHist[0].t < m.t - 1500) this.latHist.shift();
-    const latMean = this.latHist.reduce((s, h) => s + h.lat, 0) / this.latHist.length;
-    let maxDev = 0;
-    for (const h of this.latHist) maxDev = Math.max(maxDev, Math.abs(h.lat - latMean));
-    const weave = maxDev;
-
     // the core cannot see the joint, only its own motion: position and lateral offset are measured
     // from the first strike (dead-reckoning through the lift from touch-off is unreliable while
     // the flow sensor is closer than 80 mm)
     const pos = m.pos - this.startPos;
-    const latRel = m.lat - this.startLat;
-    this.posHist.push({ t: m.t, pos: m.pos });
+    // lateral offset relative to the joint direction learned over the first 30 mm (D20):
+    // least-squares slope, clamped to ±6° (more than that is real off-line welding, not axis error);
+    // not used for the cursor, whose lateral position is exact
+    if (this.strikes > 0 && this.jointSlope === null && this.cfg.strikeMode === 'contact') {
+      if (this.state === 'lit' && pos >= 0) this.axisPts.push([pos, m.lat - this.startLat]);
+      if (pos >= 30 && this.axisPts.length > 10) {
+        let sxy = 0,
+          sxx = 0;
+        for (const [x, y] of this.axisPts) {
+          sxy += x * y;
+          sxx += x * x;
+        }
+        this.jointSlope = Math.max(-0.1, Math.min(0.1, sxx > 0 ? sxy / sxx : 0));
+      }
+    }
+    const latRel = m.lat - this.startLat - (this.jointSlope ?? 0) * Math.max(0, pos);
+    if (this.state === 'lit') this.posHist.push({ t: m.t, pos: m.pos });
     while (this.posHist.length > 3 && this.posHist[0].t < m.t - 6000) this.posHist.shift();
     const speedSlow = this.posHist.length > 3 && m.t - this.posHist[0].t > 2000 ? slope(this.posHist) : m.speed;
+
+    // weave: lateral oscillation about its 1.5 s mean
+    this.latHist.push({ t: m.t, lat: latRel });
+    while (this.latHist.length > 2 && this.latHist[0].t < m.t - 1500) this.latHist.shift();
+    const latMean = this.latHist.reduce((s, h) => s + h.lat, 0) / this.latHist.length;
+    let varSum = 0;
+    for (const h of this.latHist) varSum += (h.lat - latMean) ** 2;
+    // weave amplitude from the RMS deviation (a sine of amplitude A has RMS A/√2): robust to spikes
+    const weave = Math.SQRT2 * Math.sqrt(varSum / this.latHist.length);
+
     let arc = NaN;
     let current = 0;
     const st = this.state;
@@ -295,7 +315,8 @@ export class WeldingEngine {
         const shapeS = beadShape(c.std, c.setup, arcS, speedSlow, weave);
         const s: LitSample = { t: m.t, pos, lat: latRel, arc: arcS, current: curS, speed: speedSlow, work: workS, travel: travS, width: shapeS.width, weave };
         const ctx = { polarityOk: this.polOk };
-        for (const k of Object.keys(RULES) as (keyof typeof RULES)[]) this.defects.push(k, s, RULES[k](s, c, ctx));
+        // defect rules wait 1.5 s after each strike: the welder is establishing the pool
+        if (m.t - this.litSince >= RULE_SETTLE_MS) for (const k of Object.keys(RULES) as (keyof typeof RULES)[]) this.defects.push(k, s, RULES[k](s, c, ctx));
         this.defects.tick(m.t);
       }
     } else {
@@ -308,6 +329,7 @@ export class WeldingEngine {
   }
 
   private strike(m: WeldMeasure, pos: number) {
+    this.posHist = [];
     this.state = 'lit';
     this.strikes++;
     this.litSince = m.t;

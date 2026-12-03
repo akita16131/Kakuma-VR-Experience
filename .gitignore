@@ -8,3 +8,4 @@ playwright-report/
 firmware/build/
 *.log
 .DS_Store
+size-report.json

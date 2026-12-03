@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => ({
     sourcemap: false,
     assetsInlineLimit: 0,
     modulePreload: { polyfill: false },
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
         // short, flat names: LittleFS paths are limited to 31 characters

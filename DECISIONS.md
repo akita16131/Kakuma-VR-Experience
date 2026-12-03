@@ -124,3 +124,16 @@ and are teaching values (verified=false).
 **D19. Golden sessions are committed byte recordings.** `tests/golden/fixtures/*.kkr.gz` hold the
 raw chunks of scripted emulator sessions (≈50 kB each). Replaying committed bytes means a change in
 the emulator does not silently move the goalposts; re-record deliberately with `RECORD_GOLDEN=1`.
+
+**D20. The joint direction is learned from the first 20 mm of each weld.** Without travel
+calibration the app assumes the core's −X is the welding direction; with a combined travel and side
+tilt the true direction is a few degrees off, which showed as ~5 % lateral drift (7 mm over 146 mm)
+in emulated runs. The joint is straight and the learner strikes on it, so the engine takes the
+direction of the first 20 mm as the joint line and measures lateral offset against it. Weave is
+estimated as √2 × the RMS lateral deviation over 1.5 s (robust to single noisy ticks), and defect
+rules wait 1.5 s after each strike while the pool is established.
+
+**D21. The emulated learner picks the tool up.** Switching scripted pilots blends pose over 1.8 s.
+An instantaneous 45° jump saturates the emulated ±500 dps gyro; the firmware's Madgwick filter then
+recovers at its β-limited ~4.6°/s, which corrupted the first seconds of a weld (same behaviour the
+real core would show if knocked hard, so it is a faithful effect, but not what a person does).
