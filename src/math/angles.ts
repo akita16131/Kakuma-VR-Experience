@@ -57,7 +57,8 @@ export function quatFromTilt(travelDeg: number, sideDeg: number, yawDeg = 0): Q 
   const ub: V3 = [u[0] / n, u[1] / n, u[2] / n];
   // minimal rotation taking body vector ub onto world z
   const axis: V3 = [ub[1], -ub[0], 0]; // ub × z
-  const ang = Math.acos(Math.max(-1, Math.min(1, ub[2])));
+  // atan2 keeps precision for tiny tilts, where acos(≈1) rounds to 0
+  const ang = Math.atan2(Math.hypot(ub[0], ub[1]), ub[2]);
   const qmin = qaxis(axis, ang);
   return qnorm(qmul(qaxis([0, 0, 1], yawDeg * DEG), qmin));
 }

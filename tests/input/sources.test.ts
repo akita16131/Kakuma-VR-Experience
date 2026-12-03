@@ -28,7 +28,11 @@ describe('EmulatorSource → ReplaySource', () => {
     const replayed: CoreFrame[] = [];
     rep.onFrame((f) => replayed.push(f));
     rep.drain();
-    expect(replayed.map((f) => f.seq)).toEqual(live.slice(live.length - replayed.length).map((f) => f.seq));
+    // compare complete A+B ticks (the replay also flushes a final A still waiting for its B)
+    const full = (a: CoreFrame[]) => a.filter((f) => f.hasA && f.hasB).map((f) => f.seq);
+    const r = full(replayed);
+    expect(r.length).toBeGreaterThan(100);
+    expect(full(live).slice(-r.length)).toEqual(r);
     expect(await rep.send({ c: 'Z' })).toBe(false);
   });
 });
