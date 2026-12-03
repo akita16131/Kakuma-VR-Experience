@@ -84,8 +84,8 @@ describe('torque engine', () => {
   it('over-torque, under-torque and wrong order are each reported with bolt and value', () => {
     const cfg = makeTorqueConfig('lc-alloy', { passFractions: [1] });
     const e = new TorqueEngine(cfg);
-    let t = pull(e, 0, 1, cfg.targetNm * 1.3);
-    t = pull(e, t, 5, cfg.targetNm * 0.7);
+    const t = pull(e, 0, 1, cfg.targetNm * 1.3);
+    pull(e, t, 5, cfg.targetNm * 0.7);
     const r = e.finish();
     expect(r.issues.find((i) => i.kind === 'overTorque')).toMatchObject({ bolt: 1 });
     expect(r.issues.find((i) => i.kind === 'underTorque')).toMatchObject({ bolt: 5 });
