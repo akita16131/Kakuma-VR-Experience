@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "trade": "torque",
+  "about": "Wheel-nut tightening jobs. 'realNm' is the vehicle specification with its source; the trainer's 20 kg load cell on a 0.195 m arm reads at most about 38 N·m, so each job also has a trainer target ('trainerNm') scaled down from the real value. The technique (sequence, two passes, smooth pull, stop at the click) is the same at either scale. Instructors can edit every value.",
+  "sources": {
+    "toyota-lc-2004": { "title": "Toyota Land Cruiser 2004 (US) owner's manual, tire changing: tighten wheel nuts to 131 N·m", "url": "https://www.manualowl.com/am/Toyota/2004-Land%20Cruiser/Manual/5430?page=260", "note": "Owner's manual page found during development." },
+    "lc79-secondary": { "title": "70 Series Store: recommended 79 series wheel nut torque (secondary source quoting Toyota)", "url": "https://jp.70seriesstore.com/blogs/information/recommended-79-series-wheel-nut-torque", "note": "209 N·m steel wheels, 131 N·m alloy; not read from a Toyota document." },
+    "hilux-secondary": { "title": "Tyre retailer and parts listings for Toyota Hilux (conflicting: 131 N·m and 152 N·m)", "url": "https://puretyre.co.uk/torque-settings-for-toyota-Hilux-05-16-205/80R16", "note": "Conflicting secondary figures; check the vehicle's manual." },
+    "teaching": { "title": "Common workshop practice", "url": "", "note": "Star (criss-cross) sequence; two passes; final pull slow and steady; stop at the click." },
+    "model": { "title": "Kakuma trainer model", "url": "", "note": "Trainer scaling and scoring tolerances." }
+  },
+  "trainerMaxNm": { "value": 38, "source": "model", "verified": true, "note": "20 kg load cell × 9.81 × 0.195 m arm (build pack torque housing and firmware default arm)." },
+  "sequence5": { "value": [1, 3, 5, 2, 4], "source": "teaching", "verified": false, "note": "Star pattern for five studs on the build-pack hub (bolts numbered B1–B5 anticlockwise)." },
+  "tolerancePct": { "value": 6, "source": "model", "verified": false, "note": "±6 % of target counts as on target (typical click-wrench accuracy is ±4 %, plus reading noise)." },
+  "finalApproach": { "maxRateFracPerS": 0.6, "source": "teaching", "verified": false, "note": "In the last 20 % before the click, torque should rise at no more than 60 % of target per second (a slow, steady pull)." },
+  "jobs": [
+    { "id": "lc79-steel", "labelKey": "job.lc79steel", "realNm": { "value": 209, "source": "lc79-secondary", "verified": false }, "scale": 0.125, "passes": [0.5, 1.0] },
+    { "id": "lc-alloy", "labelKey": "job.lcAlloy", "realNm": { "value": 131, "source": "toyota-lc-2004", "verified": true }, "scale": 0.2, "passes": [0.5, 1.0] },
+    { "id": "hilux", "labelKey": "job.hilux", "realNm": { "value": 131, "source": "hilux-secondary", "verified": false }, "scale": 0.2, "passes": [0.5, 1.0] },
+    { "id": "angle", "labelKey": "job.angle", "realNm": { "value": 60, "source": "teaching", "verified": false }, "scale": 0.4, "passes": [1.0], "angleDeg": { "value": 90, "source": "teaching", "verified": false, "note": "Torque-plus-angle practice (as used for some cylinder-head and hub bolts): torque, then turn a further 90°. Generic training job, not a vehicle specification." } }
+  ]
+}

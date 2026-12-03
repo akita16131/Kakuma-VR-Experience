@@ -87,6 +87,11 @@ little-endian.
 | `S` | u8 mask | flow sign: bit0 inverts X, bit1 inverts Y; saves `fsx`, `fsy` |
 | `H` | u16 ms | buzz the vibration motor, 10–2000 ms |
 
+**One command at a time.** The firmware stores a single pending command (`pendingCmd`), consumed
+once per `loop()` iteration (about every 1 ms, but up to ~2 s while a blocking command such as `Z`,
+`T` or `C` runs). A second write that arrives first overwrites the first. The app therefore queues
+commands and sends them at least 60 ms apart (DECISIONS D22).
+
 The same letters are accepted on USB serial as text lines (`"C 5.0"`, `"Q 25"`, `"k 150"`, `"H 200"`, `"S 1"`).
 
 The Wi-Fi addition adds **serial-only** `W <password>` (set the access-point password, 8–63

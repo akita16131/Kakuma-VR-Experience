@@ -137,3 +137,12 @@ rules wait 1.5 s after each strike while the pool is established.
 An instantaneous 45° jump saturates the emulated ±500 dps gyro; the firmware's Madgwick filter then
 recovers at its β-limited ~4.6°/s, which corrupted the first seconds of a weld (same behaviour the
 real core would show if knocked hard, so it is a faithful effect, but not what a person does).
+
+**D22. Commands are queued and spaced 60 ms apart.** The firmware keeps one pending-command slot
+(`volatile char pendingCmd`): `CmdCb::onWrite` overwrites it and `loop()` consumes it once per
+iteration. Found in the emulator when the torque exercise sent `Q` (click target) and `M` (zero the
+angle) back to back: `M` replaced `Q`, the core never learned the target and never clicked. The
+real core behaves the same way. Fixed spacing is not enough: `setup()` and the blocking commands
+(`Z` ≈ 2 s, `T` ≈ 1 s, `C` ≈ 2 s at the HX711's 10 Hz) stall the loop, so two spaced writes can
+still land in one stall. Every transport therefore sends through a queue that, after each command,
+waits until two new packets have arrived (proof that `loop()` ran again; 3 s timeout) and ≥ 60 ms.

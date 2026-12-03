@@ -25,6 +25,8 @@ export interface ExerciseEngine<M, L, R extends BaseResult> {
   finish(): R;
   /** true once the exercise has reached its natural end (rod finished, sequence complete) */
   done(): boolean;
+  /** commands the engine wants sent to the core now (e.g. a new click target for the next pass) */
+  commands?(): Command[];
 }
 
 /** Device-specific app-side calibration (kept per core in IndexedDB). */
@@ -52,6 +54,8 @@ export interface ExerciseDefinition<C = unknown, M = unknown, L = unknown, R ext
   startCommands?(cfg: C): Command[];
   /** scripted emulator learners for demos */
   demoPilot?(cfg: C, profile: DemoProfile, seed: number): Pilot;
+  /** on-screen actions the scripted learner takes (ms after the start), e.g. "declare dead" */
+  demoScript?(cfg: C, profile: DemoProfile, pilot: Pilot): { atMs: number; action: string }[];
   demoProfiles?: DemoProfile[];
   /** config is JSON-serialisable; this rebuilds derived fields after loading */
   revive?(cfg: C): C;

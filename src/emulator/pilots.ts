@@ -253,11 +253,13 @@ export interface TorqueProfile {
   stopEarly?: number;
   reactionS: number;
   rateNmS: number;
+  /** pull rate after 80 % of target, as a fraction of rateNmS (slow, steady finish) */
+  finalFactor: number;
   seed: number;
 }
 
 export function torqueProfile(over: Partial<TorqueProfile> = {}): TorqueProfile {
-  return { sequence: [1, 3, 5, 2, 4], passes: [12, 24], style: 'smooth', reactionS: 0.2, rateNmS: 9, seed: 5, ...over };
+  return { sequence: [1, 3, 5, 2, 4], passes: [12, 24], style: 'smooth', reactionS: 0.18, rateNmS: 9, finalFactor: 0.2, seed: 5, ...over };
 }
 
 interface Pull {
@@ -277,7 +279,9 @@ export class TorquePilot implements Pilot {
   durationMs: number;
   private pulls: Pull[] = [];
   private i = 0;
-  private nutAngle = new Map<number, number>(); // deg turned per bolt
+  private nutAngle = new Map<number, number>(); // deg turned per bolt (at nutT)
+  private nutT = 0;
+  private nutBolt = 0;
   private rng: Rng;
   private n: SmoothNoise;
   private finalTarget: number;
@@ -294,7 +298,8 @@ export class TorquePilot implements Pilot {
     }
     if (prof.angleDeg) for (const b of prof.sequence) this.pulls.push({ bolt: b, target: 0, angle: prof.angleDeg, tSeat: t, tStart: t + 0.7, releaseAt: null, peak: 0, angleStart: null, done: false });
     this.finalTarget = prof.passes[prof.passes.length - 1];
-    this.durationMs = (this.pulls.length * 4.5 + 3) * 1000;
+    // generous until the last pull ends (then set exactly)
+    this.durationMs = (this.pulls.length * 9 + 5) * 1000;
   }
 
   private torqueAt(p: Pull, ts: number): number {
@@ -309,7 +314,7 @@ export class TorquePilot implements Pilot {
     // ramp: full rate up to 80 % of target, then slow down (good practice: finish the pull slowly)
     const r = pr.rateNmS;
     const knee = 0.8 * p.target;
-    let tau = u * r <= knee ? u * r : knee + (u - knee / r) * r * 0.4;
+    let tau = u * r <= knee ? u * r : knee + (u - knee / r) * r * pr.finalFactor;
     tau = Math.min(goal, tau);
     if (pr.stopEarly) tau = Math.min(tau, pr.stopEarly * p.target);
     if (pr.style === 'jerky') tau *= 1 + 0.22 * Math.max(0, Math.sin(2 * Math.PI * 1.6 * u)) * Math.sign(this.n.at(u) + 1.2);
@@ -317,8 +322,22 @@ export class TorquePilot implements Pilot {
     return Math.max(0, tau + 0.05 * this.n.at(ts * 2));
   }
 
+  private pendingNut: number | null = null;
   private nutDeg(bolt: number) {
+    if (this.pendingNut !== null && bolt === this.nutBolt) {
+      // commit the angle reached at the previous update before integrating further
+      this.nutAngle.set(bolt, this.pendingNut);
+      this.pendingNut = null;
+    }
     return this.nutAngle.get(bolt) ?? 0;
+  }
+  /** nut angle at time ts for drawing the wrench pose: continuous between updates */
+  private nutAt(bolt: number, ts: number) {
+    const base = this.nutAngle.get(bolt) ?? 0;
+    if (bolt !== this.nutBolt) return base;
+    const target = this.pendingNut ?? base;
+    const u = Math.max(0, Math.min(1, (ts - this.nutT) / 0.02));
+    return base + (target - base) * u;
   }
 
   private lastUpd = 0;
@@ -328,6 +347,7 @@ export class TorquePilot implements Pilot {
     this.lastUpd = ts;
     const p = this.pulls[this.i];
     if (!p) return;
+    const before = this.nutDeg(p.bolt);
     const tau = this.torqueAt(p, ts);
     if (ts >= p.tStart) {
       if (p.angle > 0) {
@@ -349,6 +369,13 @@ export class TorquePilot implements Pilot {
       else if (pr.stopEarly && tau >= pr.stopEarly * p.target * 0.99) p.releaseAt = ts + 0.4;
       else if (ts > p.tStart + 12) p.releaseAt = ts; // give up
     }
+    // the nut angle is continuous in time: state() extrapolates at the rate seen over this update
+    const after = this.nutDeg(p.bolt);
+    this.nutAngle.set(p.bolt, before);
+    this.nutBolt = p.bolt;
+    this.nutT = ts;
+    this.nutAngle.set(p.bolt, before);
+    this.pendingNut = after;
     if (p.releaseAt !== null && ts > p.releaseAt + 0.6) {
       p.done = true;
       this.i++;
@@ -371,7 +398,7 @@ export class TorquePilot implements Pilot {
     s.bolt = bolt;
     // wrench pose: spanner ring on the bolt, handle outward; clockwise tightening = yaw decreases
     const bp = bolt ? boltPosition(bolt) : [0, 0, 21];
-    const nut = bolt ? this.nutDeg(bolt) : 0;
+    const nut = bolt ? this.nutAt(bolt, ts) : 0;
     const yaw0 = 200; // handle direction when seated
     const yaw = yaw0 - (nut % 360);
     const q: Q = quatFromTilt(0.6 * this.n.at(ts * 0.5), 0.6 * this.n.at(ts * 0.4 + 3), yaw + 180);

@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "trade": "tester",
+  "about": "Safe isolation on the build-pack terminal desk (T1 L-IN, T2 N-IN, T3 E-IN: supply side, always live; T4 L-OUT, T5 N-OUT, T6 E-OUT: the circuit being isolated; T7 SW-COM, T8 SW-L: a switch on that circuit). The desk itself is never connected to mains: voltages are simulated by the app from the contacts the core reads.",
+  "sources": {
+    "hse-gs38": { "title": "HSE GS38 (4th ed., 2015) Electrical test equipment for use on low voltage electrical systems", "url": "https://hse.gov.uk/pubns/books/gs38.htm", "note": "Use a two-pole voltage detector; prove it on a known source before and after testing." },
+    "martindale": { "title": "Martindale Electric: Use your voltage indicators (prove – test – prove)", "url": "https://www.voltimum.co.uk/news/martindale-electric/use-your-voltage-indicators", "note": "Prove the indicator, test the circuit, prove the indicator again." },
+    "esf-bpg2": { "title": "Electrical Safety First, Best Practice Guide 2: safe isolation procedures for low voltage installations", "url": "https://www.electricalsafetyfirst.org.uk/", "note": "Test between every pair of conductors: L–N, L–E, N–E. Not re-read during development." }
+  },
+  "procedures": {
+    "single": {
+      "labelKey": "proc.single",
+      "prove": { "pair": [1, 2], "source": "martindale", "verified": true },
+      "tests": { "pairs": [[4, 5], [4, 6], [5, 6]], "source": "esf-bpg2", "verified": false },
+      "strictOrder": true
+    },
+    "lighting": {
+      "labelKey": "proc.lighting",
+      "prove": { "pair": [1, 2], "source": "martindale", "verified": true },
+      "tests": { "pairs": [[4, 5], [4, 6], [5, 6], [7, 6], [8, 6]], "source": "esf-bpg2", "verified": false },
+      "strictOrder": true
+    }
+  },
+  "liveThresholdV": { "value": 50, "source": "model", "verified": false, "note": "Readings at or above 50 V are treated as live (extra-low-voltage boundary for AC)." },
+  "testHoldMs": { "value": 300, "source": "model", "verified": false, "note": "TEST button held with both probes on the pair for 0.3 s to take a reading." }
+}

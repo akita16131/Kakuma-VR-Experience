@@ -14,7 +14,12 @@ export interface MeasureSource<M> {
   onMeasure(cb: (m: M) => void): () => void;
   start(): void;
   stop(): void;
+  /** on-screen procedure actions (tester) */
+  act?(action: string): void;
 }
+
+/** An interpreter function that can also take on-screen actions into the measure stream. */
+export type Interp<M> = ((f: import('../protocol/assembler').CoreFrame) => M | null) & { act?: (a: string) => void };
 
 export type AttemptInput<M> = { core: TrainerInput } | { pointer: MeasureSource<M> };
 
@@ -34,7 +39,7 @@ export class AttemptRunner<C, M, L, R extends BaseResult> {
   startedAt = 0;
   private unsub: (() => void) | null = null;
   private listeners = new Set<() => void>();
-  private interp: ((f: import('../protocol/assembler').CoreFrame) => M | null) | null = null;
+  private interp: Interp<M> | null = null;
 
   constructor(
     public def: ExerciseDefinition<C, M, L, R>,
@@ -57,6 +62,14 @@ export class AttemptRunner<C, M, L, R extends BaseResult> {
   private ingest(m: M) {
     this.measures.push(m);
     this.engine.push(m);
+    const cmds = this.engine.commands?.() ?? [];
+    if (cmds.length && 'core' in this.input) for (const c of cmds) void this.input.core.send(c);
+  }
+
+  /** an on-screen action (e.g. "isolated and locked off"), recorded in the timeline */
+  action(a: string) {
+    if ('core' in this.input) this.interp?.act?.(a);
+    else this.input.pointer.act?.(a);
   }
 
   async start() {

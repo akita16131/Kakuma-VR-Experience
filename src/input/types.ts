@@ -53,8 +53,40 @@ export abstract class FrameSource implements TrainerInput {
   abstract disconnect(): Promise<void>;
   protected abstract write(bytes: Uint8Array): Promise<boolean>;
 
+  /**
+   * The firmware has ONE pending-command slot (CmdCb::onWrite sets pendingCmd; loop() consumes it
+   * once per iteration), so a second write arriving before the loop runs overwrites the first,
+   * and blocking commands (Z, T, C) stall the loop for 1–2 s (DECISIONS D22). Commands are queued;
+   * after each one the queue waits until the core has streamed two new packets (proof that loop()
+   * ran again) or 3 s, and at least 60 ms.
+   */
+  private queue: Promise<unknown> = Promise.resolve();
+  static readonly CMD_SPACING_MS = 60;
   send(cmd: Command): Promise<boolean> {
-    return this.write(encodeCommand(cmd));
+    const bytes = encodeCommand(cmd);
+    const run = this.queue.then(async () => {
+      const ok = await this.write(bytes);
+      if (ok) await this.waitFrames(2, 3000);
+      await new Promise((r) => setTimeout(r, FrameSource.CMD_SPACING_MS));
+      return ok;
+    });
+    this.queue = run.catch(() => false);
+    return run;
+  }
+  private waitFrames(n: number, timeoutMs: number): Promise<void> {
+    return new Promise((res) => {
+      let seen = 0;
+      const done = () => {
+        clearTimeout(to);
+        this.frameCbs.delete(cb);
+        res();
+      };
+      const cb = () => {
+        if (++seen >= n) done();
+      };
+      const to = setTimeout(done, timeoutMs);
+      this.frameCbs.add(cb);
+    });
   }
   onFrame(cb: Cb<CoreFrame>) {
     this.frameCbs.add(cb);
