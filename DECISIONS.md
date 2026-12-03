@@ -146,3 +146,31 @@ real core behaves the same way. Fixed spacing is not enough: `setup()` and the b
 (`Z` ≈ 2 s, `T` ≈ 1 s, `C` ≈ 2 s at the HX711's 10 Hz) stall the loop, so two spaced writes can
 still land in one stall. Every transport therefore sends through a queue that, after each command,
 waits until two new packets have arrived (proof that `loop()` ran again; 3 s timeout) and ≥ 60 ms.
+
+## Firmware Wi-Fi addition
+
+**D23. ESP-IDF's own HTTP/WebSocket server, Huge APP partition.** The esp32 core 2.0.17 ships
+`esp_http_server` with WebSocket support compiled in, so the Wi-Fi addition needs no third-party
+library (ESPAsyncWebServer/AsyncTCP would add two unpinned dependencies). Frames are sent from the
+server's own task via `httpd_queue_work`. Measured build sizes: build-pack v1.0 1,167,761 B flash /
+39,980 B static RAM; with Wi-Fi 1,638,085 B / 58,780 B. 1.64 MB does not fit the default 1.25 MB app
+partition, so the Huge APP scheme (3 MB app, 896 KB "spiffs" partition used by LittleFS) is used;
+its NVS partition is at the same offset, so existing calibration survives the reflash.
+
+**D24. Free heap with BLE + Wi-Fi is unmeasured; a transport switch is provided anyway.** No
+emulator in reach models the ESP32's Bluetooth controller and Wi-Fi radio, so the heap after setup
+cannot be measured before a core exists. The firmware prints it at boot (`HEAP free=…`) and shows it
+on the OLED; FLASHING.md asks the builder to record it. Because the brief anticipated tight memory,
+the fallback is implemented now rather than later: hold the core button past the existing 3 s gyro
+calibration for ~5 s more to cycle BOTH → BLE only → Wi-Fi only (NVS `xport`). Extending the
+existing gesture keeps v1.0's behaviour identical for anyone who releases at 3 s.
+
+**D25. The app in LittleFS is 234 kB gzipped (35 % of the partition).** Measured from the LittleFS
+image built by `firmware/tools/build-fs.sh` (mklittlefs, 4 KiB blocks). three.js is tree-shaken
+(≈150 kB gzipped of the 225 kB main chunk), all textures are generated at run time, and the four
+non-English languages are separate chunks loaded on demand.
+
+**D26. Wi-Fi password default "kakuma-trainer", changeable over serial only.** WPA2 needs 8+
+characters; a fixed documented default lets an instructor set up a class without a computer. It is
+changed with the serial command `W …` rather than a web form so that a learner on the network cannot
+lock the instructor out. The build pack's 24-byte serial line buffer limits it to 22 characters.
