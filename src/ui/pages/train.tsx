@@ -29,6 +29,7 @@ export function TrainPage({ exerciseId, resume }: { exerciseId: string; resume?:
   const [record, setRecord] = useState<AttemptRecord | null>(null);
   const [demo, setDemo] = useState<DemoProfile>('good');
   const saveTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const runnerRef = useRef<AnyRunner | null>(null);
   const cursor = st.sourceChoice === 'cursor';
 
   // initial config: an instructor assignment for this learner overrides the defaults
@@ -73,9 +74,15 @@ export function TrainPage({ exerciseId, resume }: { exerciseId: string; resume?:
       if (!src) return;
       input = { core: src };
       const emu = isEmulator();
-      if (emu && def.demoPilot) emu.setPilot(def.demoPilot(c, demo, Math.floor(Math.random() * 1e6)));
+      if (emu && def.demoPilot) {
+        const pilot = def.demoPilot(c, demo, Math.floor(Math.random() * 1e6));
+        emu.setPilot(pilot);
+        // the simulated learner's on-screen actions (e.g. "declare dead"), after the pick-up blend
+        for (const a of def.demoScript?.(c, demo, pilot) ?? []) setTimeout(() => runnerRef.current?.action(a.action), a.atMs + emu.pilot.blendMs);
+      }
     }
     const r = new AttemptRunner(def, c, input, app.get().cal, recovered) as AnyRunner;
+    runnerRef.current = r;
     await r.start();
     setRunner(r);
     setPhase('live');
@@ -87,7 +94,9 @@ export function TrainPage({ exerciseId, resume }: { exerciseId: string; resume?:
     const emu = isEmulator();
     const dur = emu ? (emu.pilot.cur as { durationMs?: number }).durationMs : undefined;
     const off = r.onUpdate(() => {
-      const ended = r.engine.done() || (dur !== undefined && emu && emu.pilot.cur && (r.measures as { t: number }[]).length > 0 && (r.measures[r.measures.length - 1] as { t: number }).t - (r.measures[0] as { t: number }).t > dur + 500);
+      // the scripted learner starts after the pick-up blend; give their last action time to land
+      const span = (r.measures as { t: number }[]).length > 0 ? (r.measures[r.measures.length - 1] as { t: number }).t - (r.measures[0] as { t: number }).t : 0;
+      const ended = r.engine.done() || (dur !== undefined && !!emu && span > dur + emu.pilot.blendMs + 1500);
       if (ended && r.state === 'live') {
         off();
         void finish(r, c);

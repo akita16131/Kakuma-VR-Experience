@@ -1047,3 +1047,128 @@ td {
     transition: none !important;
   }
 }
+/* torque */
+.seq {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.seq-b {
+  display: inline-flex;
+  gap: 0.2rem;
+  align-items: center;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 0.25rem 0.6rem;
+  font-weight: 800;
+  min-height: 40px;
+}
+.seq-b.done {
+  background: var(--okbg);
+}
+.seq-b.next {
+  background: var(--warnbg);
+  outline: 3px solid var(--line);
+}
+.click-flash {
+  position: absolute;
+  inset-block-start: 40%;
+  inset-inline: 0;
+  text-align: center;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 12px #000;
+}
+.hub-svg {
+  width: min(100%, 360px);
+  display: block;
+  margin: 0 auto;
+  touch-action: none;
+  user-select: none;
+}
+.hub-disc {
+  fill: var(--panel);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.hub-bolt {
+  fill: var(--bg);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.hub-bolt.next {
+  fill: var(--warnbg);
+  stroke-width: 4;
+}
+.hub-bolt.seated {
+  fill: var(--accent);
+}
+.hub-label {
+  font: bold 11px system-ui, sans-serif;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.bad-row {
+  background: var(--badbg);
+}
+/* tester */
+.tester-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: #0d120f;
+  color: #7dffb0;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+  font-family: ui-monospace, monospace;
+  margin-bottom: 0.5rem;
+}
+.tester-display b {
+  font-size: 2.2rem;
+}
+.big-steps li {
+  font-size: 1.05rem;
+  padding: 0.15rem 0;
+}
+.terminals {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.3rem;
+  margin: 0.5rem 0;
+}
+.term {
+  min-height: 64px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  cursor: pointer;
+}
+.term small {
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+.term.pa {
+  outline: 4px solid #c1121f;
+}
+.term.pb {
+  outline: 4px dashed var(--fg);
+}
+.test-btn {
+  width: 100%;
+  user-select: none;
+  touch-action: none;
+}
+@media (max-width: 600px) {
+  .terminals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

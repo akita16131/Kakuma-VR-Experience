@@ -3,10 +3,8 @@
  * real engines) and stores the attempts, every one labelled simulated. For showing the dashboards
  * before any learner has used the trainer. Never mixed with real data without the label.
  */
-import { recordSession, defaultLink } from '../emulator/core-emulator';
 import { defaultSensorConfig } from '../emulator/types';
-import { PacketAssembler } from '../protocol/assembler';
-import { encodeCommand } from '../protocol/packets';
+import { simulateAttempt } from './simulate';
 import { exercises } from './registry';
 import type { DemoProfile } from './types';
 import { db, uid } from '../store/db';
@@ -32,20 +30,8 @@ export async function createDemoClass(onProgress?: (done: number, total: number)
         const prof = def.demoProfiles!.includes(p.skill[i]) ? p.skill[i] : def.demoProfiles![i % def.demoProfiles!.length];
         const cfg = def.defaultConfig();
         const pilot = def.demoPilot!(cfg, prof, 1000 + done * 7);
-        const cmds = (def.startCommands?.(cfg) ?? []).map((c) => ({ atMs: 600, bytes: encodeCommand(c) }));
-        const { chunks } = recordSession(pilot, defaultSensorConfig(50 + done), defaultLink(), undefined, cmds);
-        const interp = def.createInterpreter(cfg, {});
-        const eng = def.createEngine(cfg);
-        const measures: unknown[] = [];
-        const asm = new PacketAssembler((f) => {
-          const m = interp(f);
-          if (m) {
-            measures.push(m);
-            eng.push(m);
-          }
-        });
-        for (const c of chunks) asm.push(c.bytes, c.t);
-        asm.flush();
+        // closed loop: the engine's commands go back to the emulated core, actions are scripted
+        const { measures, result } = simulateAttempt(def, cfg, pilot, def.demoScript?.(cfg, prof, pilot) ?? [], defaultSensorConfig(50 + done));
         const start = Date.now() - (p.skill.length - i) * 86400000 - Math.floor(Math.random() * 3600000);
         const rec: AttemptRecord = {
           id: uid(),
@@ -60,7 +46,7 @@ export async function createDemoClass(onProgress?: (done: number, total: number)
           startedAt: start,
           endedAt: start + (pilot.durationMs ?? 60000),
           measures: compact(measures),
-          result: eng.finish(),
+          result,
           appVersion: __APP_VERSION__,
           schema: SCHEMA,
         };

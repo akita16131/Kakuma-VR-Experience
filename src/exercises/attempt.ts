@@ -16,6 +16,8 @@ export interface MeasureSource<M> {
   stop(): void;
   /** on-screen procedure actions (tester) */
   act?(action: string): void;
+  /** commands the engine sends (the cursor emulates the core's response, e.g. the torque click) */
+  send?(cmd: import('../protocol/packets').Command): void;
 }
 
 /** An interpreter function that can also take on-screen actions into the measure stream. */
@@ -64,6 +66,7 @@ export class AttemptRunner<C, M, L, R extends BaseResult> {
     this.engine.push(m);
     const cmds = this.engine.commands?.() ?? [];
     if (cmds.length && 'core' in this.input) for (const c of cmds) void this.input.core.send(c);
+    else if (cmds.length && 'pointer' in this.input) for (const c of cmds) this.input.pointer.send?.(c);
   }
 
   /** an on-screen action (e.g. "isolated and locked off"), recorded in the timeline */
@@ -88,6 +91,7 @@ export class AttemptRunner<C, M, L, R extends BaseResult> {
       });
     } else {
       const p = this.input.pointer;
+      for (const c of this.def.startCommands?.(this.cfg) ?? []) p.send?.(c);
       this.unsub = p.onMeasure((m) => {
         if (this.state !== 'live') return;
         this.ingest(m);
