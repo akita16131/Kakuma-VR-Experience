@@ -15,6 +15,8 @@ export interface WeldMeasure {
   speed: number; // mm/s along the joint
   pos: number; // mm along the joint from the start point
   lat: number; // mm across the joint (+ toward the core's left)
+  /** hardware: size of one flow count across the joint (mm); weave smaller than this cannot be seen */
+  latRes?: number;
   flowOk: boolean;
   /** hardware: core button; cursor: the "arc" button */
   button: boolean;

@@ -125,3 +125,24 @@ electrode holder, virtual rod, bead mesh, arc light and spatter; wheel hub with 
 wrench; terminal desk with probes. Screen mode uses an orbit camera. Headset mode renders
 side-by-side with a fixed-IPD stereo camera and a barrel-distortion pass, with optional head
 tracking from the phone's motion sensors (never tool tracking: the tool always comes from the core).
+
+## 7. Languages
+
+Every visible string is a key in `src/i18n/locales/en.json`; `t(key, vars)` falls back to English,
+then to the key. The other languages are separate chunks loaded when chosen, so a learner who
+never switches language never downloads them. Each locale file carries `_meta` (direction,
+`needs_review`, who translated it, `reviewed_keys`) which the Translation status page shows.
+Arabic sets `dir="rtl"` on the document; layout uses logical CSS properties, while gauges, scales
+and number tables are pinned left-to-right (DECISIONS D28). `npm run i18n:check` fails CI if code
+uses a key that English does not have.
+
+## 8. Tests
+
+| Layer | Where | What it proves |
+|---|---|---|
+| Unit and property tests | `tests/` (Vitest, fast-check) | packet layout against firmware-derived fixtures, maths, burn-off, travel, scoring, defects, torque, isolation state machine, migrations, crypto test vectors, IndexedDB backup |
+| Golden sessions | `tests/golden/` | recorded emulator byte streams for good weld, too fast, arc too long, wrong angle, arc breaks, strike outside, over-torque, wrong isolation order and others give the expected verdicts |
+| End to end | `e2e/` (Playwright) | the built app in a browser at phone and laptop size: every mode, each trade, report and replay, cursor, headset, languages, instructor, backup, device calibration, frame time; and the ESP build served by `e2e/core-sim.ts` over a real WebSocket |
+| Firmware | CI | the build-pack firmware and the Wi-Fi version both compile; the LittleFS image builds and fits |
+
+Results, coverage and screenshots: [test-report.md](test-report.md).

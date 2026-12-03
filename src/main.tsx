@@ -25,8 +25,8 @@ async function boot() {
   render(<App />, document.getElementById('app')!);
   // served by the core: talk to it over its Wi-Fi; otherwise start with the emulator (demo)
   void connect(WebSocketSource.servedByCore() ? 'websocket' : 'emulator');
-  // offline PWA: only over HTTPS (not available on the core's plain-http page)
-  if (__BUILD_TARGET__ === 'web' && 'serviceWorker' in navigator && isSecureContext && location.protocol === 'https:') {
+  // offline PWA: secure contexts only (https, or a production build on localhost); never on the core's plain-http page
+  if (__BUILD_TARGET__ === 'web' && 'serviceWorker' in navigator && isSecureContext && (location.protocol === 'https:' || import.meta.env.PROD)) {
     navigator.serviceWorker.register('./sw.js').catch((e) => console.warn('sw', e));
   }
 }

@@ -72,6 +72,8 @@ export class FlowOdometer {
   pos = 0;
   lat = 0;
   speed = 0;
+  /** mm of motion per flow count at the current range: below this, sideways motion is unmeasurable */
+  res = 0;
   private prevQ: Q | null = null;
   private prevT = 0;
   private hist: { t: number; pos: number }[] = [];
@@ -94,6 +96,7 @@ export class FlowOdometer {
     let used = false;
     if (valid && distMm >= 80) {
       const s = flowStep(prevQ, q, flowX, flowY, this.cal.k, distMm);
+      this.res = this.cal.k * s.h;
       const [ax, ay] = this.cal.axis;
       this.pos += (s.bx * ax + s.by * ay) / s.cosTravel;
       // lateral: positive toward the core's left (+Y) when travelling along the axis

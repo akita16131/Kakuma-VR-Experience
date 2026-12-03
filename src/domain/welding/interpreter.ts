@@ -101,6 +101,7 @@ export class WeldInterpreter {
       // across the joint the work surface is tilted by the side angle relative to the core's floor
       // plane: part of a sideways move runs along the rod (seen only by the laser)
       lat: this.odo.lat / Math.max(0.5, Math.cos((tilt.sideDeg * Math.PI) / 180)),
+      latRes: this.odo.res / Math.max(0.5, Math.cos((tilt.sideDeg * Math.PI) / 180)),
       flowOk,
       button: f.coreButton,
       touchOff: touchOff || undefined,

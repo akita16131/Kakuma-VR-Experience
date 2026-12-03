@@ -251,12 +251,13 @@ test.describe('instructor', () => {
     await page.getByTestId('pin2').fill('2468');
     await page.getByTestId('pin-ok').click();
     await page.getByTestId('make-demo').click();
-    await expect(page.locator('[data-testid^=evidence-]').first()).toBeVisible({ timeout: 200_000 });
+    const evidence = page.getByRole('link', { name: 'Evidence report' }).first();
+    await expect(evidence).toBeVisible({ timeout: 200_000 });
     await shot(page, info, 'instructor-demo-class');
     await page.goto('/#/instructor/class');
     await shot(page, info, 'instructor-class-compare', true);
     await page.goto('/#/instructor');
-    await page.locator('[data-testid^=evidence-]').first().click();
+    await evidence.click();
     await expect(page.getByTestId('evidence')).toContainText('SIMULATED');
     await shot(page, info, 'evidence-report', true);
     const learner = page.url().split('/').pop();
@@ -323,5 +324,55 @@ test.describe('performance', () => {
     mkdirSync('docs/data', { recursive: true });
     writeFileSync('docs/data/perf-e2e.json', JSON.stringify({ cpuThrottle: 4, renderer: 'SwiftShader (software WebGL)', ...out }, null, 2));
     console.info('perf', JSON.stringify(out));
+  });
+});
+
+test.describe('accessibility basics', () => {
+  test('every control has a name; touch targets are big; gauges say their status in words', async ({ page }) => {
+    test.skip(test.info().project.name !== 'phone', 'touch sizes matter on the phone');
+    await open(page);
+    const pages = ['#/', '#/settings', '#/train/weld-tee', '#/device', '#/translations', '#/about'];
+    for (const h of pages) {
+      await page.goto('/' + h);
+      await page.waitForTimeout(400);
+      const bad = await page.evaluate(() => {
+        const out: string[] = [];
+        for (const el of Array.from(document.querySelectorAll<HTMLElement>('button, a[href], input, select'))) {
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue; // hidden
+          const name = (el.getAttribute('aria-label') ?? '') + (el.textContent ?? '').trim() + (el.getAttribute('title') ?? '') + ((el as HTMLInputElement).labels?.[0]?.textContent ?? '');
+          if (!name.trim() && (el as HTMLInputElement).type !== 'file') out.push('no name: ' + el.outerHTML.slice(0, 80));
+          // inline text links are exempt; buttons and form controls must be at least 40 px tall
+          if (el.tagName !== 'A' && (el as HTMLInputElement).type !== 'range' && r.height < 40) out.push(`small (${Math.round(r.height)} px): ` + el.outerHTML.slice(0, 80));
+        }
+        return out;
+      });
+      expect(bad, h).toEqual([]);
+    }
+    // gauges: the status is in words and an icon, not only colour
+    await page.goto('/#/train/weld-tee');
+    await page.getByTestId('start').click();
+    await expect(page.getByTestId('gauge-arcLength').locator('.status-word')).toBeVisible({ timeout: 20_000 });
+    await stop(page);
+  });
+});
+
+test.describe('offline PWA', () => {
+  test('after one visit the app opens with no network', async ({ page, context }) => {
+    test.skip(test.info().project.name !== 'laptop', 'once is enough');
+    await page.goto('/');
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.ready;
+    });
+    // the service worker has precached the build: reload once so it controls the page
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByTestId('home')).toBeVisible();
+    // a language chunk loads from the cache too
+    await page.getByTestId('lang').selectOption('fr');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+    await context.setOffline(false);
   });
 });

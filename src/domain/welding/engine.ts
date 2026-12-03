@@ -108,6 +108,7 @@ export interface WeldResult {
 }
 
 const SETTLE_MS = 400; // ignore the first 0.4 s after each strike when scoring
+const BREAK_CONFIRM_MS = 150;
 const RULE_SETTLE_MS = 1500;
 
 export class WeldingEngine {
@@ -121,6 +122,10 @@ export class WeldingEngine {
   private tFirst: number | null = null;
   private contactSince = 0;
   private shortSince: number | null = null;
+  private longSince: number | null = null;
+  /** lateral reading where the arc last went out (the crater), and the latest reading */
+  private breakLat: number | null = null;
+  private lastLat = 0;
   private litSince = 0;
   private lastGap = NaN;
   private lastGapT = -1e9;
@@ -214,7 +219,11 @@ export class WeldingEngine {
     let varSum = 0;
     for (const h of this.latHist) varSum += (h.lat - latMean) ** 2;
     // weave amplitude from the RMS deviation (a sine of amplitude A has RMS A/√2): robust to spikes
-    const weave = Math.SQRT2 * Math.sqrt(varSum / this.latHist.length);
+    // At welding height one flow count is 5–8 mm, and a reading that dithers by one count has a
+    // variance of res²/4, which alone would read as a weave of 0.7 count. That dither variance is
+    // removed in quadrature, so a real weave still shows (DECISIONS D33). The cursor has no latRes.
+    const res = m.latRes ?? 0;
+    const weave = Math.SQRT2 * Math.sqrt(Math.max(0, varSum / this.latHist.length - (res * res) / 4));
 
     let arc = NaN;
     let current = 0;
@@ -278,11 +287,17 @@ export class WeldingEngine {
           if (this.shortSince !== null) this.event('short', m.t, pos);
           this.shortSince = null;
         }
-        if (!Number.isNaN(gap) && gap > this.brk) this.extinguish(m.t, pos, false);
+        // a break must last 150 ms: a lift from the strike makes the laser filter overshoot for a
+        // tick or two, and a false break desynchronises the rod (DECISIONS D34)
+        if (!Number.isNaN(gap) && gap > this.brk) {
+          this.longSince ??= m.t;
+          if (m.t - this.longSince >= BREAK_CONFIRM_MS) this.extinguish(m.t, pos, false);
+        } else this.longSince = null;
       }
     }
 
     if (this.state === 'lit') {
+      if (!(gap > this.brk)) this.lastLat = m.lat; // last reading with a proper arc: the crater
       const la = Math.max(0, Number.isNaN(gap) ? this.lastGap : gap);
       arc = la;
       current = effectiveCurrent(c.setup, la);
@@ -329,6 +344,7 @@ export class WeldingEngine {
   }
 
   private strike(m: WeldMeasure, pos: number) {
+    this.longSince = null;
     this.posHist = [];
     this.state = 'lit';
     this.strikes++;
@@ -346,7 +362,9 @@ export class WeldingEngine {
       this.startLat = m.lat;
       pos = 0;
     } else {
-      off = m.lat - this.startLat;
+      // a restrike belongs at the crater: measured from where the arc went out, so the
+      // dead-reckoning drift of the whole weld so far does not count against it
+      off = m.lat - (this.breakLat ?? this.startLat);
       tol = 8;
       if (pos < this.maxPos - this.startPos - 10) off = Math.max(Math.abs(off), tol + 1) * Math.sign(off || 1);
     }
@@ -359,6 +377,7 @@ export class WeldingEngine {
   }
 
   private extinguish(t: number, pos: number, deliberate: boolean) {
+    this.breakLat = this.lastLat;
     this.state = 'ready';
     this.defects.closeAll();
     this.event('break', t, pos);

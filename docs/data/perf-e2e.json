@@ -9,8 +9,8 @@
   },
   "medium": {
     "frames": 295,
-    "medianMs": 33.3,
-    "p95Ms": 50.1,
-    "fps": 30
+    "medianMs": 33.4,
+    "p95Ms": 83.3,
+    "fps": 29.9
   }
 }

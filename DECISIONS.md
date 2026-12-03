@@ -168,10 +168,13 @@ the fallback is implemented now rather than later: hold the core button past the
 calibration for ~5 s more to cycle BOTH → BLE only → Wi-Fi only (NVS `xport`). Extending the
 existing gesture keeps v1.0's behaviour identical for anyone who releases at 3 s.
 
-**D25. The app in LittleFS is 234 kB gzipped (35 % of the partition).** Measured from the LittleFS
-image built by `firmware/tools/build-fs.sh` (mklittlefs, 4 KiB blocks). three.js is tree-shaken
-(≈150 kB gzipped of the 225 kB main chunk), all textures are generated at run time, and the four
-non-English languages are separate chunks loaded on demand.
+**D25. The app in LittleFS is 269 kB gzipped, at most 40 % of the partition.** Final build: 11
+gzipped files, 269,476 bytes (the main chunk 225 kB, which is mostly three.js, tree-shaken; the
+four non-English languages are separate chunks of 0.5 to 12 kB loaded on demand; all textures are
+generated at run time). Rounded up to whole 4 KiB blocks plus a metadata block per file, the
+conservative estimate is 364,544 of 917,504 bytes (`scripts/size-report.mjs`, run by every build),
+and `firmware/tools/build-fs.sh` builds the actual image with mklittlefs, which fails if it does not
+fit. An earlier figure (234 kB) predates the translations.
 
 **D26. Wi-Fi password default "kakuma-trainer", changeable over serial only.** WPA2 needs 8+
 characters; a fixed documented default lets an instructor set up a class without a computer. It is
@@ -227,3 +230,32 @@ arc as the rod lifts off; the emulator now matches. After both: 3.1 mm mean, 2.4
 8 seeds, scores 70 to 83. The remaining spread is the laser noise (±1.8 mm raw at welding height)
 and attitude error, which a real core may do better or worse on. The welding golden recordings
 were re-recorded for (2) as D19 allows; torque and isolation recordings came out byte-identical.
+
+**D33. Weave is measured above the flow sensor's resolution.** At welding height one flow count is
+5 to 8 mm across the joint, and a reading that dithers by one count has a variance of res²/4, which
+alone reads as a 4 to 6 mm "weave". The "arc too long" learner, who does not weave at all, was
+told "do not weave" (browser test). The interpreter now reports the size of one count (scale ×
+slant range) with each measurement, and the engine removes the dither variance in quadrature. A
+wide weave (8 mm) is detected every time over 4 seeds; a 4 mm weave is not, because the sensor
+cannot resolve it at that height. The cursor has exact positions and no such floor.
+
+**D34. An arc break must last 150 ms.** Lifting from the strike at about 20 mm/s makes the laser's
+alpha-beta filter overshoot past the break length for a tick or two. The engine counted a break the
+learner never made, stopped burning its rod for 1.3 s while the real rod kept burning, and every
+arc length afterwards read 2 to 4 mm short: the "arc too long" learner (5.6 mm) was measured at
+3.0 mm and not diagnosed. A real core would show the same overshoot, so the engine now needs the
+gap beyond the break length for 150 ms (a stick already needs 500 ms of contact). Measured over 4
+seeds: 5.3 to 5.8 mm for a true 5.6 mm, and every scripted fault gets its own verdict and fix
+(`tests/domain/diagnosis.test.ts`).
+
+**D35. A restrike is checked against the crater, not the start.** "Strike outside the joint" for a
+restrike measured the lateral offset from the weld's start, which includes the dead-reckoning drift
+of everything welded since; learners who restruck correctly at the crater were flagged. It is now
+measured from the last lateral reading with a proper arc before the break. The first strike is
+still checked against the touch-off point (D17).
+
+**D36. The service worker ignores `Vary` when reading its cache.** Found by the offline test: the
+app opened offline but switching language did not. The dynamic import of a language chunk carries
+an `Origin` header, the server answered `Vary: Origin`, and the precached copy (fetched without one)
+did not match, so the worker fell back to the HTML page. GitHub Pages also sends `Vary`. The
+precache is keyed by URL only, which is right for hashed, immutable build files.
