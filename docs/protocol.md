@@ -60,7 +60,7 @@ arbitrary (no magnetometer; it is whatever the heading was at power-on, and it d
 | 12 | i16 | bus | station BUS mV (≈3300 when nothing is touched) |
 | 14 | i16 | speed | travel speed, **integer** mm/s (`clamp16` truncates) |
 | 16 | i16 | travel | travel angle × 10 (deg): `atan2(upB.x, upB.z)`; + = top of the tool leans back toward the tail (drag) |
-| 18 | i16 | side | side angle × 10 (deg): `atan2(upB.y, upB.z)`; + = top of the tool leans to the left |
+| 18 | i16 | side | side angle × 10 (deg): `atan2(upB.y, upB.z)`. The firmware comment says "+ = top of tool leans to the left", but by the arithmetic + means world-up has a +Y body component: the core's left side is raised and the top leans **right** (DECISIONS D11) |
 
 `upB` is world-up expressed in the body frame: the third row of the rotation matrix of the
 quaternion, `[2(q1q3 − q0q2), 2(q0q1 + q2q3), q0² − q1² − q2² + q3²]`.

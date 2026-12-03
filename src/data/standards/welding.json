@@ -1,0 +1,401 @@
+{
+  "schema": 1,
+  "trade": "welding",
+  "about": "Target ranges and model constants for SMAW (stick) practice. Every number carries a source and a verified flag. verified=true means the number was read from the cited source during development; verified=false means it is a teaching value or an engineering estimate that an instructor or a data sheet must confirm. Instructors can edit every range in the app (Instructor > Exercises > Tolerances).",
+  "sources": {
+    "esab-ok4800": {
+      "title": "ESAB OK 48.00 (AWS A5.1 E7018-1 H4R) product data sheet, deposition data table",
+      "url": "https://roussakis.com.gr/wp-content/uploads/OK_48.00.pdf",
+      "note": "Rows read via search excerpts of the ESAB sheet: 2.5x350 mm 70-110 A 24 V 57 s 0.96 kg/h; 3.2x350 mm 90-140 A 23 V 68 s 1.24 kg/h; 4.0x450 mm 120-190 A 24 V 92 s 1.76 kg/h (fusion time and deposition rate at 90 % of maximum current)."
+    },
+    "esab-angle": {
+      "title": "ESAB University: The art and science of stick electrode angle control",
+      "url": "https://esab.com/ae/mea_en/esab-university/articles/the-art-and-science-of-stick-electrode-angle-control/",
+      "note": "Fillet/T-joint: electrode bisects the joint, typically 45 degrees work angle. Drag (travel) angle 5-15 degrees for most SMAW; arc length about equal to the electrode core diameter reduces spatter."
+    },
+    "hobart-technique": {
+      "title": "Hobart Brothers: Basic stick welding electrode technique",
+      "url": "https://www.hobartbrothers.com/resources/technical-guides/helpful-hints-basic-welding/basic-stick-welding-electrode-technique/",
+      "note": "T-weld with 45 degree work angle and 10-15 degree travel angle."
+    },
+    "lincoln-smaw-deck": {
+      "title": "Lincoln Electric SMAW training presentation (school-hosted copy)",
+      "url": "https://www.bonduel.k12.wi.us/faculty/schintra/SMAW%20Welding.pdf",
+      "note": "Work angle about 90 degrees on flat plate."
+    },
+    "aws-a51": {
+      "title": "AWS A5.1/A5.1M Specification for Carbon Steel Electrodes for SMAW, classification table (current and polarity)",
+      "url": "https://www.aws.org/",
+      "note": "E6013: AC, DCEP or DCEN. E7018: AC or DCEP. Widely reproduced; not re-read from the standard during development."
+    },
+    "teaching": {
+      "title": "Common vocational training practice (not a single citable source)",
+      "url": "",
+      "note": "Values instructors commonly teach; must be confirmed by the instructor."
+    },
+    "model": {
+      "title": "Kakuma trainer simulation model",
+      "url": "",
+      "note": "Engineering estimate used by the simulation. Not a welding standard."
+    }
+  },
+  "electrodes": {
+    "E7018": {
+      "label": "E7018 low-hydrogen basic",
+      "polarity": {
+        "ok": [
+          "DCEP",
+          "AC"
+        ],
+        "source": "aws-a51",
+        "verified": false
+      },
+      "storageMatters": {
+        "value": true,
+        "source": "teaching",
+        "verified": false,
+        "note": "Low-hydrogen electrodes must be kept dry (rod oven); damp rods cause porosity."
+      },
+      "breakFactor": {
+        "value": 2.5,
+        "unit": "x core diameter",
+        "source": "model",
+        "verified": false,
+        "note": "Basic electrodes need a short arc; the arc is modelled as going out beyond 2.5 x core diameter."
+      },
+      "sizes": {
+        "2.5": {
+          "lengthMm": {
+            "value": 350,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "currentA": {
+            "min": 70,
+            "max": 110,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "arcVoltageV": {
+            "value": 24,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "fusionTimeS": {
+            "value": 57,
+            "source": "esab-ok4800",
+            "verified": true,
+            "note": "per electrode at 90 % of max current"
+          },
+          "travelSpeedMmS": {
+            "min": 2.5,
+            "max": 5.5,
+            "source": "teaching",
+            "verified": false
+          }
+        },
+        "3.2": {
+          "lengthMm": {
+            "value": 350,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "currentA": {
+            "min": 90,
+            "max": 140,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "arcVoltageV": {
+            "value": 23,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "fusionTimeS": {
+            "value": 68,
+            "source": "esab-ok4800",
+            "verified": true,
+            "note": "per electrode at 90 % of max current"
+          },
+          "travelSpeedMmS": {
+            "min": 2.5,
+            "max": 5.0,
+            "source": "teaching",
+            "verified": false
+          }
+        },
+        "4.0": {
+          "lengthMm": {
+            "value": 450,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "currentA": {
+            "min": 120,
+            "max": 190,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "arcVoltageV": {
+            "value": 24,
+            "source": "esab-ok4800",
+            "verified": true
+          },
+          "fusionTimeS": {
+            "value": 92,
+            "source": "esab-ok4800",
+            "verified": true,
+            "note": "per electrode at 90 % of max current"
+          },
+          "travelSpeedMmS": {
+            "min": 2.0,
+            "max": 4.5,
+            "source": "teaching",
+            "verified": false
+          }
+        }
+      }
+    },
+    "E6013": {
+      "label": "E6013 rutile general purpose",
+      "polarity": {
+        "ok": [
+          "AC",
+          "DCEP",
+          "DCEN"
+        ],
+        "source": "aws-a51",
+        "verified": false
+      },
+      "storageMatters": {
+        "value": false,
+        "source": "teaching",
+        "verified": false
+      },
+      "breakFactor": {
+        "value": 3.5,
+        "unit": "x core diameter",
+        "source": "model",
+        "verified": false,
+        "note": "Rutile electrodes hold a longer arc before it goes out."
+      },
+      "sizes": {
+        "2.5": {
+          "lengthMm": {
+            "value": 350,
+            "source": "teaching",
+            "verified": false
+          },
+          "currentA": {
+            "min": 55,
+            "max": 95,
+            "source": "teaching",
+            "verified": false,
+            "note": "ESAB OK 46.00 2.5 mm row could not be retrieved; typical published E6013 range."
+          },
+          "arcVoltageV": {
+            "value": 23,
+            "source": "model",
+            "verified": false
+          },
+          "fusionTimeS": {
+            "value": 55,
+            "source": "model",
+            "verified": false,
+            "note": "assumed similar to E7018 of the same size"
+          },
+          "travelSpeedMmS": {
+            "min": 2.5,
+            "max": 5.5,
+            "source": "teaching",
+            "verified": false
+          }
+        },
+        "3.2": {
+          "lengthMm": {
+            "value": 350,
+            "source": "teaching",
+            "verified": false
+          },
+          "currentA": {
+            "min": 80,
+            "max": 150,
+            "source": "teaching",
+            "verified": false,
+            "note": "Retailer listing of ESAB OK 46.00 3.25 x 350 mm gives 80-150 A; not read from the ESAB sheet."
+          },
+          "arcVoltageV": {
+            "value": 23,
+            "source": "model",
+            "verified": false
+          },
+          "fusionTimeS": {
+            "value": 65,
+            "source": "model",
+            "verified": false,
+            "note": "assumed similar to E7018 of the same size"
+          },
+          "travelSpeedMmS": {
+            "min": 2.5,
+            "max": 5.0,
+            "source": "teaching",
+            "verified": false
+          }
+        },
+        "4.0": {
+          "lengthMm": {
+            "value": 350,
+            "source": "teaching",
+            "verified": false
+          },
+          "currentA": {
+            "min": 120,
+            "max": 210,
+            "source": "teaching",
+            "verified": false,
+            "note": "ESAB handbook excerpt row for 4.0 mm read 120-210 A but the column headers were not visible."
+          },
+          "arcVoltageV": {
+            "value": 24,
+            "source": "model",
+            "verified": false
+          },
+          "fusionTimeS": {
+            "value": 70,
+            "source": "model",
+            "verified": false
+          },
+          "travelSpeedMmS": {
+            "min": 2.0,
+            "max": 4.5,
+            "source": "teaching",
+            "verified": false
+          }
+        }
+      }
+    }
+  },
+  "technique": {
+    "workAngleFilletDeg": {
+      "min": 35,
+      "max": 55,
+      "target": 45,
+      "source": "esab-angle",
+      "verified": true,
+      "note": "45 degrees verified; the +/-10 degree band is a teaching tolerance (verified=false for the band)."
+    },
+    "workAnglePlateDeg": {
+      "min": 80,
+      "max": 100,
+      "target": 90,
+      "source": "lincoln-smaw-deck",
+      "verified": false,
+      "note": "about 90 degrees; band is a teaching tolerance"
+    },
+    "travelAngleDragDeg": {
+      "min": 5,
+      "max": 15,
+      "target": 10,
+      "source": "esab-angle",
+      "verified": true
+    },
+    "arcLengthFactor": {
+      "min": 0.75,
+      "max": 1.25,
+      "target": 1.0,
+      "unit": "x core diameter",
+      "source": "esab-angle",
+      "verified": false,
+      "note": "ESAB: arc length about equal to core diameter. The +/-25 % band is a teaching tolerance."
+    },
+    "lateralOffsetMm": {
+      "min": -2.0,
+      "max": 2.0,
+      "target": 0,
+      "source": "teaching",
+      "verified": false,
+      "note": "Electrode tip within 2 mm of the joint line (fillet) or the marked line (plate)."
+    },
+    "beadWidthFactor": {
+      "min": 1.8,
+      "max": 3.2,
+      "unit": "x core diameter",
+      "source": "teaching",
+      "verified": false,
+      "note": "Stringer bead width commonly taught as 2-3 x core diameter."
+    },
+    "weaveMaxFactor": {
+      "value": 3.0,
+      "unit": "x core diameter",
+      "source": "teaching",
+      "verified": false
+    }
+  },
+  "model": {
+    "stubLengthMm": {
+      "value": 50,
+      "source": "teaching",
+      "verified": false,
+      "note": "Discard the rod when 50 mm is left."
+    },
+    "gripLengthMm": {
+      "value": 25,
+      "source": "model",
+      "verified": false,
+      "note": "Bare end held in the jaw."
+    },
+    "physicalStubBelowJawMm": {
+      "value": 36,
+      "source": "model",
+      "verified": true,
+      "note": "Printed stub on the welding housing: jaw underside z=-15 to tip z=-51 in trainer_cad.py weld_stinger()."
+    },
+    "burnRateRef": {
+      "note": "Burn-off rate at reference current = consumed length / fusion time at 90 % of max current, consumed length = length - stub - grip. Rate scales linearly with current.",
+      "source": "model",
+      "verified": false
+    },
+    "arcVoltageSlopeVPerMm": {
+      "value": 2.0,
+      "source": "model",
+      "verified": false,
+      "note": "Arc voltage rises about 1-2 V per mm of arc length; anchored to the data-sheet voltage at an arc length of one core diameter."
+    },
+    "stickContactS": {
+      "value": 0.6,
+      "source": "model",
+      "verified": false,
+      "note": "Electrode held in contact longer than this while striking sticks."
+    },
+    "depositPerCoreVolume": {
+      "E6013": 0.95,
+      "E7018": 1.25,
+      "source": "model",
+      "verified": false,
+      "note": "Weld metal volume deposited per volume of core wire burned. E7018 value derived from ESAB OK 48.00 3.2 mm data (1.24 kg/h at 68 s per 350 mm rod, about 290 mm burned): 1.28; iron powder in the coating adds metal. E6013 assumed slightly below 1 (rutile coating, no iron powder)."
+    }
+  },
+  "scoring": {
+    "weights": {
+      "workAngle": 0.18,
+      "travelAngle": 0.14,
+      "arcLength": 0.26,
+      "travelSpeed": 0.22,
+      "position": 0.2
+    },
+    "failFactor": {
+      "value": 2.0,
+      "source": "model",
+      "verified": false,
+      "note": "A sample scores 0 once its error outside the band reaches 2 x the band half-width."
+    },
+    "penalties": {
+      "arcBreak": 4,
+      "stick": 4,
+      "strikeOutside": 6,
+      "defectPerMm": 0.12
+    },
+    "source": "model",
+    "verified": false
+  }
+}

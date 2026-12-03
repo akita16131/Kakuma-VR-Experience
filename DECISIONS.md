@@ -57,3 +57,41 @@ firmware compiles with these: 1,167,761 bytes flash, 39,980 bytes static RAM.
 **D9. TypeScript 5.9, Vite 7, Vitest 5, Preact 10.** Newer majors exist (TS 7, Vite 8, Preact 11)
 but typescript-eslint does not yet support TS 7, and the older majors are the well-trodden path.
 Preact (≈4 kB gzipped) instead of React keeps the app small enough for the ESP32 partition.
+
+## Travel speed from optical flow (findings from the emulator)
+
+**D10. Travel speed is a windowed estimate, and its accuracy is about ±8 % in emulation.** The
+PMW3901 resolves about 0.0205 rad per count (Bitcraze's flow-deck model; the firmware's default
+`kFlow` 0.0209 agrees). With a full-length virtual rod the core is 250–380 mm above the work, so one
+count is 5–8 mm of travel and at 3.5 mm/s a count arrives only every 1.5–2 s. The firmware's
+per-read EMA speed (`travelSpeed`) is therefore mostly gyro-compensation residue and spikes. The app
+integrates position from the raw counts and takes speed as the change of position over a 1.5 s
+window. Measured against the emulator (true speed 3.5 mm/s, fillet, 45° work angle): 3.52 mm/s with
+the firmware's default k; 3.24 mm/s after a 5 mm/s calibration drag (−7.6 %); 3.499 mm/s if the true
+attitude is used instead of the firmware's Madgwick quaternion, so the residual error is the filter's
+attitude estimate leaking into the tilt compensation. Acceptable against a 2.5–5.0 mm/s target band;
+must be re-measured on hardware (docs/limitations.md).
+
+**D11. Firmware `side` sign comment is inverted.** `side = atan2(upB.y, upB.z)`; positive means
+world-up has a +Y body component, i.e. the core's left side is raised and the top leans right. The
+comment says "+ = top of tool leans to the left". The app follows the arithmetic (what the device will
+actually send). For a T-fillet with the web on the core's left, the correct lean is therefore a
+positive side angle and work angle = 90° − side.
+
+**D12. Firmware scales flow by vertical height, the app by slant range.** The firmware uses
+`h = distMm * upB[2]`. The image moves by (sensor motion across the ray) / (range along the ray), and
+the laser measures exactly that range, so `dist × cos(tilt)` under-reads by cos(tilt): −29 % at a 45°
+work angle. The app uses the slant range, adds the lever arm from the sensor to the tip (rocking the
+angle swings the holder while the tip stays put) and removes rotation about world-vertical before
+compensating (with no magnetometer that component is mostly yaw drift). Firmware unchanged.
+
+**D13. Travel calibration uses |Σc|, not Σ|c|.** The firmware's `k` command computes
+`kFlow = mm / Σ|c|·h`. When counts arrive every few ticks, each tick's vector is mostly zero-mean
+jitter and the sum of magnitudes over-counts (the firmware's own kFlow comes out low). The drag is a
+straight line along the ruler, so the app divides by the magnitude of the summed vector, which
+cancels the jitter, and also learns the direction of travel from it. The app still sends `K`/`k` so
+the core's stored `kflow` is updated exactly as the build pack intends.
+
+**D14. Welds start ≥ 50 mm from the coupon end.** The laser and flow windows are 34 mm toward the
+core's nose; with tail-first travel they look behind the tip, so near the start of the coupon they
+look off the speckle sheet. The exercise asks the learner to start at the 50 mm mark of the ruler.
