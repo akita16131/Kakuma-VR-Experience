@@ -49,9 +49,11 @@ export function openDb(idb: IDBFactory = indexedDB): Promise<IDBDatabase> {
   return dbp;
 }
 
-/** for tests: forget the cached connection */
-export function resetDbCache() {
+/** close and forget the cached connection (tests; also before deleting the database) */
+export async function resetDbCache() {
+  const p = dbp;
   dbp = null;
+  if (p) (await p).close();
 }
 
 async function tx<T>(store: StoreName, mode: IDBTransactionMode, fn: (os: IDBObjectStore) => IDBRequest<T>): Promise<T> {
