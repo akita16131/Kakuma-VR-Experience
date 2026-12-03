@@ -65,12 +65,14 @@ PMW3901 resolves about 0.0205 rad per count (Bitcraze's flow-deck model; the fir
 `kFlow` 0.0209 agrees). With a full-length virtual rod the core is 250–380 mm above the work, so one
 count is 5–8 mm of travel and at 3.5 mm/s a count arrives only every 1.5–2 s. The firmware's
 per-read EMA speed (`travelSpeed`) is therefore mostly gyro-compensation residue and spikes. The app
-integrates position from the raw counts and takes speed as the change of position over a 1.5 s
-window. Measured against the emulator (true speed 3.5 mm/s, fillet, 45° work angle): 3.52 mm/s with
-the firmware's default k; 3.24 mm/s after a 5 mm/s calibration drag (−7.6 %); 3.499 mm/s if the true
-attitude is used instead of the firmware's Madgwick quaternion, so the residual error is the filter's
-attitude estimate leaking into the tilt compensation. Acceptable against a 2.5–5.0 mm/s target band;
-must be re-measured on hardware (docs/limitations.md).
+integrates position from the raw counts and takes speed as the least-squares slope of position over
+a 3 s window (live gauge) or 6 s (scoring and defect causes). Measured against the emulator (true
+speed 3.5 mm/s, fillet, 45° work angle, ±1.2° hand wander): 3.33 mm/s with the firmware's default k;
+3.15 mm/s after a 5 mm/s calibration drag (−10 %). With the true attitude instead of the firmware's
+Madgwick quaternion the error disappears (3.50 mm/s), so the residual is the filter's attitude
+estimate leaking into the tilt compensation, and it grows with angle wander: travel distance reads
+about −10 % at ±1.8° and −35 % at ±3°. Acceptable against a 2.5–5.0 mm/s target band for steady
+hands; must be re-measured on hardware (docs/limitations.md).
 
 **D11. Firmware `side` sign comment is inverted.** `side = atan2(upB.y, upB.z)`; positive means
 world-up has a +Y body component, i.e. the core's left side is raised and the top leans right. The
@@ -95,3 +97,30 @@ the core's stored `kflow` is updated exactly as the build pack intends.
 **D14. Welds start ≥ 50 mm from the coupon end.** The laser and flow windows are 34 mm toward the
 core's nose; with tail-first travel they look behind the tip, so near the start of the coupon they
 look off the speckle sheet. The exercise asks the learner to start at the 50 mm mark of the ruler.
+
+**D15. Laser distance is filtered (alpha-beta, α 0.3, β 0.03).** The emulator assumes a VL53L1X
+1σ noise of 0.8 mm + 0.3 % of range (≈1.8 mm at 330 mm); the arc-length band is ±0.8 mm. Raw
+readings would flicker through "touching" and "arc out". The tracker reduces noise to about 40 %
+and follows feed-down without lag. Arc-length accuracy also depends on the IMU tilt: on a 45°
+fillet the laser's 14.5 mm sideways offset turns 1° of side-angle error into 0.5 mm of arc length.
+
+**D16. One stand-off formula for plate and fillet.** The weld root lies on the base plane and, with
+the web on the correct side, the laser (offset away from the web) lands on the same plane, so the
+exact flat-plane formula (tilt-compensated through the laser's 34 mm / −14.5 mm offset) gives the
+axial gap to the root for both joints. The touch-off reading removes the build's offsets.
+
+**D17. Position and lateral offset are measured from the first strike.** The core sees only its own
+motion. Dead-reckoning through the 300 mm lift from touch-off is unreliable (the flow sensor is
+blind below 80 mm), so "arc strike outside the joint" uses a 12 mm tolerance from the touch-off
+point, and lateral position scoring is relative to the first strike. On a fillet, sideways motion
+is split between the rod axis (seen only by the laser) and the core's floor plane, so the lateral
+flow reading is divided by cos(side angle).
+
+**D18. Defect rules use smoothed inputs.** Rules see 0.4 s averages of arc length, current and
+angles, and the 6 s travel speed, and a defect needs ≥ 300 ms or ≥ 2 mm. Porosity or undercut come
+from sustained conditions, not 20 ms of sensor noise. Thresholds are in `src/domain/welding/defects.ts`
+and are teaching values (verified=false).
+
+**D19. Golden sessions are committed byte recordings.** `tests/golden/fixtures/*.kkr.gz` hold the
+raw chunks of scripted emulator sessions (≈50 kB each). Replaying committed bytes means a change in
+the emulator does not silently move the goalposts; re-record deliberately with `RECORD_GOLDEN=1`.

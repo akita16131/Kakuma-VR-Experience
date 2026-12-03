@@ -61,7 +61,9 @@ export function flowStep(prevQ: Q, q: Q, flowX: number, flowY: number, k: number
 }
 
 /**
- * Odometry along and across the joint. Speed is the change of position over a sliding window:
+ * Odometry along and across the joint. Speed is the least-squares slope of position over a 3 s
+ * sliding window (a whole count arrives only every 1.5–2 s, so the slope of the staircase is a
+ * far better estimate than its end points):
  * at stick-welding speeds and 100–400 mm height one flow count is 2–8 mm of travel, so counts
  * arrive only every 0.5–2 s and a per-tick speed (as in the firmware's EMA) is mostly spikes.
  * See DECISIONS D10 and docs/limitations.md.
@@ -75,8 +77,8 @@ export class FlowOdometer {
   private hist: { t: number; pos: number }[] = [];
   constructor(
     public cal: FlowCalibration,
-    /** speed window, s */
-    private windowS = 1.5,
+    /** speed window, s (least-squares slope of position over this window) */
+    private windowS = 3,
   ) {}
   reset() {
     this.pos = 0;
@@ -101,14 +103,36 @@ export class FlowOdometer {
     this.hist.push({ t, pos: this.pos });
     const w = this.windowS * 1000;
     while (this.hist.length > 2 && this.hist[1].t <= t - w) this.hist.shift();
-    const h0 = this.hist[0];
-    const span = (t - h0.t) / 1000;
-    this.speed = span > 0.3 ? (this.pos - h0.pos) / span : 0;
+    this.speed = slope(this.hist);
     return used;
   }
   get lastT() {
     return this.prevT;
   }
+}
+
+/** least-squares slope (mm/s) of {t ms, pos mm} points */
+export function slope(h: { t: number; pos: number }[]): number {
+  const n = h.length;
+  if (n < 3) return 0;
+  const span = (h[n - 1].t - h[0].t) / 1000;
+  if (span < 0.3) return 0;
+  let st = 0,
+    sp = 0;
+  for (const p of h) {
+    st += p.t;
+    sp += p.pos;
+  }
+  const mt = st / n,
+    mp = sp / n;
+  let num = 0,
+    den = 0;
+  for (const p of h) {
+    const dt = (p.t - mt) / 1000;
+    num += dt * (p.pos - mp);
+    den += dt * dt;
+  }
+  return den > 0 ? num / den : 0;
 }
 
 /**

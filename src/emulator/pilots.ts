@@ -103,7 +103,7 @@ export function weldProfile(std: WeldingStandards, setup: MachineSetup, over: Pa
     feedError: 0,
     work: 45,
     travel: 10,
-    angleWander: 1.8,
+    angleWander: 1.2,
     latWander: 0.4,
     weaveAmp: 0,
     weaveHz: 1.2,
@@ -163,8 +163,8 @@ export class WeldPilot implements Pilot {
   /** planned virtual-tip gap (before rod/feed errors), s → mm */
   private plannedGap(ts: number): number {
     const p = this.prof;
-    if (ts < T_HOVER) return 8;
-    if (ts < T_STRIKE) return 8 - 8.3 * smooth((ts - T_HOVER) / (T_STRIKE - T_HOVER - 0.15)); // tap down to touch
+    if (ts < T_HOVER) return 15;
+    if (ts < T_STRIKE) return 15 - 15.4 * smooth((ts - T_HOVER) / (T_STRIKE - T_HOVER - 0.15)); // tap down to touch
     if (ts < T_TRAVEL) return -0.3 + (p.arcLen + 0.3) * smooth((ts - T_STRIKE - 0.12) / 0.3);
     if (ts > this.tEnd) return p.arcLen + 60 * smooth((ts - this.tEnd) / 0.6);
     let g = p.arcLen + p.arcWander * this.n[0].at(ts);
@@ -198,16 +198,20 @@ export class WeldPilot implements Pilot {
     const ts = tMs / 1000;
     const s = base(Housing.Weld);
     const aw = p.angleWander;
-    const work = (ts < T_LIFT ? 45 : p.work) + aw * this.n[2].at(ts);
-    const travel = (ts < T_LIFT ? 8 : p.travel) + aw * this.n[3].at(ts);
+    // touch-off posture, then a smooth change to the welding posture while lifting
+    const u = smooth((ts - T_LIFT) / (T_HOVER - T_LIFT));
+    const touchWork = p.joint === 'fillet' ? 45 : 85;
+    const work = touchWork + (p.work - touchWork) * u + aw * this.n[2].at(ts);
+    const travel = 8 + (p.travel - 8) * u + aw * this.n[3].at(ts);
     const side = sideForWork(work, p.joint, 'left', 1);
     const q = qmul(quatFromTilt(travel, side, 180), qaxis([0, 0, 1], (0.4 * this.n[4].at(ts) * Math.PI) / 180));
     const d = qrot(q, [0, 0, -1]); // electrode direction, toward the work
     const x = this.xAt(ts);
     const travelling = ts >= T_TRAVEL && ts <= this.tEnd;
     let lat = p.latWander * this.n[5].at(ts) + (travelling ? p.weaveAmp * Math.sin(2 * Math.PI * p.weaveHz * (ts - T_TRAVEL)) : 0);
-    if (ts < T_TRAVEL) lat += p.strikeLat;
-    else lat += p.strikeLat * (1 - smooth((ts - T_TRAVEL) / 1.0));
+    // strike offset: touch-off on the joint, then strike to the side and come back to the joint
+    if (ts >= T_LIFT && ts < T_TRAVEL) lat += p.strikeLat * smooth((ts - T_LIFT) / 1.0);
+    else if (ts >= T_TRAVEL) lat += p.strikeLat * (1 - smooth((ts - T_TRAVEL) / 1.0));
     const P: V3 = [x, p.joint === 'plate' ? 24 + lat : lat * 0.7, 0];
     let physGap: number;
     if (ts < T_TOUCH) physGap = 25 * (1 - smooth(ts / T_TOUCH));

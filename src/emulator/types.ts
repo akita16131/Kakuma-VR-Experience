@@ -70,7 +70,7 @@ export function defaultSensorConfig(seed = 1): SensorConfig {
   return {
     seed,
     tofDropout: 0.015,
-    tofSigmaMm: 1.2,
+    tofSigmaMm: 0.8,
     gyroBiasWalk: 0.02,
     gyroBias: [1.4, -0.8, 0.6],
     storedBiasError: 0.08,

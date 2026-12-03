@@ -91,19 +91,20 @@ export function laserTiltTerm(up: V3): number {
 export interface TouchOff {
   /** laser distance (mm) read with the printed stub tip touching the work */
   distMm: number;
-  /** laserTiltTerm at that moment (plate) */
+  /** laserTiltTerm at that moment */
   tiltTerm: number;
 }
 
 /**
  * Gap between the printed stub tip and the work along the electrode axis, from the laser.
- * Plate: exact for a flat surface (tilt-compensated). Fillet: the laser ray runs parallel to the
- * electrode, offset sideways, so it lands on one leg of the joint; the offset is constant while
- * the work angle stays near the touch-off angle and the touch-off reading absorbs it.
+ * Exact for a flat surface (tilt-compensated through the laser's offset from the electrode axis).
+ * It also covers the T-fillet: the weld root lies on the base plane, and with the web on the
+ * correct side the laser (offset away from the web) lands on that same base plane, so the axial
+ * distance from the tip to the base plane through the root is the gap to the root.
+ * Touch-off (stub tip on the start mark) removes the build's offset in one reading.
  */
-export function physicalGap(distMm: number, up: V3, touch: TouchOff, joint: 'fillet' | 'plate'): number {
-  if (joint === 'plate') return distMm - laserTiltTerm(up) - (touch.distMm - touch.tiltTerm);
-  return distMm - touch.distMm;
+export function physicalGap(distMm: number, up: V3, touch: TouchOff): number {
+  return distMm - laserTiltTerm(up) - (touch.distMm - touch.tiltTerm);
 }
 
 /** Virtual electrode tip gap = physical stub gap minus how far the virtual rod reaches past the stub. */
@@ -115,6 +116,6 @@ export function virtualGap(physGapMm: number, rodProtrusionMm: number, stubBelow
 export function defaultTouchOff(joint: 'fillet' | 'plate'): TouchOff {
   // plate, level: laser 51 mm above the plate when the stub touches.
   // fillet at 45°: the laser ray is 14.5 mm to the side of the bisector, so it meets the base
-  // 14.5 mm sooner than the corner.
-  return joint === 'plate' ? { distMm: 51, tiltTerm: 0 } : { distMm: 51 - 14.5, tiltTerm: 0 };
+  // 14.5 mm sooner than the corner (tilt term −14.5·tan 45°).
+  return joint === 'plate' ? { distMm: 51, tiltTerm: 0 } : { distMm: 51 - 14.5, tiltTerm: -14.5 };
 }

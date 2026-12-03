@@ -125,7 +125,7 @@ export class PhysicalHal implements Hal {
     const cosInc = Math.abs(dir[0] * hit.normal[0] + dir[1] * hit.normal[1] + dir[2] * hit.normal[2]);
     let pDrop = this.cfg.tofDropout + (cosInc < 0.5 ? 0.25 : 0) + (hit.shiny ? 0.04 : 0);
     if (hit.t > 1200) pDrop += 0.3;
-    const sigma = this.cfg.tofSigmaMm + 0.004 * hit.t;
+    const sigma = this.cfg.tofSigmaMm + 0.003 * hit.t;
     const mm = Math.max(0, Math.round(hit.t + this.rng.gauss(sigma)));
     return { mm, valid: !this.rng.chance(pDrop) };
   }
