@@ -614,7 +614,9 @@ export const WELDING_UI: TradeUi<WeldConfig, WeldMeasure, WeldLive, WeldResult> 
   immersive: (cfg) => {
     const sc = new WeldScene(cfg.joint, cfg.startMarkMm, cfg.setup.electrode, diaMm(cfg.setup.diameter));
     // welder's eye: above and behind the joint, looking at the start of the weld
-    sc.view = { target: new Vector3(cfg.startMarkMm + 40, 0, 0), position: new Vector3(cfg.startMarkMm + 40, 260, 300) };
+    // the holder rises ~350 mm above the joint on the tail side (+x), leaning away from the web
+    // (+y): look past it from the start end, low and to the side, as a welder does
+    sc.view = { target: new Vector3(cfg.startMarkMm + 60, 0, 10), position: new Vector3(cfg.startMarkMm - 170, 230, 170) };
     let lastBead = 0;
     return {
       content: sc,

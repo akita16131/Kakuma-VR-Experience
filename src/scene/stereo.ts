@@ -40,6 +40,8 @@ export class StereoRig {
   private w = 2;
   private h = 1;
   distortion = 0.22;
+  /** convergence distance: the welder's eye to the work, mm */
+  focusMm = 450;
 
   constructor(private renderer: WebGLRenderer) {
     const mk = () => new WebGLRenderTarget(512, 512, { minFilter: LinearFilter, magFilter: LinearFilter });
@@ -66,6 +68,9 @@ export class StereoRig {
   render(scene: Scene, camera: Camera) {
     const r = this.renderer;
     const cam = camera as PerspectiveCamera;
+    // StereoCamera shifts each eye's frustum by eyeSep/2 · near/focus. focus defaults to 10
+    // (metres in most three.js scenes); this scene is in millimetres, so converge on the work.
+    cam.focus = this.focusMm;
     cam.updateMatrixWorld();
     this.stereo.update(cam);
     const eyes = [this.stereo.cameraL, this.stereo.cameraR];
