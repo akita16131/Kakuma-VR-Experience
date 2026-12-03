@@ -163,31 +163,41 @@ describe('emulated core: optical flow during a weld', () => {
     // gyro-compensation residue and whole-count steps dominate: values far from 3.5 mm/s
     expect(Math.max(...v)).toBeGreaterThan(15);
   });
-  it('the app recomputes speed from raw flow counts; in-posture calibration absorbs the scale error', () => {
-    const run = (cal: typeof DEFAULT_FLOW_CAL) => {
-      const odo = new FlowOdometer({ ...cal });
-      const speeds: number[] = [];
-      for (const f of frames) {
-        odo.push(f.t, f.quat, f.flowX, f.flowY, f.distMm, f.distValid && f.flowValid);
-        if (travel.includes(f)) speeds.push(odo.speed);
+  it('the app recomputes speed from raw flow counts (8 emulated learners and cores, DECISIONS D10)', () => {
+    const uc: number[] = [];
+    const cc: number[] = [];
+    for (let s = 1; s <= 8; s++) {
+      const p = new WeldPilot(weldProfile(WELDING_STANDARDS, setup, { speed: 3.5, seed: 21 + s }));
+      const fr = framesOf(recordSession(p, defaultSensorConfig(13 + s), defaultLink()).chunks);
+      const inTravel = new Set(fr.filter((f) => f.t / 1000 > p.phases.travel + 1.5 && f.t / 1000 < p.phases.end - 0.5));
+      const run = (cal: typeof DEFAULT_FLOW_CAL) => {
+        const odo = new FlowOdometer({ ...cal });
+        const v: number[] = [];
+        for (const f of fr) {
+          odo.push(f.t, f.quat, f.flowX, f.flowY, f.distMm, f.distValid && f.flowValid);
+          if (inTravel.has(f)) v.push(odo.speed);
+        }
+        return mean(v);
+      };
+      // calibration drag at welding posture over the speckle ruler (separate emulated session)
+      const calPilot = new WeldPilot(weldProfile(WELDING_STANDARDS, setup, { speed: 5, startX: 40, endX: 190, seed: 77 + s }));
+      const calFrames = framesOf(recordSession(calPilot, defaultSensorConfig(13 + s), defaultLink()).chunks);
+      const c = new FlowCalibrator();
+      for (const f of calFrames) {
+        const ts = f.t / 1000;
+        if (ts >= calPilot.phases.travel && ts <= calPilot.phases.end) c.push(f.quat, f.flowX, f.flowY, f.distMm, f.distValid && f.flowValid);
       }
-      return mean(speeds);
-    };
-    // uncalibrated (firmware default k, Madgwick attitude): within 15 %
-    expect(Math.abs(run(DEFAULT_FLOW_CAL) / 3.5 - 1)).toBeLessThan(0.15);
-    // calibration drag at welding posture over the speckle ruler (separate emulated session)
-    const calPilot = new WeldPilot(weldProfile(WELDING_STANDARDS, setup, { speed: 5, startX: 40, endX: 190, seed: 77 }));
-    const calFrames = framesOf(recordSession(calPilot, defaultSensorConfig(13), defaultLink()).chunks);
-    const c = new FlowCalibrator();
-    for (const f of calFrames) {
-      const ts = f.t / 1000;
-      if (ts >= calPilot.phases.travel && ts <= calPilot.phases.end) c.push(f.quat, f.flowX, f.flowY, f.distMm, f.distValid && f.flowValid);
+      const cal = c.finish(calPilot.prof.endX - calPilot.prof.startX)!;
+      expect(cal).not.toBeNull();
+      expect(cal.axis[0]).toBeLessThan(-0.9); // tail-first travel = body −X
+      uc.push(run(DEFAULT_FLOW_CAL) / 3.5);
+      cc.push(run(cal) / 3.5);
     }
-    const trueMm = calPilot.prof.endX - calPilot.prof.startX; // the tip's path along the ruler
-    const cal = c.finish(Math.abs(trueMm))!;
-    expect(cal).not.toBeNull();
-    expect(cal.axis[0]).toBeLessThan(-0.9); // tail-first travel = body −X
-    // measured in emulation (DECISIONS D10): 3.33 mm/s uncalibrated, 3.15 mm/s calibrated (−10 %)
-    expect(Math.abs(run(cal) / 3.5 - 1)).toBeLessThan(0.12);
+    const sd = (a: number[]) => Math.sqrt(mean(a.map((x) => (x - mean(a)) ** 2)));
+    // measured: uncalibrated 3.56 ± 0.24 mm/s, after one drag 3.69 ± 0.38 mm/s (true 3.5)
+    expect(Math.abs(mean(uc) - 1)).toBeLessThan(0.06);
+    expect(sd(uc)).toBeLessThan(0.1);
+    expect(Math.abs(mean(cc) - 1)).toBeLessThan(0.1);
+    for (const r of [...uc, ...cc]) expect(Math.abs(r - 1)).toBeLessThan(0.3);
   });
 });

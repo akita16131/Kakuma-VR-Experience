@@ -70,6 +70,26 @@ function Oled() {
   );
 }
 
+/** The emulated core's serial log (what the Serial Monitor would show), newest last. */
+function CoreLog() {
+  useFrameTick(true, 2);
+  const emu = isEmulator();
+  if (!emu) return null;
+  const log = emu.emu.fw.log.slice(-6);
+  return (
+    <div class="corelog" dir="ltr" data-testid="corelog" aria-label={t('device.log')}>
+      <small class="muted">{t('device.log')}</small>
+      {log.map((l) => (
+        <div>
+          <code>
+            {(l.t / 1000).toFixed(1)} s · {l.msg}
+          </code>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 type Step = { key: string; run?: () => Promise<void> | void; input?: { label: string; value: number; set: (v: number) => void; unit: string } };
 
 function Wizard({ title, icon, steps, note }: { title: string; icon: string; steps: Step[]; note?: string }) {
@@ -200,6 +220,7 @@ export function DevicePage() {
           <Card>
             <h3>{t('device.oled')}</h3>
             <Oled />
+            <CoreLog />
             <p class="muted">{t('device.oledNote')}</p>
             <h4>{t('device.emuHousing')}</h4>
             <div class="seg wrap">

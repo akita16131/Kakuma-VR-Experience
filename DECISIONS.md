@@ -60,19 +60,22 @@ Preact (≈4 kB gzipped) instead of React keeps the app small enough for the ESP
 
 ## Travel speed from optical flow (findings from the emulator)
 
-**D10. Travel speed is a windowed estimate, and its accuracy is about ±8 % in emulation.** The
-PMW3901 resolves about 0.0205 rad per count (Bitcraze's flow-deck model; the firmware's default
+**D10. Travel speed is a windowed estimate: typically within ±10 % in emulation, sometimes 25 % off.**
+The PMW3901 resolves about 0.0205 rad per count (Bitcraze's flow-deck model; the firmware's default
 `kFlow` 0.0209 agrees). With a full-length virtual rod the core is 250–380 mm above the work, so one
 count is 5–8 mm of travel and at 3.5 mm/s a count arrives only every 1.5–2 s. The firmware's
 per-read EMA speed (`travelSpeed`) is therefore mostly gyro-compensation residue and spikes. The app
 integrates position from the raw counts and takes speed as the least-squares slope of position over
-a 3 s window (live gauge) or 6 s (scoring and defect causes). Measured against the emulator (true
-speed 3.5 mm/s, fillet, 45° work angle, ±1.2° hand wander): 3.33 mm/s with the firmware's default k;
-3.15 mm/s after a 5 mm/s calibration drag (−10 %). With the true attitude instead of the firmware's
-Madgwick quaternion the error disappears (3.50 mm/s), so the residual is the filter's attitude
-estimate leaking into the tilt compensation, and it grows with angle wander: travel distance reads
-about −10 % at ±1.8° and −35 % at ±3°. Acceptable against a 2.5–5.0 mm/s target band for steady
-hands; must be re-measured on hardware (docs/limitations.md).
+a 3 s window (live gauge) or 6 s (scoring and defect causes). Measured over 8 emulated learners and
+cores (true speed 3.5 mm/s, fillet, 45° work angle, ±1.2° hand wander): 3.56 ± 0.24 mm/s with the
+firmware's default scale, and 3.69 ± 0.38 mm/s after one 150 mm calibration drag; single runs range
+from −8 % to +27 %. One drag adds its own noise (a few dozen counts) rather than removing a bias, so
+calibration matters for a core whose real scale differs from the default, not for precision. An
+earlier single-seed figure (−10 % after calibration) was one realisation and is withdrawn. With the
+true attitude instead of the firmware's Madgwick quaternion most of the error disappears, so the
+residual is the filter's attitude estimate leaking into the tilt compensation, and it grows with
+angle wander. Acceptable against a 2.5–5.0 mm/s band for a teaching gauge; must be re-measured on
+hardware (docs/limitations.md). The test checks the 8-run statistics, not one run.
 
 **D11. Firmware `side` sign comment is inverted.** `side = atan2(upB.y, upB.z)`; positive means
 world-up has a +Y body component, i.e. the core's left side is raised and the top leans right. The
@@ -125,11 +128,11 @@ and are teaching values (verified=false).
 raw chunks of scripted emulator sessions (≈50 kB each). Replaying committed bytes means a change in
 the emulator does not silently move the goalposts; re-record deliberately with `RECORD_GOLDEN=1`.
 
-**D20. The joint direction is learned from the first 20 mm of each weld.** Without travel
+**D20. The joint direction is learned from the first 30 mm of each weld.** Without travel
 calibration the app assumes the core's −X is the welding direction; with a combined travel and side
 tilt the true direction is a few degrees off, which showed as ~5 % lateral drift (7 mm over 146 mm)
 in emulated runs. The joint is straight and the learner strikes on it, so the engine takes the
-direction of the first 20 mm as the joint line and measures lateral offset against it. Weave is
+direction of the first 30 mm (least-squares line) as the joint line and measures lateral offset against it. Weave is
 estimated as √2 × the RMS lateral deviation over 1.5 s (robust to single noisy ticks), and defect
 rules wait 1.5 s after each strike while the pool is established.
 
@@ -174,3 +177,53 @@ non-English languages are separate chunks loaded on demand.
 characters; a fixed documented default lets an instructor set up a class without a computer. It is
 changed with the serial command `W …` rather than a web form so that a learner on the network cannot
 lock the instructor out. The build pack's 24-byte serial line buffer limits it to 22 characters.
+
+## Languages
+
+**D27. Turkana is not machine-translated.** French, Kiswahili and Arabic are full machine drafts
+(548 strings each, `needs_review: true`). For Turkana I could not produce a translation I would
+trust for safety instructions ("Stop: live", "do not touch"), and a confident-looking invented one
+is worse than English, which most Kakuma learners read. So `tuv.json` holds five strings with the
+one word I am sure of (*ejok*, good), says in its metadata why, and every other string falls back
+to English. The file is ready for a Turkana-speaking trainer, with the learner-facing keys
+(`prompt.*`, `fix.*`) named as the place to start.
+
+**D28. Arabic: mirrored layout, left-to-right numbers.** The whole interface mirrors (`dir="rtl"`,
+logical CSS properties), but gauges, scales, number tables and terminal names stay left-to-right:
+they are measurements, read like an instrument. Ranges such as `{lo}–{hi}` inside Arabic sentences
+are wrapped in Unicode left-to-right isolates (U+2066…U+2069); without them the bidi algorithm
+displays "2.5–5.0" as "5.0–2.5" (found in the RTL screenshot check). Units are written in Arabic in
+sentences, in Latin letters on the gauges.
+
+## End-to-end tests
+
+**D29. The Wi-Fi build is tested against a simulated core over a real socket.** `e2e/core-sim.ts`
+serves `firmware/KakumaTrainerCore/data/` exactly as `WifiTransport.cpp` does (`.gz` with
+`Content-Encoding: gzip`, immutable `/a/`) and speaks WebSocket on `/ws` with the emulated firmware
+behind it, so the test covers the packed files, the ESP build's automatic choice of the Wi-Fi
+source, packets in, commands out, and a full scored weld. The WebSocket is written directly on the
+socket (about 40 lines) rather than adding a dependency. Playwright's ESM loader refuses the app's
+Vite-style JSON imports, so a global setup bundles the simulator with esbuild (already installed by
+Vite).
+
+**D30. Frame time is measured on a software renderer.** Headless Chromium here has no GPU; WebGL
+runs on SwiftShader on the CPU, and the measurement applies a further 4× CPU throttle. Those numbers
+(docs/test-report.md) are therefore a pessimistic bound, not a phone measurement. A real phone GPU
+has not been measured.
+
+**D31. The device page shows the emulated core's serial log.** Added so the calibration test can
+prove that the guided step really sent `Z` and the firmware really calibrated, rather than only that
+the app said so. Useful to an instructor as well; with a real core over Bluetooth or Wi-Fi the log
+is not available (it is on the USB serial line) and the panel is hidden.
+
+**D32. Touch-off takes the mean of 300 ms, and the simulated arc starts on lift.** Found from the
+browser screenshots: the emulator's "good" learner sometimes scored "arc too short". Over 8 seeds
+its measured arc length ranged 1.8 to 3.9 mm while it held 3.2 mm. Two causes. (1) The touch-off
+zero was one filtered laser sample, and an alpha-beta filter overshoots after the tool stops; the
+stub is resting still on the mark at that moment, so the interpreter now averages the raw readings
+and attitude of the last 300 ms (readings within 4 mm of their median). (2) The emulated learner's
+rod began burning at the moment of contact, while the engine (like a real scratch start) lights the
+arc as the rod lifts off; the emulator now matches. After both: 3.1 mm mean, 2.4 to 3.55 mm across
+8 seeds, scores 70 to 83. The remaining spread is the laser noise (±1.8 mm raw at welding height)
+and attitude error, which a real core may do better or worse on. The welding golden recordings
+were re-recorded for (2) as D19 allows; torque and isolation recordings came out byte-identical.

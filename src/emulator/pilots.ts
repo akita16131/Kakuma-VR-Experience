@@ -144,13 +144,19 @@ export class WeldPilot implements Pilot {
     this.rodTable = new Float64Array(steps);
     this.gapTable = new Float64Array(steps);
     let rod = this.rod0;
+    let touched = false;
     let lit = false;
     const brk = breakLength(prof.std, prof.setup);
     for (let i = 0; i < steps; i++) {
       const ts = i / 100;
       const g = this.plannedGap(ts);
       this.gapTable[i] = g;
-      if (!lit && ts >= T_STRIKE && g <= 0.05) lit = true;
+      // a scratch or tap start: the arc forms as the rod lifts off the work after touching it
+      if (!lit && ts >= T_STRIKE && g <= 0.05) touched = true;
+      if (!lit && touched && g > 0.3) {
+        lit = true;
+        touched = false;
+      }
       if (lit && g > brk) lit = false;
       if (lit && ts > T_STRIKE && ts < this.tEnd) {
         const la = Math.max(0, g);

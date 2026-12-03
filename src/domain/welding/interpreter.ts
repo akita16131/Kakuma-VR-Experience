@@ -54,6 +54,8 @@ export class WeldInterpreter {
   touched = false;
   private lastButton = false;
   private lastDist: { mm: number; t: number } | null = null;
+  /** raw laser readings and attitude of the last 300 ms, for the touch-off average */
+  private recent: { t: number; mm: number; up: [number, number, number] }[] = [];
 
   constructor(
     private joint: JointKind,
@@ -69,12 +71,19 @@ export class WeldInterpreter {
     const tilt = f.hasB ? { travelDeg: f.travelDeg, sideDeg: f.sideDeg } : tiltFromQuat(f.quat);
     const up = upInBody(f.quat);
     const dF = f.distValid ? this.dist.push(f.t, f.distMm) : NaN;
-    if (f.distValid) this.lastDist = { mm: dF, t: f.t };
+    if (f.distValid) {
+      this.lastDist = { mm: dF, t: f.t };
+      this.recent.push({ t: f.t, mm: f.distMm, up });
+    }
+    while (this.recent.length && f.t - this.recent[0].t > 300) this.recent.shift();
     const flowOk = this.odo.push(f.t, f.quat, f.flowX, f.flowY, f.distMm, f.distValid && f.flowValid);
     let touchOff = false;
     if (f.coreButton && !this.lastButton && this.lastDist && f.t - this.lastDist.t < 200 && this.lastDist.mm < 120) {
       // only a touch-off if the stub is near the work (laser < 120 mm)
-      this.touch = { distMm: this.lastDist.mm, tiltTerm: laserTiltTerm(up) };
+      // the stub is resting on the mark: average the raw readings of the last 300 ms rather than
+      // trusting one moment (the laser's noise is larger than the arc-length band; DECISIONS D32)
+      const ref = this.touchAverage() ?? { mm: this.lastDist.mm, up };
+      this.touch = { distMm: ref.mm, tiltTerm: laserTiltTerm(ref.up) };
       this.touched = true;
       this.odo.reset();
       touchOff = true;
@@ -97,5 +106,18 @@ export class WeldInterpreter {
       touchOff: touchOff || undefined,
       q: f.quat,
     };
+  }
+
+  /** Mean of the recent raw readings that agree with their median (the tool is still). */
+  private touchAverage(): { mm: number; up: [number, number, number] } | null {
+    if (this.recent.length < 5) return null;
+    const sorted = this.recent.map((r) => r.mm).sort((a, b) => a - b);
+    const med = sorted[Math.floor(sorted.length / 2)];
+    const still = this.recent.filter((r) => Math.abs(r.mm - med) < 4);
+    if (still.length < 5) return null;
+    const mm = still.reduce((a, r) => a + r.mm, 0) / still.length;
+    const u = still.reduce<[number, number, number]>((a, r) => [a[0] + r.up[0], a[1] + r.up[1], a[2] + r.up[2]], [0, 0, 0]);
+    const n = Math.hypot(u[0], u[1], u[2]);
+    return { mm, up: [u[0] / n, u[1] / n, u[2] / n] };
   }
 }

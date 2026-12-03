@@ -1177,3 +1177,10 @@ td {
   overflow-x: auto;
   max-width: 100%;
 }
+.corelog {
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+}
+.corelog code {
+  font-size: 0.78rem;
+}

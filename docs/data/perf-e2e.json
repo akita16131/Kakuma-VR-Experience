@@ -1,0 +1,16 @@
+{
+  "cpuThrottle": 4,
+  "renderer": "SwiftShader (software WebGL)",
+  "low": {
+    "frames": 295,
+    "medianMs": 16.7,
+    "p95Ms": 33.4,
+    "fps": 59.9
+  },
+  "medium": {
+    "frames": 295,
+    "medianMs": 33.3,
+    "p95Ms": 50.1,
+    "fps": 30
+  }
+}
