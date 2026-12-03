@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-esp/
+coverage/
+.arduino/
+test-results/
+playwright-report/
+firmware/build/
+*.log
+.DS_Store
