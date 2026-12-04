@@ -1,5 +1,6 @@
-// Build size report: raw and gzipped size of every file in dist/, and whether the gzipped app
-// fits the core's LittleFS partition (huge_app.csv: spiffs 0xE0000 = 917,504 bytes).
+// Build size report: raw and gzipped size of every file in dist/. The LittleFS estimate is for
+// information only: the web build (one lesson chunk per unit, for phones) is not what goes on the
+// core. The core's build (npm run build:esp) is checked against the partition by pack-esp.mjs.
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -45,5 +46,4 @@ console.log('file'.padEnd(36), 'raw'.padStart(10), 'gzip'.padStart(10));
 for (const r of rows) console.log(r.file.padEnd(36), String(r.raw).padStart(10), String(r.gz).padStart(10));
 console.log('-'.repeat(58));
 console.log('total'.padEnd(36), String(raw).padStart(10), String(gz).padStart(10));
-console.log(`LittleFS estimate ${lfs} of ${PART} bytes (${out.fits ? 'fits' : 'DOES NOT FIT'}, ${out.headroomPct}% headroom)`);
-if (!out.fits) process.exit(1);
+console.log(`LittleFS estimate if this build were flashed: ${lfs} of ${PART} bytes (for information; the core gets the esp build, checked by pack-esp.mjs)`);
