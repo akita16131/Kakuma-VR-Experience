@@ -8,7 +8,7 @@ import type { AttemptRecord, Learner, LearningRecord, LogbookEntry } from '../..
 class FakeServer {
   tables: Record<string, Record<string, unknown>[]> = { classes: [], class_members: [], learning_records: [], attempt_summaries: [], logbook: [], assignments: [], messages: [], profiles: [] };
   backendFor(uid: string): Backend {
-    const srv = this;
+    const tables = this.tables;
     const session: Session = { access_token: 't', refresh_token: 'r', expires_at: Date.now() + 3600e3, user: { id: uid } };
     return {
       url: 'fake',
@@ -24,7 +24,7 @@ class FakeServer {
       },
       async signOut() {},
       async select<T>(table: string, q: Record<string, string> = {}) {
-        let rows = [...srv.tables[table]];
+        let rows = [...tables[table]];
         for (const [k, v] of Object.entries(q)) {
           if (['select', 'order', 'limit', 'offset'].includes(k)) continue;
           const [op, ...rest] = v.split('.');
@@ -47,7 +47,7 @@ class FakeServer {
       async upsert(table: string, rows: object[], onConflict?: string) {
         const keys = (onConflict ?? 'id').split(',');
         for (const row of rows as Record<string, unknown>[]) {
-          const t = srv.tables[table];
+          const t = tables[table];
           const i = t.findIndex((r) => keys.every((k) => r[k] === row[k]));
           if (i >= 0) t[i] = { ...t[i], ...row };
           else t.push({ ...row });
@@ -55,13 +55,13 @@ class FakeServer {
       },
       async insert<T>(table: string, row: object) {
         const r = { id: Math.random().toString(36).slice(2), created_at: new Date().toISOString(), ...row } as Record<string, unknown>;
-        srv.tables[table].push(r);
+        tables[table].push(r);
         return r as T;
       },
       async remove() {},
       async rpc<T>(fn: string, a: Record<string, unknown>) {
         if (fn === 'review_logbook') {
-          const r = srv.tables.logbook.find((x) => x.user_id === a.p_user && x.id === a.p_id)!;
+          const r = tables.logbook.find((x) => x.user_id === a.p_user && x.id === a.p_id)!;
           Object.assign(r, { status: a.p_status, instructor_note: a.p_note, signed_by: a.p_status === 'signed' ? a.p_signed_by : null, signed_at: a.p_status === 'signed' ? Date.now() : null, updated_at: Date.now() + 1 });
         }
         return null as T;

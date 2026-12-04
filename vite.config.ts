@@ -22,8 +22,16 @@ export default defineConfig(({ mode }) => ({
       output: {
         // short, flat names: LittleFS paths are limited to 31 characters
         entryFileNames: 'a/[name]-[hash:8].js',
-        chunkFileNames: 'a/[name]-[hash:8].js',
+        // LittleFS on the core allows 31-character file names (with .gz): keep chunk names short
+        chunkFileNames: (c) => `a/${c.name.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 14)}-[hash:8].js`,
         assetFileNames: 'a/[name]-[hash:8][extname]',
+        // lessons: one chunk per unit on the web (a phone downloads a unit when it is opened), and
+        // one chunk for all of them on the core, whose LittleFS rounds every file up to 4 KiB blocks
+        manualChunks: (id) => {
+          const m = /\/src\/content\/([^/]+)\/[^/]+\.md/.exec(id);
+          if (!m) return undefined;
+          return mode === 'esp' ? 'lessons' : 'u-' + m[1];
+        },
       },
     },
   },
