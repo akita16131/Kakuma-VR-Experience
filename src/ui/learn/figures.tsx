@@ -147,6 +147,45 @@ const FIGS: Record<string, () => JSX.Element> = {
       <rect x="122" y="198" width="32" height="14" rx="4" fill="#212121" />
     </svg>
   ),
+  /** third-angle orthographic views of an L-shaped block: top above front, right side to the right */
+  orthographic: () => (
+    <svg viewBox="0 0 320 240" role="img">
+      <g {...stroke}>
+        {/* front view: an L */}
+        <path d="M40 200 L160 200 L160 170 L80 170 L80 120 L40 120 Z" />
+        {/* top view above: full width rectangle with the step line */}
+        <rect x="40" y="40" width="120" height="50" />
+        <line x1="80" y1="40" x2="80" y2="90" />
+        {/* right side view: rectangle with hidden step line */}
+        <rect x="200" y="120" width="50" height="80" />
+        <line x1="200" y1="170" x2="250" y2="170" stroke-dasharray="5 4" />
+      </g>
+      <g stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity="0.6">
+        <line x1="40" y1="95" x2="40" y2="115" />
+        <line x1="160" y1="95" x2="160" y2="165" />
+        <line x1="165" y1="120" x2="195" y2="120" />
+        <line x1="165" y1="200" x2="195" y2="200" />
+      </g>
+      <text x="70" y="225" font-size="12">1</text>
+      <text x="90" y="32" font-size="12">2</text>
+      <text x="220" y="225" font-size="12">3</text>
+    </svg>
+  ),
+  /** welding symbol: arrow, reference line, fillet triangle with leg size on the arrow side */
+  'weld-symbol': () => (
+    <svg viewBox="0 0 340 170" role="img">
+      <g {...stroke}>
+        <line x1="120" y1="90" x2="300" y2="90" />
+        <line x1="120" y1="90" x2="50" y2="150" />
+        <path d="M50 150 l14 -4 M50 150 l4 -14" />
+        <path d="M190 90 L190 112 L212 90" fill="currentColor" />
+        <line x1="120" y1="80" x2="300" y2="80" stroke-dasharray="6 5" opacity="0.6" />
+      </g>
+      <text x="168" y="108" font-size="14">6</text>
+      <text x="230" y="112" font-size="13">300</text>
+      <text x="40" y="40" font-size="12">A: ISO 2553</text>
+    </svg>
+  ),
 };
 
 export function Figure({ id, caption }: { id: string; caption: string }) {
