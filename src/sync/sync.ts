@@ -16,7 +16,10 @@
 import type { Backend, Session } from './client';
 import type { AttemptRecord, Learner, LearningRecord, LogbookEntry } from '../store/types';
 
-export type Role = 'learner' | 'instructor_pending' | 'instructor';
+export type Role = 'learner' | 'instructor_pending' | 'instructor' | 'refused' | 'owner';
+
+/** roles that teach classes (the owner also approves instructors) */
+export const teaches = (r: Role) => r === 'instructor' || r === 'owner';
 
 export interface ClassInfo {
   id: string;
@@ -106,7 +109,7 @@ export class Sync {
     if (this.account.role === 'learner') {
       pushed += await this.pushLearner();
       pulled += await this.pullLearner();
-    } else if (this.account.role === 'instructor') {
+    } else if (teaches(this.account.role)) {
       pulled += await this.pullInstructor();
       pushed += await this.pushReviews();
     }

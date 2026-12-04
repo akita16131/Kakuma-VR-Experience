@@ -710,6 +710,17 @@
     "class.assign": "Set work",
     "class.dueDate": "Due date (optional)",
     "class.assignSend": "Assign to the class",
-    "class.reviewEvidence": "Review evidence"
+    "class.reviewEvidence": "Review evidence",
+    "class.refusedTitle": "Not approved",
+    "class.refusedText": "The institute's administrator has not approved this instructor account, or has withdrawn it. If you think this is a mistake, ask them, then press Check again.",
+    "class.ownerTitle": "Instructor accounts",
+    "class.ownerNote": "You are the owner of this online class system. Approve only people you know are instructors: an approved instructor can create classes and see the work of learners who join them.",
+    "class.noPending": "Nobody is waiting for approval.",
+    "class.acct.instructor_pending": "waiting for approval",
+    "class.acct.instructor": "approved",
+    "class.acct.refused": "not approved",
+    "class.approve": "Approve",
+    "class.refuse": "Refuse",
+    "class.withdraw": "Withdraw approval"
   }
 }

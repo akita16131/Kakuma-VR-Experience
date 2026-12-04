@@ -134,4 +134,46 @@ test.describe('online class (server stubbed)', () => {
     await expect(page.getByTestId('assignments')).toContainText('Lessons 1–3 by Friday');
     expect(errors).toEqual([]);
   });
+  test('the owner approves and refuses instructor accounts', async ({ page }, info) => {
+    const accounts = [
+      { id: 'i-1', display_name: 'J. Ekal', email: 'ekal@example.org', role: 'instructor_pending', created_at: '2026-12-04T08:00:00Z' },
+      { id: 'i-2', display_name: 'Unknown', email: 'someone@example.org', role: 'instructor_pending', created_at: '2026-12-04T07:00:00Z' },
+    ];
+    const decisions: unknown[] = [];
+    await page.route('https://hjqyrzpnkupmqhbptvpq.supabase.co/**', async (route) => {
+      const url = route.request().url();
+      const json = (b: unknown) => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(b) });
+      if (url.includes('/auth/v1/token')) return json({ access_token: 'tok', refresh_token: 'ref', expires_in: 3600, user: { id: 'o-1', email: 'owner@example.org' } });
+      if (url.includes('/rest/v1/profiles')) return json([{ role: 'owner', display_name: 'Owner' }]);
+      if (url.includes('/rpc/instructor_accounts')) return json(accounts);
+      if (url.includes('/rpc/set_instructor')) {
+        const b = route.request().postDataJSON() as { p_user: string; p_approve: boolean };
+        decisions.push(b);
+        const a = accounts.find((x) => x.id === b.p_user)!;
+        a.role = b.p_approve ? 'instructor' : 'refused';
+        return route.fulfill({ status: 204, body: '' });
+      }
+      return json([]);
+    });
+    const errors = await open(page, '#/class');
+    await page.locator('input[type=email]').fill('owner@example.org');
+    await page.locator('input[type=password]').fill('a-long-password');
+    await page.getByRole('button', { name: 'Sign in' }).last().click();
+    const list = page.getByTestId('instructor-accounts');
+    await expect(list).toContainText('ekal@example.org');
+    await expect(list).toContainText('waiting for approval');
+    await shot(page, info, 'class-owner');
+    await page.getByTestId('approve-i-1').click();
+    await expect(list.locator('li').filter({ hasText: 'J. Ekal' })).toContainText('approved');
+    await page.getByTestId('refuse-i-2').click();
+    await expect(list.locator('li').filter({ hasText: 'Unknown' })).toContainText('not approved');
+    await expect(page.getByTestId('no-pending')).toBeVisible();
+    expect(decisions).toEqual([
+      { p_user: 'i-1', p_approve: true },
+      { p_user: 'i-2', p_approve: false },
+    ]);
+    // the owner also teaches: the class tools are there
+    await expect(page.getByText('Your classes')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
 });

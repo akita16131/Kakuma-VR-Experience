@@ -7,7 +7,7 @@ import { db } from '../store/db';
 import { refreshLearners } from '../ui/app-state';
 import type { Learner } from '../store/types';
 import { BackendError, DEFAULT_BACKEND, SupabaseRest, type Backend } from './client';
-import { emptyMarks, Sync, type Account, type Assignment, type ClassInfo, type LocalStore, type Message, type Role } from './sync';
+import { emptyMarks, Sync, teaches, type Account, type Assignment, type ClassInfo, type LocalStore, type Message, type Role } from './sync';
 
 export interface OnlineState {
   account: Account | null;
@@ -120,7 +120,7 @@ export async function instructorSignIn(email: string, password: string) {
 async function afterSignIn(b: Backend, name: string) {
   const { role, name: n } = await readRole(b, b.session!.user.id);
   await saveAccount({ role, session: b.session!, displayName: name || n, classes: [], marks: emptyMarks(), lastSync: null, lastError: null });
-  if (role === 'instructor') await syncNow();
+  if (teaches(role)) await syncNow();
 }
 
 /** re-read the role (a pending instructor is approved by the project owner) */
@@ -130,6 +130,26 @@ export async function refreshRole() {
   const b = await getBackend();
   const { role } = await readRole(b, a.session.user.id);
   await saveAccount({ ...a, role });
+}
+
+export interface InstructorAccount {
+  id: string;
+  display_name: string;
+  email: string;
+  role: 'instructor_pending' | 'instructor' | 'refused';
+  created_at: string;
+}
+
+/** owner only (the database refuses anyone else): instructor accounts, pending first */
+export async function instructorAccounts(): Promise<InstructorAccount[]> {
+  const b = await getBackend();
+  return (await b.rpc<InstructorAccount[]>('instructor_accounts', {})) ?? [];
+}
+
+/** owner only: approve (true) or refuse / withdraw (false) an instructor account */
+export async function setInstructor(userId: string, approve: boolean) {
+  const b = await getBackend();
+  await b.rpc('set_instructor', { p_user: userId, p_approve: approve });
 }
 
 export async function createClass(name: string, programmeId: string) {

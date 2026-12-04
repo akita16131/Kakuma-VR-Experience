@@ -17,7 +17,7 @@ not been built yet._
 | 10. End-to-end tests, screenshots, performance, docs | done |
 | C1. Curriculum research (CDACC, Red Seal, CWB, NITA, Kenya RPL) with sources | done: `docs/curriculum/sources.md` |
 | C2–C3. Courses: programmes → units → lessons, unit tests, Red Seal-style practice exams, practical logbook with sign-off, Portfolio of Evidence | done |
-| C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); **waiting for the Supabase project to be set up** (below) |
+| C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); schema installed on the project; the owner approval screen is in the app; **waiting for anonymous sign-ins and the owner account** (below) |
 | C5. Lesson content | **done in English for all 79 units** of the six programmes (101 lessons, 294 questions); the three safety-critical lessons (arc-welding safety, workplace safety, safe isolation) are also in Kiswahili, French and Arabic, and in Kiswahili the whole Level 4 unit "Perform Manual Arc (Stick) Welding" and the wheels and torque lesson, all as machine drafts; other lessons show in English with a note |
 
 ## Deliverables
@@ -64,11 +64,12 @@ Electrician 47; each practice exam shows what share of the real blueprint they c
 
 ## Needs a person
 
-1. GitHub Pages: in the repository settings, Pages › Source: **GitHub Actions** (the workflow's
-   token is not allowed to switch Pages on), and allow the branch under Environments ›
-   github-pages, or merge to `main`. The branch is pushed and CI passes.
-2. Supabase: run `supabase/schema.sql` in the SQL Editor, turn on anonymous sign-ins, create an
-   instructor account in the app and approve it with the SQL at the end of the schema file.
+1. Supabase (the schema is in; GitHub Pages is live at
+   https://akita16131.github.io/Kakuma-VR-Experience/): turn on anonymous sign-ins and turn off
+   email confirmation (Authentication › Sign In / Providers), sign up on the Class page, and make
+   that account the owner with the SQL at the end of `supabase/schema.sql`. Then approve
+   instructors on the Class page.
+2. Re-run `supabase/schema.sql` after each update of it (it is safe to run again).
 3. Build a core, flash it, record the `HEAP free=` line and run the checks in
    [calibration.md](docs/calibration.md) and [limitations.md](docs/limitations.md) section 1.
 4. Native-speaker review of the Kiswahili, French and Arabic drafts; a Turkana translation.

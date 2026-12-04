@@ -711,6 +711,17 @@
     "class.assign": "Donner du travail",
     "class.dueDate": "Date limite (facultatif)",
     "class.assignSend": "Donner à la classe",
-    "class.reviewEvidence": "Vérifier les preuves"
+    "class.reviewEvidence": "Vérifier les preuves",
+    "class.refusedTitle": "Non approuvé",
+    "class.refusedText": "L'administrateur de l'institut n'a pas approuvé ce compte de formateur, ou a retiré son approbation. Si vous pensez que c'est une erreur, demandez-lui, puis appuyez sur Vérifier à nouveau.",
+    "class.ownerTitle": "Comptes des formateurs",
+    "class.ownerNote": "Vous êtes le propriétaire de ce système de classes en ligne. N'approuvez que des personnes dont vous savez qu'elles sont formateurs : un formateur approuvé peut créer des classes et voir le travail des apprenants qui les rejoignent.",
+    "class.noPending": "Personne n'attend d'approbation.",
+    "class.acct.instructor_pending": "en attente d'approbation",
+    "class.acct.instructor": "approuvé",
+    "class.acct.refused": "non approuvé",
+    "class.approve": "Approuver",
+    "class.refuse": "Refuser",
+    "class.withdraw": "Retirer l'approbation"
   }
 }

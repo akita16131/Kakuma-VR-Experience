@@ -8,7 +8,8 @@
 --     they read and write only their own progress, results and evidence, read their class's
 --     assignments and messages, and send messages only to their instructor;
 --   * instructors sign up with email and password; they start as 'instructor_pending' and the
---     project owner approves them (bottom of this file); approved instructors create classes, see
+--     project owner approves or refuses them on the app's Class page (the owner is made once with
+--     the SQL at the bottom of this file); approved instructors create classes, see
 --     the records of learners in their classes, sign off evidence, assign work and message;
 --   * nobody can change their own role.
 -- Data kept: a display name (name or ID only), learning records, simulator result summaries and
@@ -18,9 +19,13 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   display_name text not null default '' check (char_length(display_name) <= 80),
-  role text not null default 'learner' check (role in ('learner', 'instructor_pending', 'instructor')),
+  role text not null default 'learner' check (role in ('learner', 'instructor_pending', 'instructor', 'refused', 'owner')),
   created_at timestamptz not null default now()
 );
+-- older installs: widen the role check to include 'refused' and 'owner'
+alter table public.profiles drop constraint if exists profiles_role_check;
+alter table public.profiles add constraint profiles_role_check
+  check (role in ('learner', 'instructor_pending', 'instructor', 'refused', 'owner'));
 
 create table if not exists public.classes (
   id uuid primary key default gen_random_uuid(),
@@ -133,7 +138,12 @@ create trigger on_auth_user_created after insert on auth.users
 -- ------------------------------------------------------------- helpers ------
 create or replace function public.is_instructor() returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from profiles where id = auth.uid() and role = 'instructor');
+  select exists (select 1 from profiles where id = auth.uid() and role in ('instructor', 'owner'));
+$$;
+
+create or replace function public.is_owner() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from profiles where id = auth.uid() and role = 'owner');
 $$;
 
 create or replace function public.teaches(learner uuid) returns boolean
@@ -191,6 +201,32 @@ begin
   if not found then raise exception 'no such entry'; end if;
 end $$;
 
+-- The owner lists the instructor accounts (with their sign-up email, so they can tell who is who)
+-- and approves, refuses or withdraws them. Nobody else can call these, and they never touch a
+-- learner or the owner.
+drop function if exists public.instructor_accounts();
+create function public.instructor_accounts()
+returns table (id uuid, display_name text, email text, role text, created_at timestamptz)
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not public.is_owner() then raise exception 'owner only'; end if;
+  return query
+    select p.id, p.display_name, u.email::text, p.role, p.created_at
+    from profiles p join auth.users u on u.id = p.id
+    where p.role in ('instructor_pending', 'instructor', 'refused')
+    order by (p.role = 'instructor_pending') desc, p.created_at desc;
+end $$;
+
+create or replace function public.set_instructor(p_user uuid, p_approve boolean)
+returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not public.is_owner() then raise exception 'owner only'; end if;
+  update profiles set role = case when p_approve then 'instructor' else 'refused' end
+  where id = p_user and role in ('instructor_pending', 'instructor', 'refused');
+  if not found then raise exception 'not an instructor account'; end if;
+end $$;
+
 -- ------------------------------------------------------- row-level security --
 alter table public.profiles enable row level security;
 alter table public.classes enable row level security;
@@ -214,9 +250,13 @@ grant select, insert, delete on public.assignments to authenticated;
 grant select, insert on public.messages to authenticated;
 revoke all on function public.join_class(text, text) from public, anon;
 revoke all on function public.review_logbook(uuid, text, text, text, text) from public, anon;
+revoke all on function public.instructor_accounts() from public, anon;
+revoke all on function public.set_instructor(uuid, boolean) from public, anon;
+grant execute on function public.instructor_accounts() to authenticated;
+grant execute on function public.set_instructor(uuid, boolean) to authenticated;
 grant execute on function public.join_class(text, text) to authenticated;
 grant execute on function public.review_logbook(uuid, text, text, text, text) to authenticated;
-grant execute on function public.is_instructor(), public.teaches(uuid), public.in_class(uuid), public.class_instructor(uuid) to authenticated;
+grant execute on function public.is_instructor(), public.is_owner(), public.teaches(uuid), public.in_class(uuid), public.class_instructor(uuid) to authenticated;
 
 drop policy if exists "profiles: self, my learners, my instructor" on public.profiles;
 create policy "profiles: self, my learners, my instructor" on public.profiles for select to authenticated
@@ -303,7 +343,13 @@ create policy "messages: send" on public.messages for insert to authenticated
               and (public.class_instructor(class_id) = auth.uid()                 -- instructor: anyone in the class
                    or to_user = public.class_instructor(class_id)));             -- learner: only the instructor
 
--- ------------------------------------------------------ approving instructors --
--- After an instructor has signed up in the app, run (with their email):
+-- ------------------------------------------------------------ the owner --
+-- Once: sign up on the app's Class page as an instructor with your own email, then run this
+-- (with that email) to make yourself the owner. From then on you approve or refuse instructors on
+-- the Class page, and you can teach classes yourself.
+--   update public.profiles set role = 'owner'
+--   where id = (select id from auth.users where email = 'you@example.org');
+--
+-- Without the app, an instructor can still be approved here:
 --   update public.profiles set role = 'instructor'
 --   where id = (select id from auth.users where email = 'instructor@example.org');

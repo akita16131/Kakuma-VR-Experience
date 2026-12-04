@@ -711,6 +711,17 @@
     "class.assign": "Toa kazi",
     "class.dueDate": "Tarehe ya mwisho (si lazima)",
     "class.assignSend": "Pa darasa kazi",
-    "class.reviewEvidence": "Kagua ushahidi"
+    "class.reviewEvidence": "Kagua ushahidi",
+    "class.refusedTitle": "Haijaidhinishwa",
+    "class.refusedText": "Msimamizi wa taasisi hajaidhinisha akaunti hii ya mkufunzi, au ameiondolea idhini. Ikiwa unadhani ni kosa, muulize, kisha bonyeza Kagua tena.",
+    "class.ownerTitle": "Akaunti za wakufunzi",
+    "class.ownerNote": "Wewe ndiye mmiliki wa mfumo huu wa madarasa ya mtandaoni. Idhinisha tu watu unaowajua kuwa ni wakufunzi: mkufunzi aliyeidhinishwa anaweza kuunda madarasa na kuona kazi za wanafunzi wanaojiunga nayo.",
+    "class.noPending": "Hakuna anayesubiri idhini.",
+    "class.acct.instructor_pending": "anasubiri idhini",
+    "class.acct.instructor": "ameidhinishwa",
+    "class.acct.refused": "hajaidhinishwa",
+    "class.approve": "Idhinisha",
+    "class.refuse": "Kataa",
+    "class.withdraw": "Ondoa idhini"
   }
 }

@@ -280,7 +280,7 @@ Kenya's RPL Policy Framework (2021) describes, including for refugees and throug
 
 **D39. Online classes: Supabase with row-level security, a small client, offline first.** The
 user chose Supabase. The data rules live in the database (`supabase/schema.sql`) and are tested on
-a local PostgreSQL with a stand-in auth schema (`supabase/test/run.sh`, 22 checks: learners
+a local PostgreSQL with a stand-in auth schema (`supabase/test/run.sh`, 22 checks at first: learners
 isolated from each other, no self-promotion, only the class instructor can sign off evidence,
 learners can only message their instructor). Learners join with a class code and anonymous
 sign-in (no email); instructors use email and are approved by the project owner. A ~250-line fetch
@@ -294,3 +294,15 @@ until the app restarted: it now always clears the lock. (2) Work done before cho
 stored as "guest" and was not carried over when joining a class: joining now adopts it. (3) The
 instructor's saved signer name loaded asynchronously and could overwrite a name just typed, so a
 sign-off went out unnamed: the saved name now only fills an empty field.
+
+**D41. An owner role approves instructors in the app; email confirmation off.** Approving an
+instructor by SQL needs the Supabase dashboard each time, so the project owner (made once by SQL)
+now approves, refuses or withdraws instructor accounts on the Class page, through two functions
+that check the caller is the owner (`instructor_accounts`, `set_instructor`; 11 more database
+checks, 33 in all). The owner sees each applicant's sign-up email, because a display name alone
+does not say who someone is; nobody else can read emails. The owner can also teach. Supabase's
+built-in email only reaches members of the project's team, a couple of times an hour, so most
+instructors could never confirm their address; with the owner's approval as the gate, the user
+chose to turn email confirmation off. The web build's LittleFS estimate was made informational:
+the web build splits lessons per unit for phones and is never flashed, and the core's own build is
+checked by `pack-esp.mjs`.

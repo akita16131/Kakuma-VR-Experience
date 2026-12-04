@@ -131,10 +131,49 @@ end $$;
 select pg_temp.expect_fail($$select review_logbook('00000000-0000-0000-0000-000000000001', 'e1', 'returned', 'x', 'x')$$, 'other instructor reviews evidence');
 commit;
 
+-- the owner: approves and refuses instructors; nobody else can
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000000f0', 'owner@example.org'), ('00000000-0000-0000-0000-0000000000c0', 'new@example.org');
+update profiles set role = 'owner' where id = '00000000-0000-0000-0000-0000000000f0';   -- as in the SQL editor
+begin;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000c0');
+select pg_temp.expect_fail($$select * from instructor_accounts()$$, 'pending instructor lists accounts');
+select pg_temp.expect_fail($$select set_instructor(auth.uid(), true)$$, 'pending instructor approves themself');
+commit;
+begin;
+select pg_temp.as_user('00000000-0000-0000-0000-00000000000a');
+select pg_temp.expect_fail($$select set_instructor('00000000-0000-0000-0000-0000000000c0', true)$$, 'instructor approves someone');
+commit;
+begin;
+select pg_temp.as_user('00000000-0000-0000-0000-000000000001');
+select pg_temp.expect_fail($$select * from instructor_accounts()$$, 'learner lists accounts');
+commit;
+begin;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000f0');
+do $$ begin
+  assert (select count(*) from instructor_accounts()) = 3, 'owner sees the 3 instructor accounts';
+  assert (select role from instructor_accounts() limit 1) = 'instructor_pending', 'pending accounts first';
+  assert (select email from instructor_accounts() where id = '00000000-0000-0000-0000-0000000000c0') = 'new@example.org', 'owner sees the email';
+  assert not exists (select 1 from instructor_accounts() where role = 'learner' or role = 'owner'), 'no learners or owner listed';
+  perform set_instructor('00000000-0000-0000-0000-0000000000c0', true);
+  assert (select a.role from instructor_accounts() a where a.id = '00000000-0000-0000-0000-0000000000c0') = 'instructor', 'owner approves';
+  perform set_instructor('00000000-0000-0000-0000-0000000000c0', false);
+  assert (select a.role from instructor_accounts() a where a.id = '00000000-0000-0000-0000-0000000000c0') = 'refused', 'owner refuses (withdraws)';
+  raise notice 'ok: owner lists, approves and refuses instructors';
+end $$;
+select pg_temp.expect_fail($$select set_instructor('00000000-0000-0000-0000-000000000001', true)$$, 'owner turns a learner into an instructor');
+select pg_temp.expect_fail($$select set_instructor(auth.uid(), false)$$, 'owner refuses themself');
+insert into classes (name, programme_id) values ('Owner class', 'ei-4');
+commit;
+begin;
+select pg_temp.as_user('00000000-0000-0000-0000-0000000000c0');
+select pg_temp.expect_fail($$insert into classes (name, programme_id) values ('x', 'wel-4')$$, 'refused instructor creates a class');
+commit;
+
 -- signed-out visitors get nothing
 begin;
 set local role anon;
 select pg_temp.expect_fail($$select * from learning_records$$, 'anon reads records');
 select pg_temp.expect_fail($$select * from join_class('KAK123', 'x')$$, 'anon joins a class');
+select pg_temp.expect_fail($$select * from instructor_accounts()$$, 'anon lists instructor accounts');
 commit;
 \echo ALL RLS TESTS PASSED

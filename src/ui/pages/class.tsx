@@ -7,7 +7,7 @@ import { t } from '../../i18n';
 import { Icon } from '../icons';
 import { Card, BigButton } from '../components';
 import { app, refreshLearners } from '../app-state';
-import { online, joinClass, instructorSignIn, instructorSignUp, refreshRole, createClass, postAssignment, sendMessage, signOut, syncNow } from '../../sync/account';
+import { online, joinClass, instructorSignIn, instructorSignUp, refreshRole, createClass, postAssignment, sendMessage, signOut, syncNow, instructorAccounts, setInstructor, type InstructorAccount } from '../../sync/account';
 import type { Assignment, ClassInfo, Message } from '../../sync/sync';
 import { PROGRAMMES, programmeById, unitsOfProgramme, unitById } from '../../curriculum/catalog';
 
@@ -36,7 +36,20 @@ export function ClassPage() {
       <h2>
         <Icon name="users" /> {t('class.title')}
       </h2>
-      {!a ? <SignedOut /> : a.role === 'learner' ? <LearnerClass /> : a.role === 'instructor_pending' ? <Pending /> : <InstructorClasses />}
+      {!a ? (
+        <SignedOut />
+      ) : a.role === 'learner' ? (
+        <LearnerClass />
+      ) : a.role === 'instructor_pending' ? (
+        <Pending />
+      ) : a.role === 'refused' ? (
+        <Pending refused />
+      ) : (
+        <>
+          {a.role === 'owner' && <OwnerApprovals />}
+          <InstructorClasses />
+        </>
+      )}
       {a && <SyncBar />}
     </div>
   );
@@ -168,14 +181,56 @@ function SignedOut() {
   );
 }
 
-function Pending() {
+function Pending({ refused }: { refused?: boolean }) {
   const r = useAsync();
   return (
     <Card>
-      <h3>{t('class.pendingTitle')}</h3>
-      <p>{t('class.pendingText')}</p>
+      <h3>{t(refused ? 'class.refusedTitle' : 'class.pendingTitle')}</h3>
+      <p>{t(refused ? 'class.refusedText' : 'class.pendingText')}</p>
       {r.err && <p class="bad-text">{r.err}</p>}
       <BigButton icon="replay" label={t('class.checkAgain')} onClick={() => void r.run(refreshRole)} disabled={r.busy} />
+    </Card>
+  );
+}
+
+// --------------------------------------------------------------------- owner --
+/** the project owner approves, refuses or withdraws instructor accounts (the database checks it) */
+function OwnerApprovals() {
+  const [list, setList] = useState<InstructorAccount[] | null>(null);
+  const r = useAsync();
+  const load = () => r.run(async () => setList(await instructorAccounts()));
+  useEffect(() => {
+    void load();
+  }, []);
+  const pending = list?.filter((x) => x.role === 'instructor_pending') ?? [];
+  const decide = (x: InstructorAccount, approve: boolean) =>
+    r.run(async () => {
+      await setInstructor(x.id, approve);
+      setList(await instructorAccounts());
+    });
+  return (
+    <Card>
+      <h3>
+        <Icon name="lock" /> {t('class.ownerTitle')}
+      </h3>
+      <p class="muted">{t('class.ownerNote')}</p>
+      {r.err && <p class="bad-text">{r.err}</p>}
+      {list && pending.length === 0 && <p data-testid="no-pending">{t('class.noPending')}</p>}
+      <ul class="assign-list" data-testid="instructor-accounts">
+        {(list ?? []).map((x) => (
+          <li>
+            <b>{x.display_name || '—'}</b> <small class="muted" dir="ltr">{x.email}</small>
+            <div class="muted">
+              {t('class.acct.' + x.role)} · {new Date(x.created_at).toLocaleDateString()}
+            </div>
+            <div class="actions">
+              {x.role !== 'instructor' && <BigButton icon="check" label={t('class.approve')} onClick={() => void decide(x, true)} disabled={r.busy} testid={'approve-' + x.id} />}
+              {x.role !== 'refused' && <BigButton icon="x" tone="plain" label={t(x.role === 'instructor' ? 'class.withdraw' : 'class.refuse')} onClick={() => void decide(x, false)} disabled={r.busy} testid={'refuse-' + x.id} />}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <BigButton icon="replay" tone="plain" label={t('class.checkAgain')} onClick={() => void load()} disabled={r.busy} />
     </Card>
   );
 }

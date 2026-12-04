@@ -143,7 +143,8 @@ hash on this device; it keeps learners out of the instructor area but is not enc
 criteria to check. Sign off or return with feedback; your name goes on the sign-off.
 
 **Class page**: create an instructor account with email and password; the institute's
-administrator approves it (once, in the database). Then create a class for a programme and give
+administrator (the owner) approves it on their own Class page, where pending accounts are listed
+with **Approve** and **Refuse**. The owner can also withdraw an approval later. Then create a class for a programme and give
 learners its **join code**. You can set work (a unit, a unit test, a practice exam) with a due
 date, send announcements or messages to one learner, and see your learners' progress, test results,
 simulator scores and evidence in the usual instructor pages after each sync. Learners can only

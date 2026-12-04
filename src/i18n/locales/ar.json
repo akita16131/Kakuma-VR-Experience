@@ -711,6 +711,17 @@
     "class.assign": "كلّف بعمل",
     "class.dueDate": "الموعد النهائي (اختياري)",
     "class.assignSend": "كلّف الصف",
-    "class.reviewEvidence": "راجع الأدلّة"
+    "class.reviewEvidence": "راجع الأدلّة",
+    "class.refusedTitle": "غير موافَق عليه",
+    "class.refusedText": "لم يوافق مسؤول المعهد على حساب المدرّب هذا، أو سحب موافقته. إن كنت تظن أن هذا خطأ فاسأله، ثم اضغط «تحقّق مجدّدًا».",
+    "class.ownerTitle": "حسابات المدرّبين",
+    "class.ownerNote": "أنت مالك نظام الصفوف الإلكترونية هذا. لا توافق إلا على أشخاص تعرف أنهم مدرّبون: المدرّب الموافَق عليه يستطيع إنشاء صفوف ورؤية أعمال المتدرّبين الذين ينضمّون إليها.",
+    "class.noPending": "لا أحد ينتظر الموافقة.",
+    "class.acct.instructor_pending": "ينتظر الموافقة",
+    "class.acct.instructor": "موافَق عليه",
+    "class.acct.refused": "غير موافَق عليه",
+    "class.approve": "موافقة",
+    "class.refuse": "رفض",
+    "class.withdraw": "سحب الموافقة"
   }
 }
