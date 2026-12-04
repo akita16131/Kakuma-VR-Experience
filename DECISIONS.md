@@ -298,8 +298,8 @@ sign-off went out unnamed: the saved name now only fills an empty field.
 **D41. An owner role approves instructors in the app; email confirmation off.** Approving an
 instructor by SQL needs the Supabase dashboard each time, so the project owner (made once by SQL)
 now approves, refuses or withdraws instructor accounts on the Class page, through two functions
-that check the caller is the owner (`instructor_accounts`, `set_instructor`; 11 more database
-checks, 33 in all). The owner sees each applicant's sign-up email, because a display name alone
+that check the caller is the owner (`instructor_accounts`, `set_instructor`; 9 more database
+checks, 31 in all). The owner sees each applicant's sign-up email, because a display name alone
 does not say who someone is; nobody else can read emails. The owner can also teach. Supabase's
 built-in email only reaches members of the project's team, a couple of times an hour, so most
 instructors could never confirm their address; with the owner's approval as the gate, the user
