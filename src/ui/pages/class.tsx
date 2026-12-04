@@ -110,7 +110,7 @@ function SignedOut() {
           disabled={j.busy || code.trim().length < 4 || !name.trim()}
           onClick={() =>
             void j.run(async () => {
-              const r = await joinClass(code, name, st.learnerId);
+              const r = await joinClass(code, name, st.learnerId ?? 'guest');
               await refreshLearners();
               app.set({ learnerId: r.uid });
             })

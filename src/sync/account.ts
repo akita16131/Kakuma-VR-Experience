@@ -162,34 +162,38 @@ let running: Promise<void> | null = null;
 
 export function syncNow(): Promise<void> {
   if (running) return running;
-  running = (async () => {
-    const a = online.get().account;
-    if (!a) return;
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      online.set({ status: 'offline', detail: '' });
-      return;
-    }
-    online.set({ busy: true, status: 'syncing' });
-    try {
-      const b = await getBackend();
-      b.session = a.session;
-      const s = new Sync(b, localStore, structuredClone(a));
-      const r = await s.run();
-      await saveAccount({ ...s.account, session: b.session ?? a.session });
-      const [assignments, messages] = await Promise.all([db.setting<Assignment[]>('remoteAssignments', []), db.setting<Message[]>('messages', [])]);
-      online.set({ status: 'ok', detail: `↑${r.pushed} ↓${r.pulled}`, assignments, messages });
-      if (r.pulled) await refreshLearners();
-    } catch (e) {
-      const msg = explain(e);
-      online.set({ status: msg === 'offline' ? 'offline' : 'error', detail: msg });
-      const cur = online.get().account;
-      if (cur) await saveAccount({ ...cur, lastError: msg });
-    } finally {
-      online.set({ busy: false });
-      running = null;
-    }
-  })();
+  running = doSync().finally(() => {
+    // always cleared, whatever path doSync took (an early return once left it set for good)
+    running = null;
+  });
   return running;
+}
+
+async function doSync(): Promise<void> {
+  const a = online.get().account;
+  if (!a) return;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    online.set({ status: 'offline', detail: '' });
+    return;
+  }
+  online.set({ busy: true, status: 'syncing' });
+  try {
+    const b = await getBackend();
+    b.session = a.session;
+    const s = new Sync(b, localStore, structuredClone(a));
+    const r = await s.run();
+    await saveAccount({ ...s.account, session: b.session ?? a.session });
+    const [assignments, messages] = await Promise.all([db.setting<Assignment[]>('remoteAssignments', []), db.setting<Message[]>('messages', [])]);
+    online.set({ status: 'ok', detail: `↑${r.pushed} ↓${r.pulled}`, assignments, messages });
+    if (r.pulled) await refreshLearners();
+  } catch (e) {
+    const msg = explain(e);
+    online.set({ status: msg === 'offline' ? 'offline' : 'error', detail: msg });
+    const cur = online.get().account;
+    if (cur) await saveAccount({ ...cur, lastError: msg });
+  } finally {
+    online.set({ busy: false });
+  }
 }
 
 let timer: ReturnType<typeof setInterval> | null = null;

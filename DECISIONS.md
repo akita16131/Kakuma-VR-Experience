@@ -259,3 +259,38 @@ app opened offline but switching language did not. The dynamic import of a langu
 an `Origin` header, the server answered `Vary: Origin`, and the precached copy (fetched without one)
 did not match, so the worker fell back to the HTML page. GitHub Pages also sends `Vary`. The
 precache is keyed by URL only, which is right for hashed, immutable build files.
+
+## Curriculum and online classes
+
+**D37. The course structure is CDACC's; the lesson text is ours.** Unit codes and titles (79 across
+six programmes) are copied from CDACC's published assessment timetable and checked by a script.
+CDACC sells its full curricula, so learning outcomes, lessons and questions are written for this
+app, marked as drafts (`status`, `verified: false`) for instructors to check against the
+institute's licensed copy. Units that CDACC repeats across trades (digital literacy, mathematics,
+drawing, workshop) are written once and mapped to every code. Questions follow the Red Seal format
+(four options, one right, an explanation) and are tagged with Red Seal tasks so practice exams can
+be drawn in the official proportions (`redseal.json`, from the Red Seal exam pages); a practice exam
+reports honestly how much of the real blueprint the written questions cover.
+
+**D38. Qualification is through assessment, and the app builds the evidence.** The app cannot award
+a CDACC certificate, a NITA grade, a Red Seal or a CWB ticket. It teaches every unit, gives
+simulator and on-screen practice, and builds a Portfolio of Evidence (lessons, unit tests,
+simulator results, photographed real tasks signed off by an instructor), the form of evidence
+Kenya's RPL Policy Framework (2021) describes, including for refugees and through e-RPL.
+
+**D39. Online classes: Supabase with row-level security, a small client, offline first.** The
+user chose Supabase. The data rules live in the database (`supabase/schema.sql`) and are tested on
+a local PostgreSQL with a stand-in auth schema (`supabase/test/run.sh`, 22 checks: learners
+isolated from each other, no self-promotion, only the class instructor can sign off evidence,
+learners can only message their instructor). Learners join with a class code and anonymous
+sign-in (no email); instructors use email and are approved by the project owner. A ~250-line fetch
+client replaces supabase-js (~45 kB). The phone remains the source of truth; sync pushes and pulls
+changes by `updated_at`, in pages, idempotently. Simulator timelines stay on the phone (only
+scores, verdicts and fixes are synced). Photos are shrunk to ≤ 960 px JPEG before storage.
+
+**D40. Three bugs found by the end-to-end tests of the class page.** (1) `syncNow` returned early
+when nobody was signed in without clearing its "running" promise, so every later sync was skipped
+until the app restarted: it now always clears the lock. (2) Work done before choosing a learner is
+stored as "guest" and was not carried over when joining a class: joining now adopts it. (3) The
+instructor's saved signer name loaded asynchronously and could overwrite a name just typed, so a
+sign-off went out unnamed: the saved name now only fills an empty field.

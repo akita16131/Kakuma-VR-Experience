@@ -629,7 +629,8 @@ function LogbookReview() {
   const load = () => void db.logbook().then((es) => setEntries(es.sort((a, b) => b.createdAt - a.createdAt)));
   useEffect(() => {
     load();
-    void db.setting('signerName', '').then(setSigner);
+    // the saved name only fills an empty field: never overwrite what the instructor has typed
+    void db.setting('signerName', '').then((v) => setSigner((cur) => cur || v));
   }, []);
   const decide = async (e: LogbookEntry, status: 'signed' | 'returned') => {
     await db.saveSetting('signerName', signer);
