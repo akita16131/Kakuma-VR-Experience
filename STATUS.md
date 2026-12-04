@@ -15,17 +15,17 @@ not been built yet._
 | 8. Firmware Wi-Fi + WebSocket + LittleFS, compiled; flashing guide | done (compiled, not flashed) |
 | 9. Languages (en, sw, fr, ar RTL, Turkana draft), accessibility, PWA, Pages workflow | done; translations need native review |
 | 10. End-to-end tests, screenshots, performance, docs | done |
+| C1. Curriculum research (CDACC, Red Seal, CWB, NITA, Kenya RPL) with sources | done: `docs/curriculum/sources.md` |
+| C2–C3. Courses: programmes → units → lessons, unit tests, Red Seal-style practice exams, practical logbook with sign-off, Portfolio of Evidence | done |
+| C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); **waiting for the Supabase project to be set up** (below) |
+| C5. Lesson content | **Level 4 done** for all three programmes (33 units, 55 lessons, 170 questions); **Level 5 not started** (outlines and outcomes only) |
 
 ## Deliverables
 
 - **App, locally:** `npm ci && npm run dev` (see [README.md](README.md)).
-- **PWA URL:** `https://akita16131.github.io/Kakuma-VR-Experience/` **is not live yet.** The code
-  could not be pushed from the build session: GitHub answered 403 to every push, because the Claude
-  GitHub App is not installed on the repository (or the account is not connected). The work is in
-  local commits on branch `claude/sweet-wright-dymn5n`. Once pushed, `.github/workflows/pages.yml`
-  builds and deploys on push to `main` or any `claude/**` branch. The first run may need Pages
-  enabled (Settings › Pages › Source: GitHub Actions), and deploying from a non-default branch may
-  need that branch allowed in Settings › Environments › github-pages.
+- **PWA URL:** `https://akita16131.github.io/Kakuma-VR-Experience/` **is not live yet.** The
+  branch `claude/sweet-wright-dymn5n` is pushed and CI passes on GitHub, but the Pages deploy
+  fails because Pages is not enabled for the repository (see "Needs a person").
 - **Firmware:** `firmware/KakumaTrainerCore/` compiles with arduino-cli (esp32 core 2.0.17, Huge APP
   partition): 1,638,085 B flash, 58,780 B static RAM. Flashing guide with LittleFS:
   [firmware/FLASHING.md](firmware/FLASHING.md).
@@ -45,11 +45,32 @@ not been built yet._
 - Free heap with Bluetooth and Wi-Fi together cannot be measured without a core (D24); a
   transport switch on a long button press is implemented in case it is tight.
 
+## Curriculum coverage
+
+| Programme (CDACC) | Units | With lessons |
+|---|---|---|
+| Welding (MMA and GMA) Level 4 | 10 | 10 |
+| Automotive Technology Level 4 | 14 | 14 |
+| Electrical Installation Level 4 | 9 | 9 |
+| Welding and Fabrication Level 5 | 15 | 0 |
+| Automotive Technology Level 5 | 18 | 0 |
+| Electrical Installation Level 5 | 13 | 0 |
+
+Shared units (digital literacy, workplace skills, mathematics, drawing, science, workshop,
+attachment) are written once and count for every programme that lists them. All lessons and
+outcomes are drafts for an instructor to check against the institute's licensed CDACC curricula.
+Red Seal-tagged questions so far: Welder 52, Automotive Service Technician 34, Construction
+Electrician 26; each practice exam shows what share of the real blueprint they cover.
+
 ## Needs a person
 
-1. Push the branch (connect GitHub / install the Claude GitHub App), then check the Pages run.
-2. Build a core, flash it, record the `HEAP free=` line and run the checks in
+1. GitHub Pages: in the repository settings, Pages › Source: **GitHub Actions** (the workflow's
+   token is not allowed to switch Pages on), and allow the branch under Environments ›
+   github-pages, or merge to `main`. The branch is pushed and CI passes.
+2. Supabase: run `supabase/schema.sql` in the SQL Editor, turn on anonymous sign-ins, create an
+   instructor account in the app and approve it with the SQL at the end of the schema file.
+3. Build a core, flash it, record the `HEAP free=` line and run the checks in
    [calibration.md](docs/calibration.md) and [limitations.md](docs/limitations.md) section 1.
-3. Native-speaker review of the Kiswahili, French and Arabic drafts; a Turkana translation.
-4. An instructor's review of the targets marked `verified: false` and the competency thresholds;
+4. Native-speaker review of the Kiswahili, French and Arabic drafts; a Turkana translation.
+5. An instructor's review of the targets marked `verified: false` and the competency thresholds;
    the institute's unit codes.

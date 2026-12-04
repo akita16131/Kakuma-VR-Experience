@@ -87,6 +87,34 @@ defects found and **what caused each one** (tap a defect to jump to that moment)
 replay: drag the timeline to see the tool, the bead and the gauges at any moment, with a reference
 bead behind yours. **Progress** shows your scores over time and which competencies you have met.
 
+### Courses (the Learn page)
+
+The graduation-cap icon opens the courses: Welding, Automotive Technology and Electrical
+Installation at Levels 4 and 5, each with the official TVET CDACC units. Open a unit to see what
+you will be able to do, its lessons, its unit test and its practical tasks.
+
+- **Lessons** have short checks: answer them to see if you understood, with the reason.
+- The **unit test** draws from the unit's questions; the pass mark is 70 %, as in the Red Seal exam.
+  You can repeat it; your best score is kept.
+- **Practice exams** in the style of the Red Seal exam draw questions in the same proportions as the
+  real exam and tell you how much of the real exam the written questions cover so far.
+- **Practical tasks** are either done in the trainer (they open the exercise) or on real equipment:
+  do the task under supervision, then **Add evidence**: photos and a note. Your instructor signs it
+  off or returns it with feedback.
+- The **Portfolio of Evidence** (on each programme page) collects all of this, unit by unit, ready
+  to print for your assessment or a Recognition of Prior Learning application.
+
+The app cannot give you the certificate: TVET CDACC (or NITA) assesses you. *How to get the
+qualification* on the Learn page explains the route.
+
+### Online class (the Class page)
+
+If your instructor runs an online class, open the people icon, type the **class code** and your
+name, and press **Join**. No email or phone number is needed. Your work on the phone moves to your
+class account. From then on, whenever the phone has internet, it syncs: your progress and evidence go
+to your instructor, and their assignments, messages and sign-offs come back. Everything still
+works offline.
+
 ## For instructors
 
 ### The instructor area
@@ -108,6 +136,18 @@ hash on this device; it keeps learners out of the instructor area but is not enc
   values.
 - **Demo class**: creates three simulated learners with emulator attempts, to try the dashboards.
   Everything it makes is marked SIMULATED.
+
+### Evidence and online classes
+
+**Instructor › Evidence** lists practical tasks learners submitted, with their photos and the
+criteria to check. Sign off or return with feedback; your name goes on the sign-off.
+
+**Class page**: create an instructor account with email and password; the institute's
+administrator approves it (once, in the database). Then create a class for a programme and give
+learners its **join code**. You can set work (a unit, a unit test, a practice exam) with a due
+date, send announcements or messages to one learner, and see your learners' progress, test results,
+simulator scores and evidence in the usual instructor pages after each sync. Learners can only
+message you, never each other, and cannot see each other's work.
 
 ### The Device page
 

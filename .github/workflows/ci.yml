@@ -67,3 +67,11 @@ jobs:
           path: |
             firmware/build/*.bin
             firmware/build/compile.log
+  database:
+    # supabase/schema.sql and its row-level security, on the runner's own PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Row-level security tests (22 checks)
+        run: supabase/test/run.sh
