@@ -129,6 +129,8 @@ export const db = {
   logbook: () => all<LogbookEntry>('logbook'),
   logbookOf: async (learnerId: string) => (await all<LogbookEntry>('logbook')).filter((r) => r.learnerId === learnerId),
   saveLogbook: (e: LogbookEntry) => put('logbook', { ...e, updatedAt: Date.now() }),
+  /** store exactly as given (sync: keeps the server's updatedAt) */
+  putLogbookRaw: (e: LogbookEntry) => put('logbook', e),
   deleteLogbook: (id: string) => del('logbook', id),
 };
 

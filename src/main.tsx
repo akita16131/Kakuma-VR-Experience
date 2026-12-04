@@ -8,6 +8,7 @@ import { setWeldingStandards } from './exercises/welding';
 import type { WeldingStandards } from './domain/welding/standards';
 import { WebSocketSource } from './input/sources';
 import './exercises/all';
+import { loadAccount } from './sync/account';
 
 async function boot() {
   let settings: Settings = DEFAULT_SETTINGS;
@@ -23,6 +24,8 @@ async function boot() {
   document.documentElement.dataset.theme = settings.theme;
   await setLang(settings.lang);
   render(<App />, document.getElementById('app')!);
+  // online class (optional): restore the sign-in and sync in the background when online
+  void loadAccount().catch((e) => console.warn('account', e));
   // served by the core: talk to it over its Wi-Fi; otherwise start with the emulator (demo)
   void connect(WebSocketSource.servedByCore() ? 'websocket' : 'emulator');
   // offline PWA: secure contexts only (https, or a production build on localhost); never on the core's plain-http page

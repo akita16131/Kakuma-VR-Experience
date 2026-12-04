@@ -51,6 +51,7 @@ select pg_temp.as_user('00000000-0000-0000-0000-000000000001');
 do $$ declare r record; begin
   select * into r from join_class('kak123', 'Amani');
   assert r.class_name = 'Welding A', 'join by code (case-insensitive)';
+  assert r.instructor_id = '00000000-0000-0000-0000-00000000000a', 'join returns the instructor id';
   raise notice 'ok: learner joined %', r.class_name;
 end $$;
 select pg_temp.expect_fail($$select * from join_class('NOPE00', 'Amani')$$, 'join with a wrong code');

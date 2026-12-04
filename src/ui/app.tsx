@@ -14,6 +14,7 @@ import { TranslationsPage } from './pages/translations';
 import { AboutPage } from './pages/about';
 import { HeadsetPage } from './pages/headset';
 import { LearnPage } from './pages/learn';
+import { ClassPage } from './pages/class';
 import { db } from '../store/db';
 import { Housing } from '../protocol/packets';
 
@@ -70,6 +71,9 @@ export function App() {
     case 'instructor':
       body = <InstructorPage tab={a} sub={b} />;
       break;
+    case 'class':
+      body = <ClassPage />;
+      break;
     case 'learn':
       body = <LearnPage key={route.join('/')} route={route.slice(1)} />;
       break;
@@ -97,6 +101,9 @@ export function App() {
         <nav class="nav">
           <a href="#/learn" class={page === 'learn' ? 'on' : ''} aria-label={t('nav.learn')} title={t('nav.learn')} data-testid="nav-learn">
             <Icon name="grad" />
+          </a>
+          <a href="#/class" class={page === 'class' ? 'on' : ''} aria-label={t('nav.class')} title={t('nav.class')} data-testid="nav-class">
+            <Icon name="users" />
           </a>
           <a href="#/progress" class={page === 'progress' ? 'on' : ''} aria-label={t('nav.progress')} title={t('nav.progress')}>
             <Icon name="chart" />

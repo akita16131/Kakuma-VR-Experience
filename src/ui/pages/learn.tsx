@@ -36,6 +36,8 @@ import type { Lesson, Programme, Question, RedSealTrade, UnitContent } from '../
 import { Blocks, Inline } from '../learn/render';
 import { shrinkPhoto } from '../learn/photo';
 import { exerciseById } from '../../exercises/registry';
+import { online } from '../../sync/account';
+import { AssignmentList } from './class';
 
 const TRADE_ICON: Record<Programme['trade'], string> = { welding: 'weld', motor: 'torque', electrical: 'tester' };
 
@@ -115,11 +117,20 @@ function Head({ back, icon, title, children }: { back: string; icon: string; tit
 function ProgrammesView() {
   const learnerId = useLearner();
   const { recs } = useRecords(learnerId);
+  const o = online.use();
   return (
     <div class="learn" data-testid="learn">
       <h2>
         <Icon name="grad" /> {t('learn.title')}
       </h2>
+      {o.account?.role === 'learner' && o.assignments.length > 0 && (
+        <Card>
+          <h3>
+            <Icon name="clipboard" /> {t('class.assignedToYou')}
+          </h3>
+          <AssignmentList items={o.assignments} />
+        </Card>
+      )}
       <Card class="note">
         <Icon name="info" /> {t('learn.honesty')}{' '}
         <a class="link" href="#/learn/route">

@@ -156,8 +156,9 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- A learner joins with the code their instructor gives them.
-create or replace function public.join_class(p_code text, p_name text)
-returns table (class_id uuid, class_name text, programme_id text, instructor_name text)
+drop function if exists public.join_class(text, text);
+create function public.join_class(p_code text, p_name text)
+returns table (class_id uuid, class_name text, programme_id text, instructor_id uuid, instructor_name text)
 language plpgsql security definer set search_path = public as $$
 declare c classes;
 begin
@@ -169,7 +170,7 @@ begin
     values (c.id, auth.uid(), left(trim(p_name), 80))
     on conflict on constraint class_members_pkey do update set learner_name = excluded.learner_name;
   update profiles set display_name = left(trim(p_name), 80) where id = auth.uid();
-  return query select c.id, c.name, c.programme_id, (select display_name from profiles where id = c.instructor_id);
+  return query select c.id, c.name, c.programme_id, c.instructor_id, (select display_name from profiles where id = c.instructor_id);
 end $$;
 
 -- An instructor signs off or returns a learner's evidence (only these columns can change).

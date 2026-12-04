@@ -12,6 +12,8 @@ export interface Learner {
   /** demo learners created by the app are labelled simulated */
   simulated: boolean;
   archived?: boolean;
+  /** a learner who joined an online class (id = their server account id) */
+  remote?: boolean;
 }
 
 export interface AttemptRecord {

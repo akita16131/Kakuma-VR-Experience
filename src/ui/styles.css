@@ -1407,3 +1407,26 @@ textarea {
     display: none !important;
   }
 }
+.assign-list,
+.msg-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.assign-list li,
+.msg-list li {
+  padding: 0.5rem 0;
+  border-block-end: 1px solid var(--line);
+}
+.msg-list li.mine {
+  padding-inline-start: 1.5rem;
+}
+.msg-list p {
+  margin: 0.2rem 0;
+  white-space: pre-wrap;
+}
+.code {
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.2em;
+  font-size: 1.6rem;
+}

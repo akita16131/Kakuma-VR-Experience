@@ -39,7 +39,7 @@ const num = (x: unknown, def = 0) => (typeof x === 'number' && Number.isFinite(x
 export function normalise(d: Record<string, unknown>): BackupFile {
   const learners: Learner[] = arr(d.learners)
     .filter((l): l is Record<string, unknown> => !!l && typeof l === 'object' && typeof (l as Record<string, unknown>).id === 'string')
-    .map((l) => ({ id: str(l.id), name: str(l.name, str(l.id)), createdAt: num(l.createdAt, Date.now()), simulated: !!l.simulated, archived: !!l.archived }));
+    .map((l) => ({ id: str(l.id), name: str(l.name, str(l.id)), createdAt: num(l.createdAt, Date.now()), simulated: !!l.simulated, archived: !!l.archived, ...(l.remote ? { remote: true } : {}) }));
   const ids = new Set(learners.map((l) => l.id));
   const attempts: AttemptRecord[] = arr(d.attempts)
     .filter((a): a is Record<string, unknown> => !!a && typeof a === 'object' && typeof (a as Record<string, unknown>).id === 'string')
