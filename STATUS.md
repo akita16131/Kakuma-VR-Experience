@@ -18,7 +18,7 @@ not been built yet._
 | C1. Curriculum research (CDACC, Red Seal, CWB, NITA, Kenya RPL) with sources | done: `docs/curriculum/sources.md` |
 | C2–C3. Courses: programmes → units → lessons, unit tests, Red Seal-style practice exams, practical logbook with sign-off, Portfolio of Evidence | done |
 | C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); **waiting for the Supabase project to be set up** (below) |
-| C5. Lesson content | **done in English for all 79 units** of the six programmes (101 lessons, 294 questions); the three safety-critical lessons (arc-welding safety, workplace safety, safe isolation) are also in Kiswahili, French and Arabic, and the three lessons that open trainer exercises (striking the arc, welding technique, wheels and torque) in Kiswahili, all as machine drafts; other lessons show in English with a note |
+| C5. Lesson content | **done in English for all 79 units** of the six programmes (101 lessons, 294 questions); the three safety-critical lessons (arc-welding safety, workplace safety, safe isolation) are also in Kiswahili, French and Arabic, and in Kiswahili the whole of Shielded Metal Arc Welding (Level 4) and the wheels and torque lesson, all as machine drafts; other lessons show in English with a note |
 
 ## Deliverables
 
