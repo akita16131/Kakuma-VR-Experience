@@ -1,0 +1,37 @@
+{
+  "id": "wef-gas-5",
+  "codes": [
+    "ENG/OS/WEF/CR/02/5/B"
+  ],
+  "title": "Perform Soldering and Gas Welding",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Soft soldering, brazing, oxy-acetylene welding in positions, and oxy-fuel cutting.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Solder and braze joints in steel, copper and brass"
+    },
+    {
+      "id": "lo2",
+      "text": "Gas weld steel in flat, horizontal and vertical positions"
+    },
+    {
+      "id": "lo3",
+      "text": "Cut and bevel plate with the oxy-fuel torch"
+    },
+    {
+      "id": "lo4",
+      "text": "Select fluxes and filler metals"
+    },
+    {
+      "id": "lo5",
+      "text": "Inspect and correct defects"
+    }
+  ],
+  "redSeal": [
+    "welder:C-10"
+  ],
+  "practicals": []
+}

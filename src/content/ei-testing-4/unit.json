@@ -1,0 +1,108 @@
+{
+  "id": "ei-testing-4",
+  "codes": [
+    "ENG/OS/EI/CR/02/4/B"
+  ],
+  "title": "Perform Testing of Electrical Installation",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Safe isolation, inspection and the test sequence: continuity, insulation resistance, polarity, earth-fault loop and RCD tests.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Carry out safe isolation: isolate, lock off, prove the tester, test, prove again"
+    },
+    {
+      "id": "lo2",
+      "text": "Inspect an installation visually before testing"
+    },
+    {
+      "id": "lo3",
+      "text": "Test continuity of protective conductors and ring circuits"
+    },
+    {
+      "id": "lo4",
+      "text": "Test insulation resistance and polarity"
+    },
+    {
+      "id": "lo5",
+      "text": "Test earth-fault loop impedance and RCD operation and record results"
+    }
+  ],
+  "redSeal": [
+    "ce:A-1",
+    "ce:A-5",
+    "ce:B-11"
+  ],
+  "practicals": [
+    {
+      "id": "sim-iso",
+      "title": "Safe isolation in the trainer",
+      "kind": "sim",
+      "exerciseId": "iso-single",
+      "steps": [
+        "Isolate and lock off",
+        "Prove the tester, test L–N, L–E, N–E, prove again",
+        "Declare dead"
+      ],
+      "criteria": [
+        "Pass with no extra or missing steps"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "sim-iso-light",
+      "title": "Safe isolation, lighting circuit",
+      "kind": "sim",
+      "exerciseId": "iso-lighting",
+      "steps": [
+        "As above with the switch wires"
+      ],
+      "criteria": [
+        "Pass"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "sim-iso-fault",
+      "title": "Act on what you find",
+      "kind": "sim",
+      "exerciseId": "iso-fault",
+      "steps": [
+        "Follow the procedure; stop and report if live or if the tester fails"
+      ],
+      "criteria": [
+        "Correct decision in every scenario"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "real-iso",
+      "title": "Safe isolation on a training board",
+      "kind": "workshop",
+      "steps": [
+        "Identify the circuit, isolate and lock off",
+        "Prove the voltage indicator on a proving unit",
+        "Test all conductor combinations",
+        "Prove the indicator again; record"
+      ],
+      "criteria": [
+        "Sequence complete and in order",
+        "Lock and tag applied",
+        "Proving unit used before and after"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Training board supplied through an RCD; instructor present."
+    }
+  ]
+}

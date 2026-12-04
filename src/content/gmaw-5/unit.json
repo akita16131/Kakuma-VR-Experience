@@ -1,0 +1,37 @@
+{
+  "id": "gmaw-5",
+  "codes": [
+    "ENG/OS/WEF/CR/04/5/B"
+  ],
+  "title": "Perform Gas Metal Arc Welding (GMAW)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "MIG/MAG and flux-cored welding in positions; transfer modes; steel, stainless and aluminium.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Set up GMAW and FCAW equipment for different wires and gases"
+    },
+    {
+      "id": "lo2",
+      "text": "Select transfer mode for material, thickness and position"
+    },
+    {
+      "id": "lo3",
+      "text": "Weld fillet and groove joints in positions"
+    },
+    {
+      "id": "lo4",
+      "text": "Weld stainless steel and aluminium"
+    },
+    {
+      "id": "lo5",
+      "text": "Diagnose and correct GMAW and FCAW defects"
+    }
+  ],
+  "redSeal": [
+    "welder:D-14"
+  ],
+  "practicals": []
+}

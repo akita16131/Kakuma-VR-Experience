@@ -1,0 +1,59 @@
+{
+  "id": "gmaw-4",
+  "codes": [
+    "ENG/OS/WAG/CR/02/4/A"
+  ],
+  "title": "Perform Gas Metal Arc Welding",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "MIG/MAG welding: machine set-up, wire and gas, transfer modes, technique, joints and defects.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Set up a GMAW machine: wire, drive rolls, liner, contact tip, gas and polarity"
+    },
+    {
+      "id": "lo2",
+      "text": "Select wire, shielding gas and settings for the material and thickness"
+    },
+    {
+      "id": "lo3",
+      "text": "Weld fillet and butt joints with the correct gun angle, stick-out and travel"
+    },
+    {
+      "id": "lo4",
+      "text": "Recognise short-circuit, globular and spray transfer"
+    },
+    {
+      "id": "lo5",
+      "text": "Identify GMAW defects (porosity, lack of fusion, spatter) and their causes"
+    }
+  ],
+  "redSeal": [
+    "welder:D-14"
+  ],
+  "practicals": [
+    {
+      "id": "mig-fillet",
+      "title": "MIG fillet weld on 6 mm plate",
+      "kind": "workshop",
+      "steps": [
+        "Set wire feed and voltage from the chart",
+        "Check gas flow 12–15 L/min",
+        "Weld a 150 mm fillet",
+        "Inspect and record settings"
+      ],
+      "criteria": [
+        "Even bead, correct leg length",
+        "No porosity",
+        "Settings recorded"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Shade 10–12; avoid draughts that blow the shielding gas away."
+    }
+  ]
+}

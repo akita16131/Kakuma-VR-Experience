@@ -1,0 +1,38 @@
+{
+  "id": "ei-maint-5",
+  "codes": [
+    "ENG/OS/EI/CR/04/5/B"
+  ],
+  "title": "Maintain Electrical Installation System",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Planned preventive maintenance of installations and equipment, records and safe systems of work.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Plan preventive maintenance schedules"
+    },
+    {
+      "id": "lo2",
+      "text": "Inspect and maintain switchgear, motors and lighting"
+    },
+    {
+      "id": "lo3",
+      "text": "Apply permits to work and lock-out procedures"
+    },
+    {
+      "id": "lo4",
+      "text": "Keep maintenance records"
+    },
+    {
+      "id": "lo5",
+      "text": "Recommend improvements"
+    }
+  ],
+  "redSeal": [
+    "ce:B-9",
+    "ce:D-24"
+  ],
+  "practicals": []
+}

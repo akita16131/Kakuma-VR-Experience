@@ -42,6 +42,9 @@ const P: Record<string, string> = {
   mute: 'M4 9h4l5-4v14l-5-4H4zM16 9l6 6M22 9l-6 6',
   print: 'M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z',
   book: 'M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-6M20 4v15h-6',
+  camera: 'M3 7h4l2-3h6l2 3h4v13H3zM12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+  clipboard: 'M9 3h6v3H9zM7 4H5v17h14V4h-2M8 11h8M8 15h5',
+  grad: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6',
   rod: 'M12 2v14M9 16h6l-3 6z',
   probe: 'M7 21l4-4M10 18l8-8 2 2-8 8zM18 10l2-6-6 2',
 };

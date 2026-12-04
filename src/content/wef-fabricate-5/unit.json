@@ -1,0 +1,60 @@
+{
+  "id": "wef-fabricate-5",
+  "codes": [
+    "ENG/OS/WEF/CR/01/5/B"
+  ],
+  "title": "Fabricate Products and Structures",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Layout, cutting, forming, fitting and assembling fabrications from drawings, controlling distortion.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Read fabrication drawings and prepare cutting lists"
+    },
+    {
+      "id": "lo2",
+      "text": "Lay out and develop shapes (pipes, transitions, cones)"
+    },
+    {
+      "id": "lo3",
+      "text": "Cut, bend and form plate and sections"
+    },
+    {
+      "id": "lo4",
+      "text": "Fit up, tack and assemble with distortion control"
+    },
+    {
+      "id": "lo5",
+      "text": "Inspect finished fabrications for dimensions and squareness"
+    }
+  ],
+  "redSeal": [
+    "welder:B-7",
+    "welder:B-8",
+    "welder:C-9"
+  ],
+  "practicals": [
+    {
+      "id": "frame",
+      "title": "Fabricate a square frame from angle iron",
+      "kind": "workshop",
+      "steps": [
+        "Cut four mitred pieces from the cutting list",
+        "Fit up on a flat table, check diagonals",
+        "Tack, re-check, weld in a balanced sequence",
+        "Measure squareness and flatness"
+      ],
+      "criteria": [
+        "Diagonals equal within 2 mm",
+        "Flat within 2 mm",
+        "Neat welds"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ]
+    }
+  ]
+}

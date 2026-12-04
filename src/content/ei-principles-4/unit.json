@@ -1,0 +1,38 @@
+{
+  "id": "ei-principles-4",
+  "codes": [
+    "ENG/OS/EI/CC/03/4/B"
+  ],
+  "title": "Apply Electrical Principles",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "DC and AC circuits, Ohm's law, power, magnetism, cables and protection: the theory every installation rests on.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain charge, current, voltage, resistance and power with units"
+    },
+    {
+      "id": "lo2",
+      "text": "Calculate series, parallel and mixed circuits with Ohm's law"
+    },
+    {
+      "id": "lo3",
+      "text": "Explain magnetism, induction, transformers and AC quantities"
+    },
+    {
+      "id": "lo4",
+      "text": "Calculate voltage drop and select cable size"
+    },
+    {
+      "id": "lo5",
+      "text": "Explain the purpose of fuses, circuit breakers and RCDs"
+    }
+  ],
+  "redSeal": [
+    "ce:B-8",
+    "ce:C-16"
+  ],
+  "practicals": []
+}

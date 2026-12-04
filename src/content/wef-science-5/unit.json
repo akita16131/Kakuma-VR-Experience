@@ -1,0 +1,38 @@
+{
+  "id": "wef-science-5",
+  "codes": [
+    "ENG/OS/WEF/CC/03/5/B"
+  ],
+  "title": "Perform Science Calculations and Electricity Basics",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Mechanics, heat and electricity for welders: stresses, expansion and distortion, heat input, welding circuits and power sources.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Calculate forces, stress and strain in welded members"
+    },
+    {
+      "id": "lo2",
+      "text": "Calculate thermal expansion and explain distortion"
+    },
+    {
+      "id": "lo3",
+      "text": "Calculate heat input from voltage, current and travel speed"
+    },
+    {
+      "id": "lo4",
+      "text": "Explain welding power sources, duty cycle and circuits"
+    },
+    {
+      "id": "lo5",
+      "text": "Apply electrical safety to welding equipment"
+    }
+  ],
+  "redSeal": [
+    "welder:D-13",
+    "welder:A-1"
+  ],
+  "practicals": []
+}

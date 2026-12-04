@@ -1,0 +1,63 @@
+{
+  "id": "gas-4",
+  "codes": [
+    "ENG/OS/WEF/CR/02/4/B"
+  ],
+  "title": "Perform Gas Welding",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Oxy-acetylene welding, brazing and cutting: equipment, safe set-up, flames, techniques and defects.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Handle and store gas cylinders safely and check equipment for leaks"
+    },
+    {
+      "id": "lo2",
+      "text": "Assemble, light, adjust and shut down oxy-acetylene equipment"
+    },
+    {
+      "id": "lo3",
+      "text": "Select and set neutral, carburising and oxidising flames for the job"
+    },
+    {
+      "id": "lo4",
+      "text": "Weld and braze thin steel joints with filler rod"
+    },
+    {
+      "id": "lo5",
+      "text": "Cut steel with the oxy-fuel cutting torch"
+    },
+    {
+      "id": "lo6",
+      "text": "Inspect gas welds and identify defects and causes"
+    }
+  ],
+  "redSeal": [
+    "welder:C-10"
+  ],
+  "practicals": [
+    {
+      "id": "gas-butt",
+      "title": "Oxy-acetylene butt weld on 2 mm sheet",
+      "kind": "workshop",
+      "steps": [
+        "Check cylinders, regulators, hoses and flashback arrestors",
+        "Light and set a neutral flame",
+        "Tack and weld a 150 mm butt joint with filler",
+        "Shut down in the correct order"
+      ],
+      "criteria": [
+        "Even ripples and full penetration",
+        "No burn-through",
+        "Correct lighting and shut-down sequence observed"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Flashback arrestors fitted; leak test with soapy water, never a flame."
+    }
+  ]
+}

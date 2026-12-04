@@ -1,0 +1,38 @@
+{
+  "id": "ei-breakdown-4",
+  "codes": [
+    "ENG/OS/EI/CR/03/4/B"
+  ],
+  "title": "Perform Electrical System Breakdown Maintenance",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Find and fix faults safely: fault-finding method, common faults, repair and testing after repair.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Use a logical fault-finding sequence"
+    },
+    {
+      "id": "lo2",
+      "text": "Identify open circuits, short circuits, earth faults and high resistance"
+    },
+    {
+      "id": "lo3",
+      "text": "Locate faults with test instruments"
+    },
+    {
+      "id": "lo4",
+      "text": "Repair or replace faulty components and cables"
+    },
+    {
+      "id": "lo5",
+      "text": "Re-test and record before returning to service"
+    }
+  ],
+  "redSeal": [
+    "ce:C-17",
+    "ce:A-5"
+  ],
+  "practicals": []
+}

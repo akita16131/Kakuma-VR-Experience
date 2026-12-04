@@ -1,0 +1,64 @@
+{
+  "id": "workplace-4",
+  "codes": [
+    "ENG/OS/WEF/BC/02/4/B",
+    "ENG/OS/AUT/BC/2/4/B",
+    "ENG/OS/EI/BC/02/4/B"
+  ],
+  "title": "Apply Workplace Essential Skills",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Work safely and well with others: occupational safety and health, communication, teamwork, problem solving, time and environment.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Apply occupational safety and health rules: hazards, risk, personal protective equipment, fire and first aid"
+    },
+    {
+      "id": "lo2",
+      "text": "Communicate clearly at work, spoken and written, including reading instructions and reporting faults"
+    },
+    {
+      "id": "lo3",
+      "text": "Work in a team, manage time and solve workplace problems"
+    },
+    {
+      "id": "lo4",
+      "text": "Handle waste and materials to protect the environment"
+    },
+    {
+      "id": "lo5",
+      "text": "Behave ethically and plan career and employability"
+    }
+  ],
+  "redSeal": [
+    "welder:A-3",
+    "ast:A-1",
+    "ce:A-1"
+  ],
+  "practicals": [
+    {
+      "id": "risk-assessment",
+      "title": "Do a workshop risk assessment",
+      "kind": "workshop",
+      "steps": [
+        "Walk the workshop and list five hazards",
+        "For each, state who could be harmed and how",
+        "Choose a control for each (remove, guard, procedure, PPE)",
+        "Agree the assessment with the instructor"
+      ],
+      "criteria": [
+        "Hazards are real and specific",
+        "Controls follow the order: eliminate, substitute, engineer, administrate, PPE",
+        "PPE named is correct for the task"
+      ],
+      "evidence": [
+        "photo",
+        "note",
+        "signoff"
+      ],
+      "safety": "Walk the workshop only with the instructor present."
+    }
+  ]
+}

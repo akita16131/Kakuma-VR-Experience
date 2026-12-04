@@ -1,0 +1,38 @@
+{
+  "id": "aut-steer-5",
+  "codes": [
+    "ENG/OS/AUT/CR/05/5/B"
+  ],
+  "title": "Service Vehicle Steering System",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Manual, hydraulic and electric power steering; geometry and alignment.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain steering geometry and power-steering systems"
+    },
+    {
+      "id": "lo2",
+      "text": "Diagnose steering faults"
+    },
+    {
+      "id": "lo3",
+      "text": "Overhaul steering components"
+    },
+    {
+      "id": "lo4",
+      "text": "Perform wheel alignment"
+    },
+    {
+      "id": "lo5",
+      "text": "Road test and report"
+    }
+  ],
+  "redSeal": [
+    "ast:F-18",
+    "ast:F-19"
+  ],
+  "practicals": []
+}

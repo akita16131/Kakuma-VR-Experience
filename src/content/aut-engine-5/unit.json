@@ -1,0 +1,38 @@
+{
+  "id": "aut-engine-5",
+  "codes": [
+    "ENG/OS/AUT/CR/02/5/B"
+  ],
+  "title": "Service and Repair Vehicle Engine Parts",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Engine overhaul: dismantling, measuring, machining decisions, reassembly and running in.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Dismantle an engine following procedure"
+    },
+    {
+      "id": "lo2",
+      "text": "Measure cylinders, pistons, rings, crankshaft and valves"
+    },
+    {
+      "id": "lo3",
+      "text": "Decide repair or replacement against specifications"
+    },
+    {
+      "id": "lo4",
+      "text": "Reassemble with correct clearances and torques"
+    },
+    {
+      "id": "lo5",
+      "text": "Run in and test the engine"
+    }
+  ],
+  "redSeal": [
+    "ast:B-4",
+    "ast:B-5"
+  ],
+  "practicals": []
+}

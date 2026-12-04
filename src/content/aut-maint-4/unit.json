@@ -1,0 +1,94 @@
+{
+  "id": "aut-maint-4",
+  "codes": [
+    "ENG/OS/AUT/CR/1/4/B"
+  ],
+  "title": "Perform Vehicle Basic Maintenance",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Routine servicing: fluids, filters, belts, tyres and wheels, lights and the service record.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Follow a service schedule and record work on a job card"
+    },
+    {
+      "id": "lo2",
+      "text": "Check and change engine oil and filters"
+    },
+    {
+      "id": "lo3",
+      "text": "Check coolant, brake and other fluid levels and condition"
+    },
+    {
+      "id": "lo4",
+      "text": "Inspect tyres, remove and refit wheels and torque wheel nuts in the correct pattern"
+    },
+    {
+      "id": "lo5",
+      "text": "Inspect belts, hoses, lights, wipers and battery"
+    }
+  ],
+  "redSeal": [
+    "ast:F-19",
+    "ast:A-1"
+  ],
+  "practicals": [
+    {
+      "id": "sim-wheel",
+      "title": "Wheel nuts in the trainer",
+      "kind": "sim",
+      "exerciseId": "torque-wheel",
+      "steps": [
+        "Choose the vehicle",
+        "Tighten five nuts in a star pattern in two passes",
+        "Stop at the click"
+      ],
+      "criteria": [
+        "Score 70 or more",
+        "No wrong-order or over-torque issue"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "sim-angle",
+      "title": "Torque plus angle in the trainer",
+      "kind": "sim",
+      "exerciseId": "torque-angle",
+      "steps": [
+        "Torque in a star pattern",
+        "Turn each nut 90° more in the same order"
+      ],
+      "criteria": [
+        "Score 70 or more"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "real-wheel",
+      "title": "Refit a road wheel",
+      "kind": "workshop",
+      "steps": [
+        "Loosen nuts on the ground, raise the vehicle and fit stands",
+        "Remove and refit the wheel",
+        "Snug the nuts in a star pattern, lower, torque to specification",
+        "Record the torque on the job card"
+      ],
+      "criteria": [
+        "Correct lifting points and stands",
+        "Star pattern used",
+        "Torque wrench set to the vehicle specification"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Never work under a vehicle held only by a jack."
+    }
+  ]
+}

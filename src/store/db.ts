@@ -2,12 +2,12 @@
  * IndexedDB persistence. Everything stays on the device; nothing is sent anywhere. The only way
  * data leaves is the user's own export (CSV, report, backup file).
  */
-import { SCHEMA, type ActiveAttempt, type Assignment, type AttemptRecord, type BackupFile, type DeviceRecord, type Learner } from './types';
+import { SCHEMA, type ActiveAttempt, type Assignment, type AttemptRecord, type BackupFile, type DeviceRecord, type Learner, type LearningRecord, type LogbookEntry } from './types';
 import { migrateBackup } from './migrations';
 
 const DB_NAME = 'kakuma-trainer';
-const DB_VERSION = 1;
-type StoreName = 'learners' | 'attempts' | 'assignments' | 'standards' | 'devices' | 'settings' | 'active';
+const DB_VERSION = 2;
+type StoreName = 'learners' | 'attempts' | 'assignments' | 'standards' | 'devices' | 'settings' | 'active' | 'learning' | 'logbook';
 const STORES: Record<StoreName, string> = {
   learners: 'id',
   attempts: 'id',
@@ -16,6 +16,8 @@ const STORES: Record<StoreName, string> = {
   devices: 'name',
   settings: 'key',
   active: 'key',
+  learning: 'id',
+  logbook: 'id',
 };
 
 let dbp: Promise<IDBDatabase> | null = null;
@@ -40,6 +42,7 @@ export function openDb(idb: IDBFactory = indexedDB): Promise<IDBDatabase> {
             os.createIndex('learnerId', 'learnerId');
             os.createIndex('exerciseId', 'exerciseId');
           }
+          if (name === 'learning' || name === 'logbook') os.createIndex('learnerId', 'learnerId');
         }
       }
     };
@@ -76,6 +79,8 @@ export const db = {
   deleteLearner: async (id: string) => {
     await del('learners', id);
     for (const a of await db.attempts()) if (a.learnerId === id) await del('attempts', a.id);
+    for (const r of await all<LearningRecord>('learning')) if (r.learnerId === id) await del('learning', r.id);
+    for (const r of await all<LogbookEntry>('logbook')) if (r.learnerId === id) await del('logbook', r.id);
   },
   attempts: () => all<AttemptRecord>('attempts'),
   attempt: (id: string) => get<AttemptRecord>('attempts', id),
@@ -95,6 +100,36 @@ export const db = {
   active: () => get<ActiveAttempt>('active', 'current'),
   saveActive: (a: Omit<ActiveAttempt, 'key' | 'savedAt'>) => put('active', { ...a, key: 'current', savedAt: Date.now() }),
   clearActive: () => del('active', 'current'),
+  // curriculum
+  learning: () => all<LearningRecord>('learning'),
+  learningOf: async (learnerId: string) => (await all<LearningRecord>('learning')).filter((r) => r.learnerId === learnerId),
+  saveLearning: (r: LearningRecord) => put('learning', r),
+  /** record a lesson read, or a quiz/exam result (keeps the best percentage and counts attempts) */
+  recordLearning: async (learnerId: string, kind: LearningRecord['kind'], ref: string, unitId?: string, score?: number, max?: number) => {
+    const id = `${learnerId}|${kind}|${ref}`;
+    const old = await get<LearningRecord>('learning', id);
+    const now = Date.now();
+    const pct = score !== undefined && max ? (100 * score) / max : undefined;
+    const r: LearningRecord = {
+      id,
+      learnerId,
+      kind,
+      ref,
+      unitId,
+      score,
+      max,
+      best: pct === undefined ? old?.best : Math.max(pct, old?.best ?? 0),
+      attempts: (old?.attempts ?? 0) + 1,
+      at: now,
+      updatedAt: now,
+    };
+    await put('learning', r);
+    return r;
+  },
+  logbook: () => all<LogbookEntry>('logbook'),
+  logbookOf: async (learnerId: string) => (await all<LogbookEntry>('logbook')).filter((r) => r.learnerId === learnerId),
+  saveLogbook: (e: LogbookEntry) => put('logbook', { ...e, updatedAt: Date.now() }),
+  deleteLogbook: (id: string) => del('logbook', id),
 };
 
 // ----------------------------------------------------------------- backup ---
@@ -103,6 +138,7 @@ export async function exportBackup(appVersion: string): Promise<BackupFile> {
   const standards = await all<{ trade: string; data: unknown; editedAt: number }>('standards');
   // the PIN hash travels with the backup so the instructor PIN works on the new device
   const settings = await all<{ key: string; value: unknown }>('settings');
+  const [learning, logbook] = await Promise.all([all<LearningRecord>('learning'), all<LogbookEntry>('logbook')]);
   return {
     format: 'kakuma-trainer-backup',
     schema: SCHEMA,
@@ -115,6 +151,8 @@ export async function exportBackup(appVersion: string): Promise<BackupFile> {
     standards,
     devices,
     settings,
+    learning,
+    logbook,
   };
 }
 
@@ -122,7 +160,7 @@ export async function exportBackup(appVersion: string): Promise<BackupFile> {
 export async function importBackup(raw: unknown, mode: 'merge' | 'replace' = 'merge') {
   const b = migrateBackup(raw);
   const dbi = await openDb();
-  const names: StoreName[] = ['learners', 'attempts', 'assignments', 'standards', 'devices', 'settings'];
+  const names: StoreName[] = ['learners', 'attempts', 'assignments', 'standards', 'devices', 'settings', 'learning', 'logbook'];
   await new Promise<void>((res, rej) => {
     const t = dbi.transaction(names, 'readwrite');
     if (mode === 'replace') for (const n of names) t.objectStore(n).clear();
@@ -132,6 +170,8 @@ export async function importBackup(raw: unknown, mode: 'merge' | 'replace' = 'me
     for (const s of b.standards) t.objectStore('standards').put(s);
     for (const d of b.devices) t.objectStore('devices').put(d);
     for (const s of b.settings) t.objectStore('settings').put(s);
+    for (const r of b.learning) t.objectStore('learning').put(r);
+    for (const r of b.logbook) t.objectStore('logbook').put(r);
     t.oncomplete = () => res();
     t.onerror = () => rej(t.error);
   });

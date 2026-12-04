@@ -1,0 +1,57 @@
+{
+  "id": "wef-costing-5",
+  "codes": [
+    "ENG/OS/WEF/CC/04/5/B"
+  ],
+  "title": "Apply Estimation and Costing",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Estimate materials, consumables, labour and overheads and prepare a quotation for a fabrication job.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Take off quantities of material from drawings"
+    },
+    {
+      "id": "lo2",
+      "text": "Estimate weld metal, electrodes, gas and consumables"
+    },
+    {
+      "id": "lo3",
+      "text": "Estimate labour and overheads"
+    },
+    {
+      "id": "lo4",
+      "text": "Prepare a quotation and a cutting list"
+    },
+    {
+      "id": "lo5",
+      "text": "Track actual cost against the estimate"
+    }
+  ],
+  "redSeal": [
+    "welder:A-4"
+  ],
+  "practicals": [
+    {
+      "id": "quote",
+      "title": "Quote for a steel gate",
+      "kind": "workshop",
+      "steps": [
+        "Take off steel sections from the drawing",
+        "Estimate electrodes and labour",
+        "Add overheads and profit",
+        "Write the quotation"
+      ],
+      "criteria": [
+        "Quantities within 10 % of the instructor's",
+        "Clear quotation"
+      ],
+      "evidence": [
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ei-install-5",
+  "codes": [
+    "ENG/OS/EI/CR/02/5/B"
+  ],
+  "title": "Perform Electrical Installation (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Commercial and industrial installation: three-phase distribution, motors, containment and special locations.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Install three-phase distribution boards and sub-mains"
+    },
+    {
+      "id": "lo2",
+      "text": "Install conduit, trunking, cable tray and armoured cable"
+    },
+    {
+      "id": "lo3",
+      "text": "Install motor circuits with starters"
+    },
+    {
+      "id": "lo4",
+      "text": "Install emergency lighting and fire alarm wiring"
+    },
+    {
+      "id": "lo5",
+      "text": "Install in special locations (bathrooms, outdoors)"
+    }
+  ],
+  "redSeal": [
+    "ce:B-9",
+    "ce:C-16",
+    "ce:D-22",
+    "ce:C-20"
+  ],
+  "practicals": []
+}

@@ -1,0 +1,35 @@
+{
+  "id": "resistance-5",
+  "codes": [
+    "ENG/OS/WEF/CR/06/5/B"
+  ],
+  "title": "Perform Spot and Seam Resistance Welding",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Resistance spot and seam welding: principles, machine settings, electrodes and quality checks.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain resistance welding principles (current, time, force)"
+    },
+    {
+      "id": "lo2",
+      "text": "Set up spot and seam welding machines"
+    },
+    {
+      "id": "lo3",
+      "text": "Maintain and dress electrodes"
+    },
+    {
+      "id": "lo4",
+      "text": "Weld sheet joints and test them (peel and chisel tests)"
+    },
+    {
+      "id": "lo5",
+      "text": "Identify defects and adjust settings"
+    }
+  ],
+  "redSeal": [],
+  "practicals": []
+}

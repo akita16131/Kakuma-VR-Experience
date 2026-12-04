@@ -1,0 +1,37 @@
+{
+  "id": "ethics-5",
+  "codes": [
+    "ENG/OS/WEF/BC/03/5/B",
+    "ENG/OS/AUT/BC/03/5/B",
+    "ENG/OS/EI/BC/03/5/B"
+  ],
+  "title": "Apply Work Ethics and Practices",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Integrity, professionalism, time and stress management, teamwork, workplace policies and continuous learning.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Apply integrity and professional ethics at work"
+    },
+    {
+      "id": "lo2",
+      "text": "Manage time, self and stress"
+    },
+    {
+      "id": "lo3",
+      "text": "Work in teams and resolve conflict"
+    },
+    {
+      "id": "lo4",
+      "text": "Follow workplace policies, rights and responsibilities"
+    },
+    {
+      "id": "lo5",
+      "text": "Plan continuous learning and a career path"
+    }
+  ],
+  "redSeal": [],
+  "practicals": []
+}

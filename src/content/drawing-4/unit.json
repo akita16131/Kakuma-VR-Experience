@@ -1,0 +1,61 @@
+{
+  "id": "drawing-4",
+  "codes": [
+    "ENG/OS/WEF/CC/03/4/B",
+    "ENG/OS/AUT/CC/1/4/B",
+    "ENG/OS/EI/CC/04/4/B"
+  ],
+  "title": "Technical Drawing (Level 4)",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Read and make the drawings of the trade: lines, scales, projections, dimensions, symbols and simple sketches.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Use drawing instruments, lines and lettering to standard"
+    },
+    {
+      "id": "lo2",
+      "text": "Read and draw orthographic projections (first and third angle) and isometric views"
+    },
+    {
+      "id": "lo3",
+      "text": "Read dimensions, tolerances, scales and title blocks"
+    },
+    {
+      "id": "lo4",
+      "text": "Interpret trade symbols (welding symbols, electrical symbols, vehicle diagrams)"
+    },
+    {
+      "id": "lo5",
+      "text": "Sketch a component or layout with dimensions from a real object"
+    }
+  ],
+  "redSeal": [
+    "welder:B-7",
+    "ce:A-3"
+  ],
+  "practicals": [
+    {
+      "id": "sketch-part",
+      "title": "Sketch and dimension a real part",
+      "kind": "workshop",
+      "steps": [
+        "Choose a simple bracket or component in the workshop",
+        "Sketch it in three orthographic views",
+        "Measure and add all dimensions",
+        "Have a classmate make it, or check it, from your sketch only"
+      ],
+      "criteria": [
+        "Views are correctly placed",
+        "Every feature is dimensioned once",
+        "Units and scale are stated"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ]
+    }
+  ]
+}

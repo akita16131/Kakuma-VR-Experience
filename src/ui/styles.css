@@ -1184,3 +1184,226 @@ td {
 .corelog code {
   font-size: 0.78rem;
 }
+
+/* ---------------------------------------------------------------- learning */
+.chip.ok {
+  background: var(--okbg);
+}
+.chip.warn {
+  background: var(--warnbg);
+}
+.chip.muted {
+  color: var(--muted);
+  border-style: dashed;
+}
+.prog-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+.prog {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  border: var(--border) solid var(--line);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+  min-height: 48px;
+}
+.unit-list,
+.lesson-list,
+.practical-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.unit-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0.2rem;
+  border-block-end: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  min-height: 48px;
+}
+.unit-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  min-width: 110px;
+}
+.lesson-list li a {
+  display: block;
+  padding: 0.7rem 0.3rem;
+  border-block-end: 1px solid var(--line);
+  color: inherit;
+  min-height: 44px;
+}
+.lesson-list li a.done {
+  color: var(--ok);
+}
+.practical-list > li {
+  padding: 0.6rem 0;
+  border-block-end: 1px solid var(--line);
+}
+.steps-small {
+  margin: 0.3rem 0;
+  font-size: 0.92rem;
+}
+.lesson {
+  max-width: 760px;
+  margin-inline: auto;
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+.lesson h3 {
+  margin-top: 1.4rem;
+}
+.lesson-note {
+  border: var(--border) solid var(--line);
+  border-inline-start-width: 8px;
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  margin: 1rem 0;
+  background: var(--panel);
+}
+.lesson-note.n-warning {
+  background: var(--badbg);
+  border-color: var(--bad);
+}
+.lesson-note.n-key {
+  background: var(--okbg);
+}
+.lesson-note.n-tip {
+  background: var(--warnbg);
+}
+.note-head {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.lesson-fig {
+  margin: 1rem 0;
+  text-align: center;
+}
+.lesson-fig svg {
+  max-width: 100%;
+  width: 420px;
+  height: auto;
+  color: var(--fg);
+}
+.lesson-fig figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.lesson-table {
+  font-size: 0.95rem;
+}
+.lesson-sim {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.7rem;
+  margin: 1rem 0;
+  border: var(--border) solid var(--accent);
+  border-radius: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+.check-q,
+.runner {
+  margin: 1rem 0;
+}
+.check-q {
+  border: var(--border) dashed var(--line);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+}
+.q-stem {
+  font-weight: 700;
+}
+.q-options {
+  display: grid;
+  gap: 0.45rem;
+}
+.q-opt {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  text-align: start;
+  min-height: 48px;
+  padding: 0.5rem 0.7rem;
+  border: var(--border) solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.q-opt.chosen {
+  background: var(--panel);
+  outline: 3px solid var(--accent);
+}
+.q-opt.right {
+  background: var(--okbg);
+}
+.q-opt.wrong {
+  background: var(--badbg);
+}
+.q-letter {
+  font-weight: 800;
+  min-width: 1.4em;
+}
+.review li {
+  margin-bottom: 0.8rem;
+}
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  border: var(--border) solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0.5rem 0;
+}
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.4rem 0;
+}
+.thumbs img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.thumb {
+  padding: 0;
+  border: none;
+  background: none;
+}
+.log-entry {
+  border-block-end: 1px solid var(--line);
+  padding: 0.6rem 0;
+}
+.route li {
+  margin-bottom: 0.8rem;
+}
+.pf-unit {
+  break-inside: avoid;
+  margin-bottom: 0.8rem;
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

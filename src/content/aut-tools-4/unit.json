@@ -1,0 +1,57 @@
+{
+  "id": "aut-tools-4",
+  "codes": [
+    "ENG/OS/AUT/CC/5/4/B"
+  ],
+  "title": "Maintain Workshop Tools, Equipment and Measuring Devices",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Choose, use, check and look after the tools, jacks, lifts and precision measuring instruments of a vehicle workshop.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Identify and use hand and power tools for vehicle work"
+    },
+    {
+      "id": "lo2",
+      "text": "Use and read micrometers, vernier calipers, dial gauges and feeler gauges"
+    },
+    {
+      "id": "lo3",
+      "text": "Check torque wrenches and measuring tools for accuracy"
+    },
+    {
+      "id": "lo4",
+      "text": "Use jacks, stands and lifts safely"
+    },
+    {
+      "id": "lo5",
+      "text": "Clean, store and maintain tools and record faults"
+    }
+  ],
+  "redSeal": [
+    "ast:A-2"
+  ],
+  "practicals": [
+    {
+      "id": "measure-set",
+      "title": "Measure a crankshaft journal and a brake disc",
+      "kind": "workshop",
+      "steps": [
+        "Clean and zero the micrometer",
+        "Measure journal diameter at two places, 90° apart",
+        "Measure disc thickness and run-out with a dial gauge",
+        "Compare with the manufacturer limits"
+      ],
+      "criteria": [
+        "Readings within 0.01 mm of the instructor",
+        "Correct decision: in or out of limits"
+      ],
+      "evidence": [
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "workshop-4",
+  "codes": [
+    "ENG/OS/WEF/CC/02/4/B",
+    "ENG/OS/AUT/CC/4/4/B",
+    "ENG/OS/EI/CC/02/4/B"
+  ],
+  "title": "Workshop Processes (Level 4)",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Use hand and machine tools safely to measure, mark out, cut, drill, file, thread and join materials.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Select and use measuring and marking-out tools accurately"
+    },
+    {
+      "id": "lo2",
+      "text": "Use hand tools: saws, files, chisels, taps and dies"
+    },
+    {
+      "id": "lo3",
+      "text": "Operate drilling, grinding and cutting machines safely"
+    },
+    {
+      "id": "lo4",
+      "text": "Join parts by fasteners, riveting, soldering and adhesives"
+    },
+    {
+      "id": "lo5",
+      "text": "Maintain tools and keep the workshop safe and tidy"
+    }
+  ],
+  "redSeal": [
+    "welder:A-1",
+    "welder:C-9",
+    "ast:A-2",
+    "ce:A-2",
+    "ce:A-4"
+  ],
+  "practicals": [
+    {
+      "id": "fitting-job",
+      "title": "Make a fitting job to drawing",
+      "kind": "workshop",
+      "steps": [
+        "Mark out a steel plate from the drawing",
+        "Saw, file and drill to size",
+        "Tap a thread and fit the bolt",
+        "Check every dimension and record it"
+      ],
+      "criteria": [
+        "All dimensions within ±0.5 mm",
+        "Square and flat edges",
+        "Safe use of every tool observed"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Eye protection on machines; no gloves near rotating drills."
+    }
+  ]
+}

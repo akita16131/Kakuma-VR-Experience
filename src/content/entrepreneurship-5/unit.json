@@ -1,0 +1,57 @@
+{
+  "id": "entrepreneurship-5",
+  "codes": [
+    "ENG/OS/WEF/BC/04/5/B",
+    "ENG/OS/AUT/BC/04/5/B",
+    "ENG/OS/EI/BC/04/5/B"
+  ],
+  "title": "Apply Entrepreneurial Skills",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Start and run a small trade business: opportunities, business plan, money, records, customers and the law.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Identify business opportunities in the trade"
+    },
+    {
+      "id": "lo2",
+      "text": "Prepare a simple business plan"
+    },
+    {
+      "id": "lo3",
+      "text": "Keep financial records and price jobs for profit"
+    },
+    {
+      "id": "lo4",
+      "text": "Market services and serve customers"
+    },
+    {
+      "id": "lo5",
+      "text": "Comply with licences, tax and regulations"
+    }
+  ],
+  "redSeal": [],
+  "practicals": [
+    {
+      "id": "business-plan",
+      "title": "Business plan for a small workshop",
+      "kind": "workshop",
+      "steps": [
+        "Choose a business (e.g. a welding or wiring service in Kakuma)",
+        "Estimate start-up costs and monthly costs",
+        "Set prices and estimate monthly income",
+        "Present the plan to the instructor"
+      ],
+      "criteria": [
+        "Costs and prices are realistic",
+        "Break-even calculated"
+      ],
+      "evidence": [
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

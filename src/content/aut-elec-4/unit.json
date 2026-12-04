@@ -1,0 +1,58 @@
+{
+  "id": "aut-elec-4",
+  "codes": [
+    "ENG/OS/AUT/CR/6/4/B"
+  ],
+  "title": "Service Vehicle Electrical Systems",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Battery, charging, starting and lighting circuits; meters and wiring diagrams.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Apply Ohm's law and use a multimeter safely on vehicle circuits"
+    },
+    {
+      "id": "lo2",
+      "text": "Test and charge a battery"
+    },
+    {
+      "id": "lo3",
+      "text": "Test charging and starting systems"
+    },
+    {
+      "id": "lo4",
+      "text": "Read wiring diagrams and trace lighting circuits"
+    },
+    {
+      "id": "lo5",
+      "text": "Find open circuits, short circuits and high resistance"
+    }
+  ],
+  "redSeal": [
+    "ast:E-14",
+    "ast:E-15"
+  ],
+  "practicals": [
+    {
+      "id": "voltdrop",
+      "title": "Voltage-drop test of a starter circuit",
+      "kind": "workshop",
+      "steps": [
+        "Connect the meter across the positive side while cranking",
+        "Repeat on the earth side",
+        "Compare with 0.5 V maximum",
+        "Locate and fix any high resistance"
+      ],
+      "criteria": [
+        "Readings recorded",
+        "Fault located correctly"
+      ],
+      "evidence": [
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "ei-install-4",
+  "codes": [
+    "ENG/OS/EI/CR/01/4/B"
+  ],
+  "title": "Perform Electrical Installation",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Domestic installation: wiring systems, lighting and socket circuits, consumer units, earthing, cable runs and terminations.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Plan cable routes and select wiring systems (conduit, trunking, PVC sheathed)"
+    },
+    {
+      "id": "lo2",
+      "text": "Install lighting circuits including one-way, two-way and intermediate switching"
+    },
+    {
+      "id": "lo3",
+      "text": "Install socket-outlet circuits (radial and ring)"
+    },
+    {
+      "id": "lo4",
+      "text": "Install a consumer unit with protective devices"
+    },
+    {
+      "id": "lo5",
+      "text": "Make terminations and earthing and bonding connections"
+    }
+  ],
+  "redSeal": [
+    "ce:C-16",
+    "ce:C-17",
+    "ce:B-11"
+  ],
+  "practicals": [
+    {
+      "id": "two-way",
+      "title": "Wire a two-way lighting circuit",
+      "kind": "workshop",
+      "steps": [
+        "Draw the circuit diagram",
+        "Install the boxes, cable and switches on the practice board",
+        "Terminate and label",
+        "Test before energising (continuity, insulation, polarity)"
+      ],
+      "criteria": [
+        "Circuit works from both switches",
+        "Correct colours and terminations",
+        "Tests recorded"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Practice boards only; never work on a live circuit."
+    }
+  ]
+}

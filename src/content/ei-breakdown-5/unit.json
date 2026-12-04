@@ -1,0 +1,38 @@
+{
+  "id": "ei-breakdown-5",
+  "codes": [
+    "ENG/OS/EI/CR/05/5/B"
+  ],
+  "title": "Perform Electrical System Breakdown Maintenance (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Fault diagnosis on single- and three-phase systems, motors and controls.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Apply systematic fault diagnosis on complex circuits"
+    },
+    {
+      "id": "lo2",
+      "text": "Diagnose motor and control circuit faults"
+    },
+    {
+      "id": "lo3",
+      "text": "Use insulation testers, clamp meters and loop testers in diagnosis"
+    },
+    {
+      "id": "lo4",
+      "text": "Repair and restore safely"
+    },
+    {
+      "id": "lo5",
+      "text": "Report and record breakdowns"
+    }
+  ],
+  "redSeal": [
+    "ce:D-22",
+    "ce:D-24"
+  ],
+  "practicals": []
+}

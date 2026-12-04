@@ -1,0 +1,42 @@
+{
+  "id": "aut-elec-5",
+  "codes": [
+    "ENG/OS/AUT/CR/08/5/B"
+  ],
+  "title": "Service Vehicle Electrical Systems (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Vehicle electrics and electronics: networks, body electrics, comfort systems and diagnostics.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Diagnose charging, starting and lighting faults with test equipment"
+    },
+    {
+      "id": "lo2",
+      "text": "Read wiring diagrams of networked systems"
+    },
+    {
+      "id": "lo3",
+      "text": "Diagnose body electrical and comfort systems"
+    },
+    {
+      "id": "lo4",
+      "text": "Explain vehicle networks (CAN) and diagnose communication faults"
+    },
+    {
+      "id": "lo5",
+      "text": "Work safely on hybrid and electric vehicles"
+    }
+  ],
+  "redSeal": [
+    "ast:C-10",
+    "ast:C-11",
+    "ast:E-14",
+    "ast:E-15",
+    "ast:E-16",
+    "ast:H-22"
+  ],
+  "practicals": []
+}

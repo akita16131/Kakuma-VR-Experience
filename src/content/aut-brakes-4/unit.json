@@ -1,0 +1,60 @@
+{
+  "id": "aut-brakes-4",
+  "codes": [
+    "ENG/OS/AUT/CR/5/4/B"
+  ],
+  "title": "Service Vehicle Braking System",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Hydraulic brakes: discs, drums, pads, shoes, fluid, bleeding and testing.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain hydraulic braking principles and components"
+    },
+    {
+      "id": "lo2",
+      "text": "Inspect and measure discs, drums, pads and shoes"
+    },
+    {
+      "id": "lo3",
+      "text": "Replace pads and shoes and adjust drum brakes"
+    },
+    {
+      "id": "lo4",
+      "text": "Bleed the brake system and check fluid condition"
+    },
+    {
+      "id": "lo5",
+      "text": "Road- or roller-test brakes and diagnose faults"
+    }
+  ],
+  "redSeal": [
+    "ast:F-18",
+    "ast:F-19"
+  ],
+  "practicals": [
+    {
+      "id": "pads",
+      "title": "Replace front brake pads",
+      "kind": "workshop",
+      "steps": [
+        "Raise and support the vehicle, remove the wheel",
+        "Measure disc thickness",
+        "Fit new pads and check the slider pins",
+        "Pump the pedal, check fluid level, torque the wheel"
+      ],
+      "criteria": [
+        "Disc within limits",
+        "Caliper bolts torqued",
+        "Firm pedal before moving the vehicle"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Brake dust: do not blow it, clean with brake cleaner."
+    }
+  ]
+}

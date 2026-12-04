@@ -1,0 +1,101 @@
+{
+  "id": "smaw-4",
+  "codes": [
+    "ENG/OS/WEF/CR/01/4/B"
+  ],
+  "title": "Perform Manual Arc (Stick) Welding",
+  "level": 4,
+  "status": "draft",
+  "verified": false,
+  "summary": "Shielded metal arc (stick) welding: safety, machines, electrodes, striking and holding the arc, travel, angles, joints, positions and weld defects.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Prepare a safe work area and wear the correct PPE for arc welding"
+    },
+    {
+      "id": "lo2",
+      "text": "Set up the welding machine: current, polarity and connections"
+    },
+    {
+      "id": "lo3",
+      "text": "Select and store electrodes correctly (E6013, E7018)"
+    },
+    {
+      "id": "lo4",
+      "text": "Strike and maintain an arc with the correct arc length, travel speed and angles"
+    },
+    {
+      "id": "lo5",
+      "text": "Weld butt and fillet joints in flat and horizontal positions"
+    },
+    {
+      "id": "lo6",
+      "text": "Inspect welds visually, recognise defects and their causes, and correct them"
+    }
+  ],
+  "redSeal": [
+    "welder:D-13",
+    "welder:A-3"
+  ],
+  "practicals": [
+    {
+      "id": "sim-plate",
+      "title": "Bead on plate in the trainer",
+      "kind": "sim",
+      "exerciseId": "weld-plate",
+      "steps": [
+        "Set up E7018 3.2 mm, 120 A, DC+",
+        "Touch off, strike and run a 120 mm bead",
+        "Read the report and the one thing to fix",
+        "Repeat until two runs in a row score 70 or more"
+      ],
+      "criteria": [
+        "Two consecutive scores of 70 or more",
+        "No arc strikes outside the joint"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "sim-tee",
+      "title": "T-fillet in the trainer",
+      "kind": "sim",
+      "exerciseId": "weld-tee",
+      "steps": [
+        "Set up for the T-coupon",
+        "Weld the fillet keeping 45° work angle and 5–15° drag",
+        "Repeat until two runs in a row score 70 or more"
+      ],
+      "criteria": [
+        "Two consecutive scores of 70 or more",
+        "Verdict \"good weld\""
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "real-fillet",
+      "title": "Real T-fillet, flat position",
+      "kind": "workshop",
+      "steps": [
+        "Prepare two 10 mm plates, tack as a T",
+        "Weld a single-pass 6 mm fillet with E7018",
+        "Clean the slag and inspect visually",
+        "Break-test or cut and etch as the instructor directs"
+      ],
+      "criteria": [
+        "Leg length 6 ±1 mm",
+        "No undercut deeper than 0.5 mm, no visible porosity or slag",
+        "Fusion at the root (break test)"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "Welding helmet shade 10–11, gloves, leather apron, screens up; fire watch."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "aut-science-5",
+  "codes": [
+    "ENG/OS/AUT/CC/03/5/B"
+  ],
+  "title": "Apply Automotive Engineering Science Principles",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Mechanics, heat engines, fluids and electricity applied to vehicles.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Apply forces, moments, friction and motion to vehicle systems"
+    },
+    {
+      "id": "lo2",
+      "text": "Calculate work, power, torque and efficiency of engines"
+    },
+    {
+      "id": "lo3",
+      "text": "Apply gas laws and thermodynamics to engines"
+    },
+    {
+      "id": "lo4",
+      "text": "Apply hydraulics and pneumatics to brakes and steering"
+    },
+    {
+      "id": "lo5",
+      "text": "Apply electricity and electronics to vehicle systems"
+    }
+  ],
+  "redSeal": [
+    "ast:B-4"
+  ],
+  "practicals": []
+}

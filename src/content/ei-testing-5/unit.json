@@ -1,0 +1,54 @@
+{
+  "id": "ei-testing-5",
+  "codes": [
+    "ENG/OS/EI/CR/03/5/B"
+  ],
+  "title": "Perform Testing of Electrical Installation (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Initial verification and periodic inspection with full test schedules and certificates.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Plan initial verification and periodic inspection"
+    },
+    {
+      "id": "lo2",
+      "text": "Perform the full test sequence on single- and three-phase installations"
+    },
+    {
+      "id": "lo3",
+      "text": "Interpret results against limits"
+    },
+    {
+      "id": "lo4",
+      "text": "Complete test schedules and certificates"
+    },
+    {
+      "id": "lo5",
+      "text": "Report defects and recommend action"
+    }
+  ],
+  "redSeal": [
+    "ce:A-5",
+    "ce:B-11"
+  ],
+  "practicals": [
+    {
+      "id": "sim-iso-fault-5",
+      "title": "Act on what you find",
+      "kind": "sim",
+      "exerciseId": "iso-fault",
+      "steps": [
+        "All scenarios"
+      ],
+      "criteria": [
+        "Correct decisions three times in a row"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    }
+  ]
+}

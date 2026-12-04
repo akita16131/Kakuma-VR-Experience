@@ -1,0 +1,38 @@
+{
+  "id": "aut-trans-5",
+  "codes": [
+    "ENG/OS/AUT/CR/04/5/B"
+  ],
+  "title": "Service Vehicle Transmission Systems",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Clutches, gearboxes, drive shafts, final drives and differentials.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain clutch, gearbox, propeller shaft and final drive operation"
+    },
+    {
+      "id": "lo2",
+      "text": "Diagnose transmission noises and faults"
+    },
+    {
+      "id": "lo3",
+      "text": "Replace a clutch assembly"
+    },
+    {
+      "id": "lo4",
+      "text": "Overhaul a manual gearbox or differential"
+    },
+    {
+      "id": "lo5",
+      "text": "Service automatic transmission fluid and filters"
+    }
+  ],
+  "redSeal": [
+    "ast:D-12",
+    "ast:D-13"
+  ],
+  "practicals": []
+}

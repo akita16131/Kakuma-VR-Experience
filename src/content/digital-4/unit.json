@@ -1,0 +1,59 @@
+{
+  "id": "digital-4",
+  "codes": [
+    "ENG/OS/WEF/BC/01/4/B",
+    "ENG/OS/AUT/BC/1/4/B",
+    "ENG/OS/EI/BC/01/4/B"
+  ],
+  "title": "Apply Digital Literacy",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Use a phone or computer confidently and safely for work: files, messages, documents, spreadsheets and online services.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Operate a smartphone or computer and manage files and folders"
+    },
+    {
+      "id": "lo2",
+      "text": "Create and edit simple documents and spreadsheets for work records"
+    },
+    {
+      "id": "lo3",
+      "text": "Communicate by email and messaging professionally"
+    },
+    {
+      "id": "lo4",
+      "text": "Find, evaluate and use information online, including technical data sheets"
+    },
+    {
+      "id": "lo5",
+      "text": "Protect personal data, passwords and devices from common online threats"
+    }
+  ],
+  "redSeal": [],
+  "practicals": [
+    {
+      "id": "job-record",
+      "title": "Keep a digital job record",
+      "kind": "workshop",
+      "steps": [
+        "Photograph a finished job and its job card",
+        "Write a short job report in a document: task, materials, time, problems",
+        "Record materials and costs in a spreadsheet",
+        "Send the report to the instructor through the app"
+      ],
+      "criteria": [
+        "Report is complete and readable",
+        "Spreadsheet totals are correct",
+        "Files are named so they can be found"
+      ],
+      "evidence": [
+        "photo",
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

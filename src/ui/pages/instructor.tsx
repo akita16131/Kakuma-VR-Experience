@@ -6,7 +6,8 @@ import { app, refreshLearners } from '../app-state';
 import { db, exportBackup, importBackup, uid } from '../../store/db';
 import { hashPin, verifyPin, type PinHash } from '../../store/crypto';
 import { attemptsCsv, download } from '../../store/export';
-import type { Assignment, AttemptRecord, Learner } from '../../store/types';
+import type { Assignment, AttemptRecord, Learner, LogbookEntry } from '../../store/types';
+import { unitById } from '../../curriculum/catalog';
 import { exerciseById, exercises, skillsOf } from '../../exercises/registry';
 import { tradeUi } from '../trades';
 import { createDemoClass } from '../../exercises/demo';
@@ -63,7 +64,7 @@ export function InstructorPage({ tab, sub }: { tab?: string; sub?: string }) {
   const [ok, setOk] = useState(unlocked);
   if (!ok) return <PinGate onOk={() => setOk(true)} />;
   if (tab === 'evidence' && sub) return <EvidenceReport learnerId={sub} />;
-  const tabs = ['learners', 'assign', 'class', 'export', 'standards'];
+  const tabs = ['learners', 'logbook', 'assign', 'class', 'export', 'standards'];
   const cur = tabs.includes(tab ?? '') ? tab! : 'learners';
   return (
     <div class="instructor" data-testid="instructor">
@@ -82,6 +83,7 @@ export function InstructorPage({ tab, sub }: { tab?: string; sub?: string }) {
       {cur === 'class' && <ClassView />}
       {cur === 'export' && <ExportTab />}
       {cur === 'standards' && <Standards />}
+      {cur === 'logbook' && <LogbookReview />}
     </div>
   );
 }
@@ -614,5 +616,82 @@ function EvidenceReport({ learnerId }: { learnerId: string }) {
       </table>
       <p class="sign">{t('ev.sign')}</p>
     </div>
+  );
+}
+
+/** Practical evidence submitted by learners: sign off or return with a note. */
+function LogbookReview() {
+  const st = app.use();
+  const [entries, setEntries] = useState<LogbookEntry[]>([]);
+  const [show, setShow] = useState<'submitted' | 'all'>('submitted');
+  const [notes, setNotes] = useState<Record<string, string>>({});
+  const [signer, setSigner] = useState('');
+  const load = () => void db.logbook().then((es) => setEntries(es.sort((a, b) => b.createdAt - a.createdAt)));
+  useEffect(() => {
+    load();
+    void db.setting('signerName', '').then(setSigner);
+  }, []);
+  const decide = async (e: LogbookEntry, status: 'signed' | 'returned') => {
+    await db.saveSetting('signerName', signer);
+    await db.saveLogbook({ ...e, status, instructorNote: notes[e.id] ?? e.instructorNote, signedBy: status === 'signed' ? signer || undefined : undefined, signedAt: status === 'signed' ? Date.now() : undefined });
+    load();
+  };
+  const list = entries.filter((e) => show === 'all' || e.status === 'submitted');
+  return (
+    <Card>
+      <h3>
+        <Icon name="clipboard" /> {t('inst.logbook')}
+      </h3>
+      <p class="muted">{t('inst.logbookNote')}</p>
+      <label class="row">
+        <span>{t('inst.signerName')}</span>
+        <input value={signer} onInput={(e) => setSigner((e.target as HTMLInputElement).value)} maxLength={60} data-testid="signer" />
+      </label>
+      <div class="seg">
+        <button class={show === 'submitted' ? 'on' : ''} onClick={() => setShow('submitted')}>
+          {t('learn.status.submitted')} ({entries.filter((e) => e.status === 'submitted').length})
+        </button>
+        <button class={show === 'all' ? 'on' : ''} onClick={() => setShow('all')}>
+          {t('inst.allEntries')} ({entries.length})
+        </button>
+      </div>
+      {list.length === 0 && <p class="muted">{t('inst.noEvidence')}</p>}
+      {list.map((e) => {
+        const u = unitById(e.unitId);
+        const p = u?.practicals.find((x) => x.id === e.practicalId);
+        const who = st.learners.find((l) => l.id === e.learnerId)?.name ?? e.learnerId;
+        return (
+          <div class={'log-entry s-' + e.status} data-testid="review-entry">
+            <p>
+              <b>{who}</b> · {p?.title ?? e.practicalId} <small class="muted">({u?.title})</small> <span class={'chip ' + (e.status === 'signed' ? 'ok' : '')}>{t('learn.status.' + e.status)}</span>
+            </p>
+            {p && (
+              <ul class="criteria">
+                {p.criteria.map((c) => (
+                  <li>{c}</li>
+                ))}
+              </ul>
+            )}
+            {e.note && <p>{e.note}</p>}
+            <div class="thumbs">
+              {e.photos.map((src) => (
+                <a href={src} target="_blank" rel="noopener">
+                  <img src={src} alt="" />
+                </a>
+              ))}
+            </div>
+            <textarea rows={2} value={notes[e.id] ?? e.instructorNote ?? ''} onInput={(ev) => setNotes({ ...notes, [e.id]: (ev.target as HTMLTextAreaElement).value })} placeholder={t('inst.feedback')} aria-label={t('inst.feedback')} />
+            <div class="actions">
+              <button class="big primary" onClick={() => void decide(e, 'signed')} data-testid="sign-off">
+                <Icon name="check" /> {t('inst.signOff')}
+              </button>
+              <button class="big plain" onClick={() => void decide(e, 'returned')}>
+                <Icon name="replay" /> {t('inst.return')}
+              </button>
+            </div>
+          </div>
+        );
+      })}
+    </Card>
   );
 }

@@ -1,0 +1,38 @@
+{
+  "id": "ei-principles-5",
+  "codes": [
+    "ENG/OS/EI/CC/02/5/B"
+  ],
+  "title": "Apply Electrical Principles (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "AC circuit theory, three-phase systems, power factor, machines and transformers.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Analyse AC circuits with R, L and C"
+    },
+    {
+      "id": "lo2",
+      "text": "Calculate three-phase voltages, currents and power"
+    },
+    {
+      "id": "lo3",
+      "text": "Explain and correct power factor"
+    },
+    {
+      "id": "lo4",
+      "text": "Explain transformers and their losses"
+    },
+    {
+      "id": "lo5",
+      "text": "Explain DC and AC machines"
+    }
+  ],
+  "redSeal": [
+    "ce:B-15",
+    "ce:D-24"
+  ],
+  "practicals": []
+}

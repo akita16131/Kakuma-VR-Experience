@@ -1,0 +1,41 @@
+{
+  "id": "communication-5",
+  "codes": [
+    "ENG/OS/WEF/BC/02/5/B",
+    "ENG/OS/AUT/BC/02/5/B",
+    "ENG/OS/EI/BC/02/5/B"
+  ],
+  "title": "Apply Communication Skills",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Communicate at work: listening, speaking, writing reports and letters, meetings and dealing with customers.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Apply the communication process and overcome barriers"
+    },
+    {
+      "id": "lo2",
+      "text": "Write reports, memos, letters and job records"
+    },
+    {
+      "id": "lo3",
+      "text": "Communicate with customers and handle complaints"
+    },
+    {
+      "id": "lo4",
+      "text": "Take part in and minute meetings"
+    },
+    {
+      "id": "lo5",
+      "text": "Give and receive instructions and feedback"
+    }
+  ],
+  "redSeal": [
+    "welder:A-6",
+    "ast:A-3",
+    "ce:A-6"
+  ],
+  "practicals": []
+}

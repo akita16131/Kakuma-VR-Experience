@@ -1,0 +1,39 @@
+{
+  "id": "science-4",
+  "codes": [
+    "ENG/OS/WEF/CC/04/4/B",
+    "ENG/OS/AUT/CC/3/4/B"
+  ],
+  "title": "Applied Science (Level 4)",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "The science behind the work: forces and moments, heat, materials and their properties, electricity basics, and chemical reactions such as corrosion and combustion.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain force, mass, weight, pressure, work, energy and power with their units"
+    },
+    {
+      "id": "lo2",
+      "text": "Apply moments and levers (torque, spanners)"
+    },
+    {
+      "id": "lo3",
+      "text": "Explain heat, temperature, expansion and heat transfer"
+    },
+    {
+      "id": "lo4",
+      "text": "Describe properties of metals and other materials and how heat treatment changes them"
+    },
+    {
+      "id": "lo5",
+      "text": "Explain basic electricity (voltage, current, resistance) and corrosion and combustion"
+    }
+  ],
+  "redSeal": [
+    "welder:D-13",
+    "ast:A-2"
+  ],
+  "practicals": []
+}

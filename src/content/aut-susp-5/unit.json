@@ -1,0 +1,60 @@
+{
+  "id": "aut-susp-5",
+  "codes": [
+    "ENG/OS/AUT/CR/06/5/B"
+  ],
+  "title": "Service Vehicle Suspension System",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Suspension types, springs, dampers, bushes, ride height and electronically controlled suspension.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain suspension types and components"
+    },
+    {
+      "id": "lo2",
+      "text": "Diagnose suspension noises and handling faults"
+    },
+    {
+      "id": "lo3",
+      "text": "Replace springs, dampers and bushes safely"
+    },
+    {
+      "id": "lo4",
+      "text": "Check ride height and alignment after repair"
+    },
+    {
+      "id": "lo5",
+      "text": "Explain electronically controlled suspension"
+    }
+  ],
+  "redSeal": [
+    "ast:F-18",
+    "ast:F-19"
+  ],
+  "practicals": [
+    {
+      "id": "strut",
+      "title": "Replace a strut using a spring compressor",
+      "kind": "workshop",
+      "steps": [
+        "Support the vehicle, remove the strut",
+        "Compress the spring with the correct tool",
+        "Swap the damper, reassemble",
+        "Refit and torque to specification"
+      ],
+      "criteria": [
+        "Spring compressor used correctly",
+        "Fasteners torqued",
+        "Alignment check advised"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "A compressed spring stores dangerous energy: use only an approved compressor."
+    }
+  ]
+}

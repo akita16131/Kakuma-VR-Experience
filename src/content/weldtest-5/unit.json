@@ -1,0 +1,38 @@
+{
+  "id": "weldtest-5",
+  "codes": [
+    "ENG/OS/WEF/CR/07/5/B"
+  ],
+  "title": "Perform Weld Testing",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Destructive and non-destructive testing of welds: visual, dye penetrant, magnetic particle, bend, break, nick-break and macro.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Carry out visual inspection to acceptance criteria"
+    },
+    {
+      "id": "lo2",
+      "text": "Perform dye penetrant and magnetic particle tests"
+    },
+    {
+      "id": "lo3",
+      "text": "Prepare and perform bend, fillet-break and nick-break tests"
+    },
+    {
+      "id": "lo4",
+      "text": "Prepare macro-etch specimens"
+    },
+    {
+      "id": "lo5",
+      "text": "Record results and state acceptance or rejection"
+    }
+  ],
+  "redSeal": [
+    "welder:A-5",
+    "welder:D-13"
+  ],
+  "practicals": []
+}

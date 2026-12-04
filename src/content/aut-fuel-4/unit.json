@@ -1,0 +1,62 @@
+{
+  "id": "aut-fuel-4",
+  "codes": [
+    "ENG/OS/AUT/CR/3/4/B"
+  ],
+  "title": "Service and Repair Vehicle Fuel System",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Petrol and diesel fuel systems: tanks, pumps, filters, injection, air intake and emissions; safe handling of fuel.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Handle fuel safely and prevent fire"
+    },
+    {
+      "id": "lo2",
+      "text": "Describe petrol injection and diesel fuel systems and their components"
+    },
+    {
+      "id": "lo3",
+      "text": "Replace fuel and air filters and bleed a diesel system"
+    },
+    {
+      "id": "lo4",
+      "text": "Test fuel pressure and injector operation"
+    },
+    {
+      "id": "lo5",
+      "text": "Diagnose common fuel-system faults"
+    }
+  ],
+  "redSeal": [
+    "ast:B-6",
+    "ast:B-7",
+    "ast:B-8",
+    "ast:B-9"
+  ],
+  "practicals": [
+    {
+      "id": "fuel-filter",
+      "title": "Replace a diesel fuel filter and bleed the system",
+      "kind": "workshop",
+      "steps": [
+        "Relieve pressure and catch fuel",
+        "Fit the new filter",
+        "Bleed air from the system",
+        "Start and check for leaks"
+      ],
+      "criteria": [
+        "No leaks",
+        "Engine runs smoothly",
+        "Fuel disposed of correctly"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ],
+      "safety": "No smoking or flames; fire extinguisher at hand."
+    }
+  ]
+}

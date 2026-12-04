@@ -1,0 +1,52 @@
+{
+  "id": "attachment-4",
+  "codes": [
+    "ENG/OS/WEF/CR/03/4/B",
+    "ENG/OS/AUT/CR/7/4/B"
+  ],
+  "title": "Industrial Attachment (Level 4)",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "A supervised period working in a real workplace, keeping a logbook of the tasks done.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Follow workplace rules, safety procedures and supervision"
+    },
+    {
+      "id": "lo2",
+      "text": "Perform trade tasks under supervision and record them in a logbook"
+    },
+    {
+      "id": "lo3",
+      "text": "Communicate with supervisors, colleagues and customers"
+    },
+    {
+      "id": "lo4",
+      "text": "Reflect on what was learned and what to improve"
+    }
+  ],
+  "redSeal": [],
+  "practicals": [
+    {
+      "id": "attachment-log",
+      "title": "Weekly attachment log",
+      "kind": "workshop",
+      "steps": [
+        "Each week, record the tasks you did, tools used and hours",
+        "Add one photo of your work (with permission)",
+        "Get your workplace supervisor to confirm the week"
+      ],
+      "criteria": [
+        "Log is weekly and complete",
+        "Supervisor confirmation present"
+      ],
+      "evidence": [
+        "photo",
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

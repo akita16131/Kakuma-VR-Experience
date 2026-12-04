@@ -1,0 +1,58 @@
+{
+  "id": "aut-engine-4",
+  "codes": [
+    "ENG/OS/AUT/CR/2/4/B"
+  ],
+  "title": "Service and Repair Vehicle Engine",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Engine principles and service: four-stroke cycle, cooling and lubrication, compression testing, timing belts and basic repairs.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain the four-stroke and two-stroke cycles and engine components"
+    },
+    {
+      "id": "lo2",
+      "text": "Service the cooling and lubrication systems"
+    },
+    {
+      "id": "lo3",
+      "text": "Carry out compression and leak-down tests and interpret results"
+    },
+    {
+      "id": "lo4",
+      "text": "Replace a timing belt or chain to the timing marks"
+    },
+    {
+      "id": "lo5",
+      "text": "Remove and refit a cylinder head with the correct torque sequence"
+    }
+  ],
+  "redSeal": [
+    "ast:B-4",
+    "ast:B-5"
+  ],
+  "practicals": [
+    {
+      "id": "compression",
+      "title": "Compression test",
+      "kind": "workshop",
+      "steps": [
+        "Warm the engine, disable fuel and ignition",
+        "Remove all spark plugs",
+        "Test each cylinder, throttle open, same number of turns",
+        "Record and compare with specification"
+      ],
+      "criteria": [
+        "Readings recorded for every cylinder",
+        "Correct diagnosis (rings, valves, head gasket)"
+      ],
+      "evidence": [
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

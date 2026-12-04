@@ -1,7 +1,8 @@
 import type { BaseResult, AppCalibration, TradeId } from '../exercises/types';
 import type { InputKind } from '../input/types';
 
-export const SCHEMA = 1;
+/** 1: first release. 2: learning progress and practical logbook (curriculum). */
+export const SCHEMA = 2;
 
 export interface Learner {
   id: string;
@@ -60,6 +61,41 @@ export interface ActiveAttempt {
   savedAt: number;
 }
 
+/** Lesson read, unit test or practice exam taken (one record per learner and item; latest wins). */
+export interface LearningRecord {
+  /** `${learnerId}|${kind}|${ref}` */
+  id: string;
+  learnerId: string;
+  kind: 'lesson' | 'quiz' | 'exam';
+  /** lesson: unitId/lessonId; quiz: unitId; exam: e.g. redseal:welder */
+  ref: string;
+  unitId?: string;
+  score?: number;
+  max?: number;
+  /** best percentage so far (quizzes and exams) */
+  best?: number;
+  attempts: number;
+  at: number;
+  updatedAt: number;
+}
+
+/** Evidence of a real (workshop) or simulated practical task, for the Portfolio of Evidence. */
+export interface LogbookEntry {
+  id: string;
+  learnerId: string;
+  unitId: string;
+  practicalId: string;
+  note: string;
+  /** small JPEG data URLs (resized on the phone before saving) */
+  photos: string[];
+  status: 'submitted' | 'signed' | 'returned';
+  instructorNote?: string;
+  signedBy?: string;
+  signedAt?: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface BackupFile {
   format: 'kakuma-trainer-backup';
   schema: number;
@@ -73,6 +109,8 @@ export interface BackupFile {
   standards: { trade: string; data: unknown; editedAt: number }[];
   devices: DeviceRecord[];
   settings: { key: string; value: unknown }[];
+  learning: LearningRecord[];
+  logbook: LogbookEntry[];
 }
 
 export type { TradeId };

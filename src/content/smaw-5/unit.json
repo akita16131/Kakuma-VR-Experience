@@ -1,0 +1,71 @@
+{
+  "id": "smaw-5",
+  "codes": [
+    "ENG/OS/WEF/CR/03/5/B"
+  ],
+  "title": "Perform Manual Metal Arc Welding (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Stick welding in all positions, groove and fillet welds, multi-pass welds and the defects that matter in tests.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Weld fillet and groove joints in flat, horizontal, vertical and overhead positions"
+    },
+    {
+      "id": "lo2",
+      "text": "Plan multi-pass welds and interpass cleaning"
+    },
+    {
+      "id": "lo3",
+      "text": "Control distortion and heat input"
+    },
+    {
+      "id": "lo4",
+      "text": "Select electrodes by classification and position"
+    },
+    {
+      "id": "lo5",
+      "text": "Prepare test plates to a qualification standard"
+    }
+  ],
+  "redSeal": [
+    "welder:D-13"
+  ],
+  "practicals": [
+    {
+      "id": "sim-tee-5",
+      "title": "T-fillet in the trainer, consistency",
+      "kind": "sim",
+      "exerciseId": "weld-tee",
+      "steps": [
+        "Three runs in a row"
+      ],
+      "criteria": [
+        "Three consecutive scores of 80 or more"
+      ],
+      "evidence": [
+        "sim-report"
+      ]
+    },
+    {
+      "id": "groove-3g",
+      "title": "Vertical-up groove weld test plate",
+      "kind": "workshop",
+      "steps": [
+        "Prepare a 10 mm single-V plate with backing",
+        "Root, fill and cap with E7018 vertical-up",
+        "Cut bend straps and bend test as the instructor directs"
+      ],
+      "criteria": [
+        "Bend tests with no opening over 3 mm",
+        "Even cap profile"
+      ],
+      "evidence": [
+        "photo",
+        "signoff"
+      ]
+    }
+  ]
+}

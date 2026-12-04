@@ -13,6 +13,7 @@ import { InstructorPage } from './pages/instructor';
 import { TranslationsPage } from './pages/translations';
 import { AboutPage } from './pages/about';
 import { HeadsetPage } from './pages/headset';
+import { LearnPage } from './pages/learn';
 import { db } from '../store/db';
 import { Housing } from '../protocol/packets';
 
@@ -69,6 +70,9 @@ export function App() {
     case 'instructor':
       body = <InstructorPage tab={a} sub={b} />;
       break;
+    case 'learn':
+      body = <LearnPage key={route.join('/')} route={route.slice(1)} />;
+      break;
     case 'translations':
       body = <TranslationsPage />;
       break;
@@ -91,6 +95,9 @@ export function App() {
         </a>
         <ConnChip />
         <nav class="nav">
+          <a href="#/learn" class={page === 'learn' ? 'on' : ''} aria-label={t('nav.learn')} title={t('nav.learn')} data-testid="nav-learn">
+            <Icon name="grad" />
+          </a>
           <a href="#/progress" class={page === 'progress' ? 'on' : ''} aria-label={t('nav.progress')} title={t('nav.progress')}>
             <Icon name="chart" />
           </a>

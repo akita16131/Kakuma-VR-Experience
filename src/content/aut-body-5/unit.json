@@ -1,0 +1,38 @@
+{
+  "id": "aut-body-5",
+  "codes": [
+    "ENG/OS/AUT/CR/09/5/B"
+  ],
+  "title": "Perform Vehicle Body Works",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Body construction, panel repair, welding on vehicle bodies, corrosion protection and trim.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Describe body construction and materials"
+    },
+    {
+      "id": "lo2",
+      "text": "Repair minor panel damage"
+    },
+    {
+      "id": "lo3",
+      "text": "Weld and replace body panels safely"
+    },
+    {
+      "id": "lo4",
+      "text": "Apply corrosion protection and sealing"
+    },
+    {
+      "id": "lo5",
+      "text": "Remove and refit trim, glass and accessories"
+    }
+  ],
+  "redSeal": [
+    "ast:G-20",
+    "ast:G-21"
+  ],
+  "practicals": []
+}

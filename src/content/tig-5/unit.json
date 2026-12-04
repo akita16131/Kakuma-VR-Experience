@@ -1,0 +1,37 @@
+{
+  "id": "tig-5",
+  "codes": [
+    "ENG/OS/WEF/CR/05/5/B"
+  ],
+  "title": "Perform Tungsten Inert Gas (TIG) Welding",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "GTAW: equipment, tungstens, gases, AC and DC, technique on steel, stainless and aluminium.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Set up GTAW equipment and select tungsten and gas"
+    },
+    {
+      "id": "lo2",
+      "text": "Prepare and grind tungsten electrodes"
+    },
+    {
+      "id": "lo3",
+      "text": "Weld steel and stainless steel on DC"
+    },
+    {
+      "id": "lo4",
+      "text": "Weld aluminium on AC"
+    },
+    {
+      "id": "lo5",
+      "text": "Identify TIG defects and causes"
+    }
+  ],
+  "redSeal": [
+    "welder:D-15"
+  ],
+  "practicals": []
+}

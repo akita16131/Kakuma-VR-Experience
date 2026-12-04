@@ -1,0 +1,38 @@
+{
+  "id": "aut-steer-4",
+  "codes": [
+    "ENG/OS/AUT/CR/4/4/B"
+  ],
+  "title": "Service Vehicle Steering and Suspension Systems",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "Steering and suspension components, inspection, replacement and wheel alignment basics.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Identify steering and suspension types and components"
+    },
+    {
+      "id": "lo2",
+      "text": "Inspect for wear in joints, bushes, shock absorbers and springs"
+    },
+    {
+      "id": "lo3",
+      "text": "Replace a tie-rod end and a shock absorber"
+    },
+    {
+      "id": "lo4",
+      "text": "Explain camber, caster, toe and their effect on tyre wear"
+    },
+    {
+      "id": "lo5",
+      "text": "Check and adjust toe"
+    }
+  ],
+  "redSeal": [
+    "ast:F-18",
+    "ast:F-19"
+  ],
+  "practicals": []
+}

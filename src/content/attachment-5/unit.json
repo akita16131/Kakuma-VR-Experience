@@ -1,0 +1,51 @@
+{
+  "id": "attachment-5",
+  "codes": [
+    "ENG/OS/AUT/CR/10/5/B"
+  ],
+  "title": "Industrial Attachment (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Supervised workplace experience at craft level with a logbook.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Perform craft-level tasks under supervision"
+    },
+    {
+      "id": "lo2",
+      "text": "Record tasks and hours in a logbook"
+    },
+    {
+      "id": "lo3",
+      "text": "Apply safety and quality procedures in a real workplace"
+    },
+    {
+      "id": "lo4",
+      "text": "Reflect on learning and plan improvement"
+    }
+  ],
+  "redSeal": [],
+  "practicals": [
+    {
+      "id": "attachment-log-5",
+      "title": "Weekly attachment log",
+      "kind": "workshop",
+      "steps": [
+        "Record tasks, tools and hours each week",
+        "Add a photo of your work (with permission)",
+        "Supervisor confirms each week"
+      ],
+      "criteria": [
+        "Complete weekly records",
+        "Supervisor confirmation"
+      ],
+      "evidence": [
+        "photo",
+        "note",
+        "signoff"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ei-plan-5",
+  "codes": [
+    "ENG/OS/EI/CR/01/5/B"
+  ],
+  "title": "Plan Electrical Installation Work",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Design and plan installations: load assessment, cable sizing, protection, materials and programme.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Assess loads and apply diversity"
+    },
+    {
+      "id": "lo2",
+      "text": "Size cables for current, voltage drop and protection"
+    },
+    {
+      "id": "lo3",
+      "text": "Select protective devices and discrimination"
+    },
+    {
+      "id": "lo4",
+      "text": "Prepare drawings, materials lists and cost estimates"
+    },
+    {
+      "id": "lo5",
+      "text": "Plan the work programme and safety"
+    }
+  ],
+  "redSeal": [
+    "ce:A-3",
+    "ce:B-8"
+  ],
+  "practicals": []
+}

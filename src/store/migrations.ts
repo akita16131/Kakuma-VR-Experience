@@ -4,15 +4,15 @@
  * hand-edited or partly corrupted file still restores what it can). Files from a NEWER app are
  * refused rather than guessed at.
  */
-import { SCHEMA, type AttemptRecord, type BackupFile, type Learner } from './types';
+import { SCHEMA, type AttemptRecord, type BackupFile, type Learner, type LearningRecord, type LogbookEntry } from './types';
 
 export type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
 
-/**
- * MIGRATIONS[n] upgrades schema n to n + 1. Schema 1 is the first released format, so the list is
- * empty today; the next change to the data model adds MIGRATIONS[1] here and a test with a v1 file.
- */
-export const MIGRATIONS: Record<number, Migration> = {};
+/** MIGRATIONS[n] upgrades schema n to n + 1. */
+export const MIGRATIONS: Record<number, Migration> = {
+  // 1 → 2: the curriculum adds learning records and the practical logbook (empty in a v1 file)
+  1: (d) => ({ ...d, learning: [], logbook: [] }),
+};
 
 export class BackupError extends Error {}
 
@@ -74,5 +74,36 @@ export function normalise(d: Record<string, unknown>): BackupFile {
     standards: arr(d.standards) as BackupFile['standards'],
     devices: arr(d.devices) as BackupFile['devices'],
     settings: arr(d.settings) as BackupFile['settings'],
+    learning: arr(d.learning)
+      .filter((r): r is Record<string, unknown> => !!r && typeof r === 'object' && typeof (r as Record<string, unknown>).learnerId === 'string' && ids.has(str((r as Record<string, unknown>).learnerId)))
+      .map((r) => ({
+        id: str(r.id, `${str(r.learnerId)}|${str(r.kind)}|${str(r.ref)}`),
+        learnerId: str(r.learnerId),
+        kind: (['lesson', 'quiz', 'exam'].includes(str(r.kind)) ? r.kind : 'lesson') as LearningRecord['kind'],
+        ref: str(r.ref),
+        unitId: typeof r.unitId === 'string' ? r.unitId : undefined,
+        score: typeof r.score === 'number' ? r.score : undefined,
+        max: typeof r.max === 'number' ? r.max : undefined,
+        best: typeof r.best === 'number' ? r.best : undefined,
+        attempts: num(r.attempts, 1),
+        at: num(r.at),
+        updatedAt: num(r.updatedAt, num(r.at)),
+      })),
+    logbook: arr(d.logbook)
+      .filter((r): r is Record<string, unknown> => !!r && typeof r === 'object' && typeof (r as Record<string, unknown>).id === 'string' && ids.has(str((r as Record<string, unknown>).learnerId)))
+      .map((r) => ({
+        id: str(r.id),
+        learnerId: str(r.learnerId),
+        unitId: str(r.unitId),
+        practicalId: str(r.practicalId),
+        note: str(r.note),
+        photos: arr(r.photos).filter((x): x is string => typeof x === 'string' && x.startsWith('data:image/')),
+        status: (['submitted', 'signed', 'returned'].includes(str(r.status)) ? r.status : 'submitted') as LogbookEntry['status'],
+        instructorNote: typeof r.instructorNote === 'string' ? r.instructorNote : undefined,
+        signedBy: typeof r.signedBy === 'string' ? r.signedBy : undefined,
+        signedAt: typeof r.signedAt === 'number' ? r.signedAt : undefined,
+        createdAt: num(r.createdAt),
+        updatedAt: num(r.updatedAt, num(r.createdAt)),
+      })),
   };
 }

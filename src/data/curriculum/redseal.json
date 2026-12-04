@@ -1,7 +1,13 @@
 {
   "_source": {
     "publisher": "Red Seal Program (Canadian Council of Directors of Apprenticeship), exam information pages, read 4 December 2026",
-    "note": "Question counts per task are the official exam breakdown. Every Red Seal question is multiple choice with four options and one correct answer."
+    "note": "Question counts per task are the official exam breakdown. Every Red Seal question is multiple choice with four options and one correct answer.",
+    "passMark": {
+      "pct": 70,
+      "writingHours": 4,
+      "url": "https://red-seal.ca/eng/resources/exam-prep-guide.shtml",
+      "quote": "The Red Seal Exam has a pass mark of 70%. The writing time is four hours."
+    }
   },
   "trades": {
     "welder": {

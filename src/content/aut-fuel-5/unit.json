@@ -1,0 +1,41 @@
+{
+  "id": "aut-fuel-5",
+  "codes": [
+    "ENG/OS/AUT/CR/03/5/B"
+  ],
+  "title": "Service Vehicle Fuel System (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Electronic petrol and diesel injection, sensors, actuators, diagnostics and emissions.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Explain electronic fuel injection and engine management"
+    },
+    {
+      "id": "lo2",
+      "text": "Test sensors and actuators"
+    },
+    {
+      "id": "lo3",
+      "text": "Read and interpret fault codes and live data"
+    },
+    {
+      "id": "lo4",
+      "text": "Service common-rail diesel systems safely"
+    },
+    {
+      "id": "lo5",
+      "text": "Diagnose emission faults"
+    }
+  ],
+  "redSeal": [
+    "ast:B-6",
+    "ast:B-7",
+    "ast:B-8",
+    "ast:B-9",
+    "ast:C-10"
+  ],
+  "practicals": []
+}

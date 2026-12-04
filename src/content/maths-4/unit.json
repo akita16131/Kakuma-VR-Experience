@@ -1,0 +1,39 @@
+{
+  "id": "maths-4",
+  "codes": [
+    "ENG/OS/WEF/CC/01/4/B",
+    "ENG/OS/AUT/CC/2/4/B",
+    "ENG/OS/EI/CC/01/4/B"
+  ],
+  "title": "Engineering Mathematics (Level 4)",
+  "level": 4,
+  "status": "outline",
+  "verified": false,
+  "summary": "The mathematics a tradesperson uses every day: numbers, fractions, units, percentages, ratios, simple formulae, areas, volumes and angles.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Calculate with whole numbers, fractions, decimals and percentages"
+    },
+    {
+      "id": "lo2",
+      "text": "Convert between units (mm, m, inches; kg; litres) and use SI prefixes"
+    },
+    {
+      "id": "lo3",
+      "text": "Transpose and use simple formulae"
+    },
+    {
+      "id": "lo4",
+      "text": "Calculate perimeters, areas, volumes and masses of simple shapes"
+    },
+    {
+      "id": "lo5",
+      "text": "Use angles, right-angled triangles and Pythagoras in layout work"
+    }
+  ],
+  "redSeal": [
+    "welder:B-7"
+  ],
+  "practicals": []
+}

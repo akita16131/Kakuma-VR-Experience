@@ -1,0 +1,39 @@
+{
+  "id": "workshop-5",
+  "codes": [
+    "ENG/OS/AUT/CC/04/5/B",
+    "ENG/OS/EI/CC/03/5/B"
+  ],
+  "title": "Workshop Technology (Level 5)",
+  "level": 5,
+  "status": "outline",
+  "verified": false,
+  "summary": "Machine tools, fitting, joining processes, materials and workshop management.",
+  "outcomes": [
+    {
+      "id": "lo1",
+      "text": "Operate lathe, drilling and grinding machines safely"
+    },
+    {
+      "id": "lo2",
+      "text": "Perform fitting and assembly to tolerance"
+    },
+    {
+      "id": "lo3",
+      "text": "Select joining processes and materials"
+    },
+    {
+      "id": "lo4",
+      "text": "Plan and organise workshop jobs"
+    },
+    {
+      "id": "lo5",
+      "text": "Maintain machines and equipment"
+    }
+  ],
+  "redSeal": [
+    "ast:A-2",
+    "ce:A-2"
+  ],
+  "practicals": []
+}
