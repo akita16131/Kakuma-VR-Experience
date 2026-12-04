@@ -5,8 +5,8 @@ stick welding, wheel-nut torque and electrical safe isolation, with one sensor c
 tool housings and a phone as the screen (or a phone viewer as a headset).
 
 Around the trainer, **courses** for Kenya's TVET CDACC qualifications in welding, automotive
-technology and electrical installation (Levels 4 and 5: all 79 official units mapped, lessons
-written so far for every Level 4 unit): lessons, unit tests,
+technology and electrical installation (Levels 4 and 5, all 79 official units, 101 lessons):
+lessons, unit tests,
 Red Seal-style practice exams, a practical logbook signed off by instructors, and a printable
 Portfolio of Evidence for assessment and Recognition of Prior Learning. Everything works offline;
 an optional **online class** (Supabase) syncs progress, assignments, messages and sign-offs.

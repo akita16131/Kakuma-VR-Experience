@@ -18,7 +18,7 @@ not been built yet._
 | C1. Curriculum research (CDACC, Red Seal, CWB, NITA, Kenya RPL) with sources | done: `docs/curriculum/sources.md` |
 | C2–C3. Courses: programmes → units → lessons, unit tests, Red Seal-style practice exams, practical logbook with sign-off, Portfolio of Evidence | done |
 | C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); **waiting for the Supabase project to be set up** (below) |
-| C5. Lesson content | **Level 4 done** for all three programmes (33 units, 55 lessons, 170 questions); **Level 5 not started** (outlines and outcomes only) |
+| C5. Lesson content | **done in English for all 79 units** of the six programmes (101 lessons, 294 questions); translations of lesson text not yet done (the app shows English lessons with a note) |
 
 ## Deliverables
 
@@ -52,15 +52,15 @@ not been built yet._
 | Welding (MMA and GMA) Level 4 | 10 | 10 |
 | Automotive Technology Level 4 | 14 | 14 |
 | Electrical Installation Level 4 | 9 | 9 |
-| Welding and Fabrication Level 5 | 15 | 0 |
-| Automotive Technology Level 5 | 18 | 0 |
-| Electrical Installation Level 5 | 13 | 0 |
+| Welding and Fabrication Level 5 | 15 | 15 |
+| Automotive Technology Level 5 | 18 | 18 |
+| Electrical Installation Level 5 | 13 | 13 |
 
 Shared units (digital literacy, workplace skills, mathematics, drawing, science, workshop,
 attachment) are written once and count for every programme that lists them. All lessons and
 outcomes are drafts for an instructor to check against the institute's licensed CDACC curricula.
-Red Seal-tagged questions so far: Welder 52, Automotive Service Technician 34, Construction
-Electrician 26; each practice exam shows what share of the real blueprint they cover.
+Red Seal-tagged questions so far: Welder 97, Automotive Service Technician 68, Construction
+Electrician 47; each practice exam shows what share of the real blueprint they cover.
 
 ## Needs a person
 
