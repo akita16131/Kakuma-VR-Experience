@@ -1,0 +1,525 @@
+{
+  "_source": {
+    "publisher": "Red Seal Program (Canadian Council of Directors of Apprenticeship), exam information pages, read 4 December 2026",
+    "note": "Question counts per task are the official exam breakdown. Every Red Seal question is multiple choice with four options and one correct answer."
+  },
+  "trades": {
+    "welder": {
+      "name": "Welder",
+      "url": "https://red-seal.ca/eng/trades/weld/exam-information.shtml",
+      "totalQuestions": 125,
+      "mwas": [
+        {
+          "id": "A",
+          "title": "Performs Common Occupational Skills",
+          "questions": 20,
+          "tasks": [
+            {
+              "id": "A-1",
+              "title": "Maintains tools and equipment",
+              "questions": 4
+            },
+            {
+              "id": "A-2",
+              "title": "Uses access and material handling equipment",
+              "questions": 3
+            },
+            {
+              "id": "A-3",
+              "title": "Performs safety-related activities",
+              "questions": 4
+            },
+            {
+              "id": "A-4",
+              "title": "Organizes work",
+              "questions": 3
+            },
+            {
+              "id": "A-5",
+              "title": "Performs routine trade activities",
+              "questions": 6
+            },
+            {
+              "id": "A-6",
+              "title": "Uses communications and mentoring techniques",
+              "questions": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Performs Layout and Fabrication of Components for Welding",
+          "questions": 28,
+          "tasks": [
+            {
+              "id": "B-7",
+              "title": "Performs layout",
+              "questions": 12
+            },
+            {
+              "id": "B-8",
+              "title": "Fabricates components",
+              "questions": 16
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "title": "Performs Cutting and Gouging",
+          "questions": 23,
+          "tasks": [
+            {
+              "id": "C-9",
+              "title": "Uses tools and equipment for non-thermal cutting and grinding",
+              "questions": 6
+            },
+            {
+              "id": "C-10",
+              "title": "Uses oxy-fuel gas cutting (OFC) process for cutting and gouging",
+              "questions": 7
+            },
+            {
+              "id": "C-11",
+              "title": "Uses plasma arc cutting (PAC) process for cutting and gouging",
+              "questions": 6
+            },
+            {
+              "id": "C-12",
+              "title": "Uses air carbon arc cutting (CAC-A) process for cutting and gouging",
+              "questions": 4
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "title": "Welding Processes",
+          "questions": 54,
+          "tasks": [
+            {
+              "id": "D-13",
+              "title": "Welds using shielded metal arc welding (SMAW) process",
+              "questions": 18
+            },
+            {
+              "id": "D-14",
+              "title": "Welds using flux cored arc welding (FCAW), metal cored arc welding (MCAW) and gas metal arc welding (GMAW) processes",
+              "questions": 18
+            },
+            {
+              "id": "D-15",
+              "title": "Welds using gas tungsten arc welding (GTAW) process",
+              "questions": 13
+            },
+            {
+              "id": "D-16",
+              "title": "Welds using submerged arc welding (SAW) process",
+              "questions": 5
+            }
+          ]
+        }
+      ],
+      "questionTypesPct": {
+        "knowledge": [
+          40,
+          50
+        ],
+        "procedural": [
+          35,
+          45
+        ],
+        "critical": [
+          10,
+          20
+        ]
+      }
+    },
+    "ast": {
+      "name": "Automotive Service Technician",
+      "url": "https://red-seal.ca/eng/trades/autoservtech/exam-information.shtml",
+      "totalQuestions": 125,
+      "mwas": [
+        {
+          "id": "A",
+          "title": "Performs Common Occupational Skills",
+          "questions": 9,
+          "tasks": [
+            {
+              "id": "A-1",
+              "title": "Performs safety-related functions",
+              "questions": 4
+            },
+            {
+              "id": "A-2",
+              "title": "Uses tools, equipment and documentation",
+              "questions": 5
+            },
+            {
+              "id": "A-3",
+              "title": "Uses communication and mentoring techniques",
+              "questions": 0
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Diagnoses and repairs engine and engine support systems",
+          "questions": 22,
+          "tasks": [
+            {
+              "id": "B-4",
+              "title": "Diagnoses engine systems",
+              "questions": 4
+            },
+            {
+              "id": "B-5",
+              "title": "Repairs engine systems",
+              "questions": 4
+            },
+            {
+              "id": "B-6",
+              "title": "Diagnoses gasoline engine support systems",
+              "questions": 5
+            },
+            {
+              "id": "B-7",
+              "title": "Repairs gasoline engine support systems",
+              "questions": 4
+            },
+            {
+              "id": "B-8",
+              "title": "Diagnoses diesel engine support systems",
+              "questions": 3
+            },
+            {
+              "id": "B-9",
+              "title": "Repairs diesel engine support systems",
+              "questions": 2
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "title": "Diagnoses and repairs vehicle module communications systems",
+          "questions": 12,
+          "tasks": [
+            {
+              "id": "C-10",
+              "title": "Diagnoses vehicle networking systems",
+              "questions": 8
+            },
+            {
+              "id": "C-11",
+              "title": "Repairs vehicle networking systems",
+              "questions": 4
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "title": "Diagnoses and repairs driveline systems",
+          "questions": 17,
+          "tasks": [
+            {
+              "id": "D-12",
+              "title": "Diagnoses driveline systems",
+              "questions": 10
+            },
+            {
+              "id": "D-13",
+              "title": "Repairs driveline systems",
+              "questions": 7
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "title": "Diagnoses and repairs electrical and comfort control systems",
+          "questions": 23,
+          "tasks": [
+            {
+              "id": "E-14",
+              "title": "Diagnoses electrical systems and components",
+              "questions": 8
+            },
+            {
+              "id": "E-15",
+              "title": "Repairs electrical systems and components",
+              "questions": 6
+            },
+            {
+              "id": "E-16",
+              "title": "Diagnoses heating, ventilation and air conditioning (HVAC) and comfort control systems",
+              "questions": 5
+            },
+            {
+              "id": "E-17",
+              "title": "Repairs heating, ventilation and air conditioning (HVAC) and comfort control systems",
+              "questions": 4
+            }
+          ]
+        },
+        {
+          "id": "F",
+          "title": "Diagnoses and repairs steering and suspension, braking, control systems, tires, hubs and wheel bearings",
+          "questions": 23,
+          "tasks": [
+            {
+              "id": "F-18",
+              "title": "Diagnoses steering and suspension, braking, control systems, tires, wheels, hubs and wheel bearings",
+              "questions": 13
+            },
+            {
+              "id": "F-19",
+              "title": "Repairs steering and suspension, braking, control systems, tires, wheels, hubs and wheel bearings",
+              "questions": 10
+            }
+          ]
+        },
+        {
+          "id": "G",
+          "title": "Diagnoses and repairs restraint systems, body components, accessories and trim",
+          "questions": 10,
+          "tasks": [
+            {
+              "id": "G-20",
+              "title": "Diagnoses restraint systems, body components, accessories and trim",
+              "questions": 6
+            },
+            {
+              "id": "G-21",
+              "title": "Repairs restraint systems, body components, accessories and trim",
+              "questions": 4
+            }
+          ]
+        },
+        {
+          "id": "H",
+          "title": "Diagnoses and repairs hybrid and electric vehicles (EV) systems",
+          "questions": 9,
+          "tasks": [
+            {
+              "id": "H-22",
+              "title": "Diagnoses hybrid and electric vehicle (EV) systems",
+              "questions": 5
+            },
+            {
+              "id": "H-23",
+              "title": "Repairs hybrid and electric vehicle (EV) systems",
+              "questions": 4
+            }
+          ]
+        }
+      ],
+      "questionTypesPct": {
+        "knowledge": [
+          5,
+          15
+        ],
+        "procedural": [
+          40,
+          50
+        ],
+        "critical": [
+          40,
+          50
+        ]
+      }
+    },
+    "ce": {
+      "name": "Construction Electrician",
+      "url": "https://red-seal.ca/eng/trades/constelectric/exam-information.shtml",
+      "totalQuestions": 100,
+      "mwas": [
+        {
+          "id": "A",
+          "title": "Performs common occupational skills",
+          "questions": 11,
+          "tasks": [
+            {
+              "id": "A-1",
+              "title": "Performs safety-related functions",
+              "questions": 2
+            },
+            {
+              "id": "A-2",
+              "title": "Uses tools and equipment",
+              "questions": 2
+            },
+            {
+              "id": "A-3",
+              "title": "Organizes work",
+              "questions": 2
+            },
+            {
+              "id": "A-4",
+              "title": "Fabricates and installs support components",
+              "questions": 2
+            },
+            {
+              "id": "A-5",
+              "title": "Commissions and decommissions electrical systems",
+              "questions": 2
+            },
+            {
+              "id": "A-6",
+              "title": "Uses communication and mentoring techniques",
+              "questions": 1
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "title": "Installs, services and maintains generating, distribution and service systems",
+          "questions": 28,
+          "tasks": [
+            {
+              "id": "B-7",
+              "title": "Installs, services and maintains consumer/supply services and metering equipment",
+              "questions": 4
+            },
+            {
+              "id": "B-8",
+              "title": "Installs, services and maintains protection devices",
+              "questions": 4
+            },
+            {
+              "id": "B-9",
+              "title": "Installs, services and maintains power distribution equipment",
+              "questions": 4
+            },
+            {
+              "id": "B-10",
+              "title": "Installs, services and maintains power conditioning, uninterruptible power supply (UPS) and surge suppression systems",
+              "questions": 2
+            },
+            {
+              "id": "B-11",
+              "title": "Installs, services and maintains bonding and grounding, and ground fault protection and detection systems",
+              "questions": 4
+            },
+            {
+              "id": "B-12",
+              "title": "Installs, services and maintains power generation and conversion systems",
+              "questions": 2
+            },
+            {
+              "id": "B-13",
+              "title": "Installs, services and maintains renewable energy generating and storage systems",
+              "questions": 2
+            },
+            {
+              "id": "B-14",
+              "title": "Installs, services and maintains high-voltage systems",
+              "questions": 2
+            },
+            {
+              "id": "B-15",
+              "title": "Installs, services and maintains transformers",
+              "questions": 4
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "title": "Installs, services and maintains wiring systems",
+          "questions": 30,
+          "tasks": [
+            {
+              "id": "C-16",
+              "title": "Installs, services and maintains raceways, conductors, cables and enclosures",
+              "questions": 9
+            },
+            {
+              "id": "C-17",
+              "title": "Installs, services and maintains branch circuitry and devices",
+              "questions": 9
+            },
+            {
+              "id": "C-18",
+              "title": "Installs, services and maintains heating, ventilating and air-conditioning (HVAC) systems",
+              "questions": 4
+            },
+            {
+              "id": "C-19",
+              "title": "Installs, services and maintains electric heating systems",
+              "questions": 4
+            },
+            {
+              "id": "C-20",
+              "title": "Installs, services and maintains exit and emergency lighting systems",
+              "questions": 3
+            },
+            {
+              "id": "C-21",
+              "title": "Installs, services and maintains cathodic protection systems",
+              "questions": 1
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "title": "Installs, services and maintains motors and control systems",
+          "questions": 21,
+          "tasks": [
+            {
+              "id": "D-22",
+              "title": "Installs, services and maintains motor starters and controls",
+              "questions": 8
+            },
+            {
+              "id": "D-23",
+              "title": "Installs, services and maintains drives",
+              "questions": 4
+            },
+            {
+              "id": "D-24",
+              "title": "Installs, services and maintains motors",
+              "questions": 6
+            },
+            {
+              "id": "D-25",
+              "title": "Installs, programs, services and maintains automated control systems",
+              "questions": 3
+            }
+          ]
+        },
+        {
+          "id": "E",
+          "title": "Installs, services and maintains signalling and communication systems",
+          "questions": 10,
+          "tasks": [
+            {
+              "id": "E-26",
+              "title": "Installs, services and maintains signaling systems",
+              "questions": 4
+            },
+            {
+              "id": "E-27",
+              "title": "Installs, services and maintains communication systems",
+              "questions": 3
+            },
+            {
+              "id": "E-28",
+              "title": "Installs, services and maintains integrated control systems",
+              "questions": 3
+            }
+          ]
+        }
+      ],
+      "questionTypesPct": {
+        "knowledge": [
+          5,
+          15
+        ],
+        "procedural": [
+          60,
+          70
+        ],
+        "critical": [
+          20,
+          30
+        ]
+      }
+    }
+  }
+}

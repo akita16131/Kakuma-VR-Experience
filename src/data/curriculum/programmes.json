@@ -1,0 +1,472 @@
+{
+  "_source": {
+    "units": "TVET CDACC, Provisional Master Timetable, November–December 2025 assessment series (portal.tvetcdacc.go.ke timetable report, printed 23 Oct 2025), https://tvetcdacc.go.ke/wp-content/uploads/2025/10/Provisional-Master-Timetable_compressed.pdf. Unit codes and titles are copied exactly as published; codes ending /B are curriculum cycle 2 (current modular curricula), /A or no suffix cycle 1.",
+    "qualifications": "TVET CDACC, CBET Occupational Standards and Curricula developed (list), https://tvetcdacc.go.ke/wp-content/uploads/2023/10/CBET-Occupational-Standards-and-Curricula.pdf",
+    "note": "The full CDACC curricula (learning outcomes, hours, credit factors) are sold by CDACC and not published. Learning outcomes in this app are written for the Kakuma trainer and marked verified:false until an instructor checks them against the institute's copy of the curriculum.",
+    "nita": "The NITA grade shown per programme is the app's approximate pairing for revision purposes (Level 4 ~ Grade III, Level 5 ~ Grade II), not an official equivalence. NITA trade testing: https://www.nita.go.ke/our-services/trade-testing.html"
+  },
+  "programmes": [
+    {
+      "id": "wel-4",
+      "trade": "welding",
+      "level": 4,
+      "title": "Welding Level 4 (Manual Metal Arc and Gas Metal Arc Welding)",
+      "cdaccName": "Welding (Manual Metal Arc and Gas Metal Arc Welding), Level 4",
+      "redSeal": "welder",
+      "units": [
+        {
+          "code": "ENG/OS/WEF/BC/01/4/B",
+          "title": "Apply Digital Literacy",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/WEF/BC/02/4/B",
+          "title": "Apply Workplace Essential Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/01/4/B",
+          "title": "Apply Engineering Mathematics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/02/4/B",
+          "title": "Perform Workshop Processes",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/03/4/B",
+          "title": "Apply Technical Drawing",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/04/4/B",
+          "title": "Apply Scientific Principles",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/01/4/B",
+          "title": "Perform Manual Arc (Stick) Welding",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/02/4/B",
+          "title": "Perform Gas Welding",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WAG/CR/02/4/A",
+          "title": "Perform Gas Metal Arc Welding",
+          "kind": "core",
+          "note": "cycle 1 unit of the MMA and GMA option; kept because this option's name includes GMAW"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/03/4/B",
+          "title": "Industrial Attachment",
+          "kind": "core"
+        }
+      ],
+      "nitaComparable": "Welding/Fabrication Grade III"
+    },
+    {
+      "id": "wef-5",
+      "trade": "welding",
+      "level": 5,
+      "title": "Welding and Fabrication Level 5",
+      "cdaccName": "Welding and Fabrication, Level 5",
+      "redSeal": "welder",
+      "units": [
+        {
+          "code": "ENG/OS/WEF/BC/01/5/B",
+          "title": "Apply Digital Literacy",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/WEF/BC/02/5/B",
+          "title": "Apply Communication Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/WEF/BC/03/5/B",
+          "title": "Apply Work Ethics and Practices",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/WEF/BC/04/5/B",
+          "title": "Apply Entrepreneurial Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/01/5/B",
+          "title": "Apply Technical Drawing",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/02/5/B",
+          "title": "Apply Basic Mathematics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/03/5/B",
+          "title": "Perform Science Calculations and Electricity Basics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CC/04/5/B",
+          "title": "Apply Estimation and Costing",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/01/5/B",
+          "title": "Fabricate Products and Structures",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/02/5/B",
+          "title": "Perform Soldering and Gas Welding",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/03/5/B",
+          "title": "Perform Manual Metal Arc Welding",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/04/5/B",
+          "title": "Perform Gas Metal Arc Welding (GMAW)",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/05/5/B",
+          "title": "Perform Tungsten Inert Gas (TIG) Welding",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/06/5/B",
+          "title": "Perform Spot and Seam Resistance Welding",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/WEF/CR/07/5/B",
+          "title": "Perform Weld Testing",
+          "kind": "core"
+        }
+      ],
+      "nitaComparable": "Welding/Fabrication Grade II"
+    },
+    {
+      "id": "aut-4",
+      "trade": "motor",
+      "level": 4,
+      "title": "Automotive Technology Level 4",
+      "cdaccName": "Automotive Technology, Level 4",
+      "redSeal": "ast",
+      "units": [
+        {
+          "code": "ENG/OS/AUT/BC/1/4/B",
+          "title": "Apply Digital Literacy",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/AUT/BC/2/4/B",
+          "title": "Apply Workplace Essential Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/1/4/B",
+          "title": "Prepare and Interpret Applied Geometry Drawings",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/2/4/B",
+          "title": "Apply Basic Mathematics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/3/4/B",
+          "title": "Apply Basic Science Principles",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/4/4/B",
+          "title": "Perform Workshop Technology Applications",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/5/4/B",
+          "title": "Maintain Workshop Tools, Equipment and Measuring Devices",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/1/4/B",
+          "title": "Perform Vehicle Basic Maintenance",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/2/4/B",
+          "title": "Service and Repair Vehicle Engine",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/3/4/B",
+          "title": "Service and Repair Vehicle Fuel System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/4/4/B",
+          "title": "Service Vehicle Steering and Suspension Systems",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/5/4/B",
+          "title": "Service Vehicle Braking System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/6/4/B",
+          "title": "Service Vehicle Electrical Systems",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/7/4/B",
+          "title": "Industrial Attachment",
+          "kind": "core"
+        }
+      ],
+      "nitaComparable": "Motor Vehicle Mechanics Grade III"
+    },
+    {
+      "id": "aut-5",
+      "trade": "motor",
+      "level": 5,
+      "title": "Automotive Technology Level 5",
+      "cdaccName": "Automotive Technology, Level 5",
+      "redSeal": "ast",
+      "units": [
+        {
+          "code": "ENG/OS/AUT/BC/01/5/B",
+          "title": "Apply Digital Literacy",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/AUT/BC/02/5/B",
+          "title": "Apply Communication Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/AUT/BC/03/5/B",
+          "title": "Apply Work Ethics and Practices",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/AUT/BC/04/5/B",
+          "title": "Apply Entrepreneurial Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/01/5/B",
+          "title": "Prepare and Interpret Technical Drawing",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/02/5/B",
+          "title": "Apply Engineering Mathematics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/03/5/B",
+          "title": "Apply Automotive Engineering Science Principles",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CC/04/5/B",
+          "title": "Apply Workshop Technology Principles",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/01/5/B",
+          "title": "Perform Vehicle Basic Maintenance",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/02/5/B",
+          "title": "Service and Repair Vehicle Engine Parts",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/03/5/B",
+          "title": "Service Vehicle Fuel System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/04/5/B",
+          "title": "Service Vehicle Transmission Systems",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/05/5/B",
+          "title": "Service Vehicle Steering System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/06/5/B",
+          "title": "Service Vehicle Suspension System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/07/5/B",
+          "title": "Service Vehicle Braking System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/08/5/B",
+          "title": "Service Vehicle Electrical Systems",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/09/5/B",
+          "title": "Perform Vehicle Body Works",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/AUT/CR/10/5/B",
+          "title": "Industrial Attachment",
+          "kind": "core"
+        }
+      ],
+      "nitaComparable": "Motor Vehicle Mechanics Grade II"
+    },
+    {
+      "id": "ei-4",
+      "trade": "electrical",
+      "level": 4,
+      "title": "Electrical Installation Level 4",
+      "cdaccName": "Electrical Installation, Level 4",
+      "redSeal": "ce",
+      "units": [
+        {
+          "code": "ENG/OS/EI/BC/01/4/B",
+          "title": "Apply Digital Literacy",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/EI/BC/02/4/B",
+          "title": "Apply Workplace Essential Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/EI/CC/01/4/B",
+          "title": "Apply Engineering Mathematics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CC/02/4/B",
+          "title": "Apply Workshop Processes",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CC/03/4/B",
+          "title": "Apply Electrical Principles",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CC/04/4/B",
+          "title": "Prepare and Interpret Technical Drawing",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CR/01/4/B",
+          "title": "Perform Electrical Installation",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/EI/CR/02/4/B",
+          "title": "Perform Testing of Electrical Installation",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/EI/CR/03/4/B",
+          "title": "Perform Electrical System Breakdown Maintenance",
+          "kind": "core"
+        }
+      ],
+      "nitaComparable": "Electrical Installation (Wireman) Grade III"
+    },
+    {
+      "id": "ei-5",
+      "trade": "electrical",
+      "level": 5,
+      "title": "Electrical Installation Level 5",
+      "cdaccName": "Electrical Installation, Level 5",
+      "redSeal": "ce",
+      "units": [
+        {
+          "code": "ENG/OS/EI/BC/01/5/B",
+          "title": "Apply Digital Literacy",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/EI/BC/02/5/B",
+          "title": "Apply Communication Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/EI/BC/03/5/B",
+          "title": "Apply Work Ethics and Practices",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/EI/BC/04/5/B",
+          "title": "Apply Entrepreneurial Skills",
+          "kind": "basic"
+        },
+        {
+          "code": "ENG/OS/EI/CC/01/5/B",
+          "title": "Apply Engineering Mathematics",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CC/02/5/B",
+          "title": "Apply Electrical Principles",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CC/03/5/B",
+          "title": "Apply Workshop Processes",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CC/04/5/B",
+          "title": "Prepare and Interpret Technical Drawing",
+          "kind": "common"
+        },
+        {
+          "code": "ENG/OS/EI/CR/01/5/B",
+          "title": "Plan Electrical Installation Work",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/EI/CR/02/5/B",
+          "title": "Perform Electrical Installation",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/EI/CR/03/5/B",
+          "title": "Perform Testing of Electrical Installation",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/EI/CR/04/5/B",
+          "title": "Maintain Electrical Installation System",
+          "kind": "core"
+        },
+        {
+          "code": "ENG/OS/EI/CR/05/5/B",
+          "title": "Perform Electrical System Breakdown Maintenance",
+          "kind": "core"
+        }
+      ],
+      "nitaComparable": "Electrical Installation (Wireman) Grade II"
+    }
+  ]
+}

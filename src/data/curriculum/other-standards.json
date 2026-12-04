@@ -1,0 +1,42 @@
+{
+  "cwb": {
+    "name": "Canadian Welding Bureau (CWB Group) welder qualification",
+    "url": "https://www.cwbgroup.org/services/certification/welder-qualification-testing",
+    "read": "2026-12-04",
+    "standards": ["CSA W47.1", "CSA W47.2", "CSA W55.3", "CSA W186"],
+    "facts": [
+      "People welding certain products, buildings and bridge structures in Canada must be qualified by the CWB and work for a company certified under CSA W47.1, W47.2, W55.3 or W186.",
+      "Qualification is by a practical test witnessed by a CWB representative, at the employer or a CWB Accredited Test Centre; all tests are in person.",
+      "Transferable classifications: FW, fillet and tack welds; S, full thickness welded from both sides (with or without back gouging) or one side with backing, also qualifies FW; T, full thickness from one side without backing, also qualifies S and FW.",
+      "Most qualifications are valid for two years while employed by a CWB-certified company; a failed test may be retaken within 90 days; a lapsed qualification can be check-tested from 90 days before to 90 days after expiry.",
+      "Common processes: SMAW, FCAW and MCAW, GMAW, SAW, GTAW, ESW and EGW; welders are usually tested on the company's approved WPS/WPDS."
+    ],
+    "appRelevance": "The trainer practises SMAW technique and the fillet (FW) joint. A CWB qualification itself always needs a witnessed test plate and a certified employer; the app cannot issue or replace it."
+  },
+  "nita": {
+    "name": "National Industrial Training Authority (Kenya), Government Trade Test",
+    "url": "https://www.nita.go.ke/our-services/trade-testing.html",
+    "read": "2026-12-04",
+    "facts": [
+      "NITA is mandated under the Industrial Training Act Cap. 237 (amended 2011) to test and certify artisans and apprentices.",
+      "A trade test gives a working technical drawing of what the candidate must produce; papers are set and moderated by panels of qualified examiners.",
+      "Grades I, II and III. Testing sessions: April (Grades I, II and III; booking 2 January to 2 March), August (Grades II and I), December (Grade III, the largest series, about 39,000 candidates a year).",
+      "Testing takes place at more than 500 approved testing centres; replacement of a lost certificate costs KSh 5,000."
+    ],
+    "appRelevance": "The app's practice tasks mirror the trade-test format (make a job to a drawing); the test itself is taken at a NITA centre."
+  },
+  "cdacc": {
+    "name": "TVET Curriculum Development, Assessment and Certification Council (Kenya)",
+    "urls": [
+      "https://tvetcdacc.go.ke/wp-content/uploads/2025/10/Provisional-Master-Timetable_compressed.pdf",
+      "https://tvetcdacc.go.ke/wp-content/uploads/2023/10/CBET-Occupational-Standards-and-Curricula.pdf",
+      "https://www.tvetcdacc.go.ke/wp-content/uploads/2023/07/RECOGNITION-OF-PRIOR-LEARNING-IN-KENYA_Framework-1-June-2021-1.pdf"
+    ],
+    "read": "2026-12-04",
+    "facts": [
+      "CBET qualifications are made of basic, common and core units; each unit is assessed separately (the November 2025 timetable allots 2 hours per Level 4 unit and 3 hours per Level 5 and 6 unit for the written assessment tool).",
+      "Kenya has a national Recognition of Prior Learning (RPL) framework (2021) for skills learned outside formal training."
+    ],
+    "appRelevance": "The app maps every lesson and practice task to a CDACC unit code and keeps evidence an assessor can use, including for RPL. Certification itself is by CDACC assessment."
+  }
+}
