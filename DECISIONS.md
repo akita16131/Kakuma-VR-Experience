@@ -306,3 +306,11 @@ instructors could never confirm their address; with the owner's approval as the 
 chose to turn email confirmation off. The web build's LittleFS estimate was made informational:
 the web build splits lessons per unit for phones and is never flashed, and the core's own build is
 checked by `pack-esp.mjs`.
+
+**D42. The phone header: one row of icons, no sideways scrolling.** Adding the Class icon made the
+top navigation 40 px wider than a 412 px phone, so every page scrolled sideways (in Arabic the
+overflow fell on the visible side, which is how it was noticed). On screens up to 480 px the icons
+stay on one row at 44 px (still a large target), the language box gives up width first, the theme
+switch is left to Settings, and the header scrolls away with the page instead of staying fixed. An
+end-to-end test now fails if any main page is wider than the screen, in any of the four drafted
+languages, at 412 and 360 px; it fails on the old stylesheet.

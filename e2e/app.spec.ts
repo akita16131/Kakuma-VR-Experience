@@ -376,3 +376,26 @@ test.describe('offline PWA', () => {
     await context.setOffline(false);
   });
 });
+
+test.describe('layout', () => {
+  test('no page scrolls sideways, in any language (a narrow phone too)', async ({ page }, info) => {
+    if (info.project.name !== 'phone') test.skip();
+    const pages = ['#/', '#/learn', '#/learn/p/wel-4', '#/learn/l/smaw-4/6-defects', '#/class', '#/progress', '#/instructor', '#/settings', '#/device'];
+    const errors = await open(page, '#/');
+    for (const width of [412, 360]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const lang of ['en', 'sw', 'fr', 'ar']) {
+        await page.goto('/#/');
+        await page.getByTestId('lang').selectOption(lang);
+        await expect(page.locator('html')).toHaveAttribute('lang', lang);
+        for (const h of pages) {
+          await page.goto('/' + h);
+          await page.waitForTimeout(300);
+          const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+          expect(extra, `${h} in ${lang} at ${width} px is ${extra} px too wide`).toBeLessThanOrEqual(0);
+        }
+      }
+    }
+    expect(errors).toEqual([]);
+  });
+});

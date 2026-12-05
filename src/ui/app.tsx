@@ -129,7 +129,7 @@ export function App() {
               <option value={l.code}>{l.name}</option>
             ))}
           </select>
-          <button class="icon-btn" onClick={() => void saveSettings({ theme: st.settings.theme === 'sun' ? 'workshop' : 'sun' })} aria-label={t('settings.theme')} title={t(st.settings.theme === 'sun' ? 'theme.workshop' : 'theme.sun')} data-testid="theme">
+          <button class="icon-btn theme-btn" onClick={() => void saveSettings({ theme: st.settings.theme === 'sun' ? 'workshop' : 'sun' })} aria-label={t('settings.theme')} title={t(st.settings.theme === 'sun' ? 'theme.workshop' : 'theme.sun')} data-testid="theme">
             <Icon name={st.settings.theme === 'sun' ? 'moon' : 'sun'} />
           </button>
         </nav>

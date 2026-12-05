@@ -122,6 +122,39 @@ main {
   display: flex;
   gap: 0.25rem;
   align-items: center;
+  /* never wider than the screen: on a narrow phone the buttons wrap instead of pushing the page sideways */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 480px) {
+  /* on a phone the header scrolls away with the page (two or three rows would take too much of
+     the screen) and the nav keeps to one row: the language box gives up width first */
+  .top {
+    position: static;
+  }
+  .nav {
+    gap: 0.1rem;
+    flex-wrap: nowrap;
+    width: 100%;
+  }
+  .nav a,
+  .nav .icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    flex: none;
+  }
+  .lang {
+    min-height: 44px;
+    flex: 1 1 5rem;
+    min-width: 4.5rem;
+    max-width: 8rem;
+  }
+  /* the theme switch is also in Settings; on a phone the header keeps to two rows */
+  .nav .theme-btn {
+    display: none;
+  }
 }
 .nav a,
 .icon-btn {
