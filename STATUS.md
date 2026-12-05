@@ -17,7 +17,8 @@ not been built yet._
 | 10. End-to-end tests, screenshots, performance, docs | done |
 | C1. Curriculum research (CDACC, Red Seal, CWB, NITA, Kenya RPL) with sources | done: `docs/curriculum/sources.md` |
 | C2–C3. Courses: programmes → units → lessons, unit tests, Red Seal-style practice exams, practical logbook with sign-off, Portfolio of Evidence | done |
-| C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); schema installed on the project; the owner approval screen is in the app; **waiting for anonymous sign-ins and the owner account** (below) |
+| C4. Online classes (Supabase): class codes, instructor accounts, sync, assignments, messages | code done and tested (RLS on local PostgreSQL, sync against a fake server, UI with a stubbed server); live on the project: schema installed, anonymous sign-in on, owner approval screen in the app; access rules checked against the real server (learners isolated, no forging or self-promotion) |
+| D. Look and Academy | new design (light and workshop themes, labelled navigation, phone tab bar, 3D workshop table); Academy introduction of six levels in en, sw, fr, ar; checked by an end-to-end test |
 | C5. Lesson content | **done in English for all 79 units** of the six programmes (101 lessons, 294 questions); the whole Level 4 unit "Perform Manual Arc (Stick) Welding" and the workplace-safety and safe-isolation lessons are also in Kiswahili, French and Arabic, and the wheels and torque lesson in Kiswahili, all as machine drafts; other lessons show in English with a note |
 
 ## Deliverables
@@ -64,14 +65,9 @@ Electrician 47; each practice exam shows what share of the real blueprint they c
 
 ## Needs a person
 
-1. Supabase (the schema is in; GitHub Pages is live at
-   https://akita16131.github.io/Kakuma-VR-Experience/): turn on anonymous sign-ins and turn off
-   email confirmation (Authentication › Sign In / Providers), sign up on the Class page, and make
-   that account the owner with the SQL at the end of `supabase/schema.sql`. Then approve
-   instructors on the Class page.
-2. Re-run `supabase/schema.sql` after each update of it (it is safe to run again).
-3. Build a core, flash it, record the `HEAP free=` line and run the checks in
+1. Re-run `supabase/schema.sql` after each update of it (it is safe to run again).
+2. Build a core, flash it, record the `HEAP free=` line and run the checks in
    [calibration.md](docs/calibration.md) and [limitations.md](docs/limitations.md) section 1.
-4. Native-speaker review of the Kiswahili, French and Arabic drafts; a Turkana translation.
-5. An instructor's review of the targets marked `verified: false` and the competency thresholds;
+3. Native-speaker review of the Kiswahili, French and Arabic drafts; a Turkana translation.
+4. An instructor's review of the targets marked `verified: false` and the competency thresholds;
    the institute's unit codes.

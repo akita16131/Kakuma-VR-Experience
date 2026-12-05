@@ -722,6 +722,27 @@
     "class.acct.refused": "non approuvé",
     "class.approve": "Approuver",
     "class.refuse": "Refuser",
-    "class.withdraw": "Retirer l'approbation"
+    "class.withdraw": "Retirer l'approbation",
+    "nav.main": "Principal",
+    "academy.kicker": "Commencez ici",
+    "academy.title": "Académie",
+    "academy.subtitle": "Six niveaux courts : le fonctionnement, la sécurité, le formateur, le poste de soudage et votre première soudure. Ensuite, choisissez votre formation.",
+    "academy.complete": "Académie terminée. Poursuivez votre formation, ou entraînez-vous ci-dessous.",
+    "academy.progress": "{done} niveaux sur {total} terminés",
+    "academy.begin": "Commencer",
+    "academy.continue": "Continuer",
+    "academy.level": "Niveau {n}",
+    "academy.state.done": "Terminé",
+    "academy.state.next": "Ouvert",
+    "academy.state.locked": "Terminez le niveau précédent pour débloquer",
+    "academy.l.welcome": "Bienvenue",
+    "academy.l.safety": "La sécurité d'abord",
+    "academy.l.trainer": "Le formateur",
+    "academy.l.station": "Le poste de soudage",
+    "academy.l.first-weld": "Votre première soudure",
+    "academy.l.path": "Choisir sa formation",
+    "home.practice": "S'entraîner avec le formateur",
+    "home.setup": "Apprenant et connexion",
+    "academy.levelDone": "Niveau terminé"
   }
 }

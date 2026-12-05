@@ -314,3 +314,18 @@ stay on one row at 44 px (still a large target), the language box gives up width
 switch is left to Settings, and the header scrolls away with the page instead of staying fixed. An
 end-to-end test now fails if any main page is wider than the screen, in any of the four drafted
 languages, at 412 and 360 px; it fails on the old stylesheet.
+
+**D43. A calmer look, and an Academy to start in.** The interface had a 2 px black border on every
+box, boxes inside boxes, and grey on grey; the 3D scenes floated in a flat grey void, and blue and
+orange tool parts turned purple and green under the cool arc light. Now: white cards with hairline
+borders and soft shadows on a paper-coloured page (light theme), or charcoal panels with a cyan
+accent (dark "workshop" theme, after the competitor screenshot the user supplied); small uppercase
+section labels; one accent colour; controls keep a visible outline and status keeps its shape and
+word; body text contrast stays at 7:1 or more for sunlit workshops. Navigation has words as well
+as icons on wide screens and is a bottom tab bar on phones. The scenes sit on a perforated
+fixture table on a blue frame in front of a lit workshop wall, all procedural (no image files, so
+nothing extra on the core's flash). New learners start in the **Academy**: six short levels
+(welcome, safety, the trainer, the welding station, a first weld in the simulator, choosing a
+course) that open one after another, as in commercial simulators. A locked level's lesson is still
+reachable by link: the lock guides, it does not hide content. The Academy lessons are in English,
+Kiswahili, French and Arabic, using each interface's own button words.

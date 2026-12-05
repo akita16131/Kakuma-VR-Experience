@@ -722,6 +722,27 @@
     "class.acct.refused": "hajaidhinishwa",
     "class.approve": "Idhinisha",
     "class.refuse": "Kataa",
-    "class.withdraw": "Ondoa idhini"
+    "class.withdraw": "Ondoa idhini",
+    "nav.main": "Kuu",
+    "academy.kicker": "Anza hapa",
+    "academy.title": "Akademia",
+    "academy.subtitle": "Ngazi sita fupi: jinsi inavyofanya kazi, usalama, kifaa cha mafunzo, kituo cha kulehemu na weld yako ya kwanza. Kisha chagua kozi yako.",
+    "academy.complete": "Akademia imekamilika. Endelea na kozi yako, au fanya mazoezi kwenye kifaa cha mafunzo hapa chini.",
+    "academy.progress": "Ngazi {done} kati ya {total} zimekamilika",
+    "academy.begin": "Anza",
+    "academy.continue": "Endelea",
+    "academy.level": "Ngazi {n}",
+    "academy.state.done": "Imekamilika",
+    "academy.state.next": "Iko wazi sasa",
+    "academy.state.locked": "Kamilisha ngazi iliyotangulia ili kufungua",
+    "academy.l.welcome": "Karibu",
+    "academy.l.safety": "Usalama kwanza",
+    "academy.l.trainer": "Kifaa cha mafunzo",
+    "academy.l.station": "Kituo cha kulehemu",
+    "academy.l.first-weld": "Weld yako ya kwanza",
+    "academy.l.path": "Chagua kozi yako",
+    "home.practice": "Mazoezi kwenye kifaa cha mafunzo",
+    "home.setup": "Mwanafunzi na muunganisho",
+    "academy.levelDone": "Ngazi imekamilika"
   }
 }

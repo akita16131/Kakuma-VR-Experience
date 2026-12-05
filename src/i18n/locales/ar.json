@@ -722,6 +722,27 @@
     "class.acct.refused": "غير موافَق عليه",
     "class.approve": "موافقة",
     "class.refuse": "رفض",
-    "class.withdraw": "سحب الموافقة"
+    "class.withdraw": "سحب الموافقة",
+    "nav.main": "الرئيسية",
+    "academy.kicker": "ابدأ من هنا",
+    "academy.title": "الأكاديمية",
+    "academy.subtitle": "ستة مستويات قصيرة: كيف يعمل التطبيق، والسلامة، والمدرّب، ومحطة اللحام، وأول لحام لك. ثم اختر دورتك.",
+    "academy.complete": "اكتملت الأكاديمية. تابع دورتك، أو تدرّب على المدرّب في الأسفل.",
+    "academy.progress": "أُنجز {done} من {total} مستويات",
+    "academy.begin": "ابدأ",
+    "academy.continue": "تابع",
+    "academy.level": "المستوى {n}",
+    "academy.state.done": "منجز",
+    "academy.state.next": "مفتوح الآن",
+    "academy.state.locked": "أكمل المستوى السابق لفتحه",
+    "academy.l.welcome": "مرحبًا",
+    "academy.l.safety": "السلامة أولًا",
+    "academy.l.trainer": "المدرّب",
+    "academy.l.station": "محطة اللحام",
+    "academy.l.first-weld": "أول لحام لك",
+    "academy.l.path": "اختر دورتك",
+    "home.practice": "التدرّب على المدرّب",
+    "home.setup": "المتدرّب والاتصال",
+    "academy.levelDone": "أنجزت المستوى"
   }
 }

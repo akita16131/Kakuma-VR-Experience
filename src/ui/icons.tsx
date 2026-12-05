@@ -1,5 +1,11 @@
 /** Inline SVG icons (stroke style, 24×24). Icon-led UI works before translations are verified. */
 const P: Record<string, string> = {
+  home: 'M3 11 12 3l9 8M5 9.5V21h5v-6h4v6h5V9.5',
+  shield: 'M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5zM8.5 12l2.5 2.5 4.5-5',
+  station: 'M4 21V9h16v12M4 13h16M8 9V5h8v4M9 17h2M13 17h2',
+  path: 'M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17h6a3 3 0 0 0 0-6h-2a3 3 0 0 1 0-6h6',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+  spark: 'M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8',
   weld: 'M13 2 4 14h7l-1 8 9-12h-7z',
   torque: 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z',
   tester: 'M9 2v6l-4 8a3 3 0 0 0 2.7 4h8.6a3 3 0 0 0 2.7-4l-4-8V2M8 2h8M10 14h4',

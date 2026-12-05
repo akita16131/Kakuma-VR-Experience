@@ -22,9 +22,19 @@ Some phones warn that the KAKUMA network has no internet: choose to stay connect
 
 ## For learners
 
+### Start in the Academy
+
+Home opens with the **Academy**: six short levels that open one after another (welcome, safety
+first, the trainer, the welding station, your first weld, choosing your course). **Begin** or
+**Continue** takes you to the next one; each level is a short lesson with a few questions, and
+finishing it brings you back to Home with the next level open.
+
+On a phone the pages are in the bar at the bottom of the screen (Home, Learn, Class, Progress,
+Instructor, Settings); on a laptop they are at the top.
+
 ### Pick yourself and a connection
 
-On **Home**, tap your name (the instructor adds names). Under *Connection to the trainer* tap one:
+On **Home**, in the side column, tap your name (the instructor adds names). Under *Trainer connection* tap one:
 
 - **Core by Bluetooth**: the browser lists nearby cores; pick `KAKUMA-CORE-xxxx`.
 - **Core by Wi-Fi**: chosen for you when the page came from the core.

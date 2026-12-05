@@ -98,6 +98,29 @@ test.describe('courses', () => {
   });
 });
 
+test.describe('academy', () => {
+  test('a new learner starts at level 1; finishing it opens level 2', async ({ page }, info) => {
+    const errors = await open(page, '#/');
+    const level = (id: string) => page.getByTestId('level-' + id);
+    await expect(level('welcome')).toHaveAttribute('data-state', 'next');
+    await expect(level('safety')).toHaveAttribute('data-state', 'locked');
+    await expect(level('path')).toHaveAttribute('data-state', 'locked');
+    await shot(page, info, 'home-academy');
+    await page.getByTestId('academy-continue').click();
+    await expect(page.getByTestId('lesson')).toContainText('Welcome to the academy');
+    await shot(page, info, 'academy-lesson');
+    await page.getByTestId('lesson-done').click();
+    await expect(page.getByTestId('home')).toBeVisible();
+    await expect(level('welcome')).toHaveAttribute('data-state', 'done');
+    await expect(level('safety')).toHaveAttribute('data-state', 'next');
+    await expect(level('trainer')).toHaveAttribute('data-state', 'locked');
+    // the continue button now leads to level 2
+    await page.getByTestId('academy-continue').click();
+    await expect(page.getByTestId('lesson')).toContainText('Safety first');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('online class (server stubbed)', () => {
   test('a learner joins with a code; their earlier work moves with them; sync runs', async ({ page }, info) => {
     const calls: string[] = [];

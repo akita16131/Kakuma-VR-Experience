@@ -18,6 +18,15 @@ import { ClassPage } from './pages/class';
 import { db } from '../store/db';
 import { Housing } from '../protocol/packets';
 
+const NAV = [
+  { page: 'home', href: '#/', icon: 'home', label: 'nav.home' },
+  { page: 'learn', href: '#/learn', icon: 'grad', label: 'nav.learn' },
+  { page: 'class', href: '#/class', icon: 'users', label: 'nav.class' },
+  { page: 'progress', href: '#/progress', icon: 'chart', label: 'nav.progress' },
+  { page: 'instructor', href: '#/instructor', icon: 'lock', label: 'nav.instructor' },
+  { page: 'settings', href: '#/settings', icon: 'gear', label: 'nav.settings' },
+];
+
 function ConnChip() {
   const st = app.use();
   const f = st.frame;
@@ -98,40 +107,33 @@ export function App() {
           <span>{t('app.name')}</span>
         </a>
         <ConnChip />
-        <nav class="nav">
-          <a href="#/learn" class={page === 'learn' ? 'on' : ''} aria-label={t('nav.learn')} title={t('nav.learn')} data-testid="nav-learn">
-            <Icon name="grad" />
-          </a>
-          <a href="#/class" class={page === 'class' ? 'on' : ''} aria-label={t('nav.class')} title={t('nav.class')} data-testid="nav-class">
-            <Icon name="users" />
-          </a>
-          <a href="#/progress" class={page === 'progress' ? 'on' : ''} aria-label={t('nav.progress')} title={t('nav.progress')}>
-            <Icon name="chart" />
-          </a>
-          <a href="#/instructor" class={page === 'instructor' ? 'on' : ''} aria-label={t('nav.instructor')} title={t('nav.instructor')} data-testid="nav-instructor">
-            <Icon name="lock" />
-          </a>
-          <a href="#/settings" class={page === 'settings' ? 'on' : ''} aria-label={t('nav.settings')} title={t('nav.settings')} data-testid="nav-settings">
-            <Icon name="gear" />
-          </a>
-          <select
-            class="lang"
-            value={st.settings.lang}
-            onChange={async (e) => {
-              const code = (e.target as HTMLSelectElement).value as LangCode;
-              await setLang(code);
-              await saveSettings({ lang: code });
-            }}
-            aria-label={t('settings.language')}
-            data-testid="lang"
-          >
-            {LANGS.map((l) => (
-              <option value={l.code}>{l.name}</option>
-            ))}
-          </select>
-          <button class="icon-btn theme-btn" onClick={() => void saveSettings({ theme: st.settings.theme === 'sun' ? 'workshop' : 'sun' })} aria-label={t('settings.theme')} title={t(st.settings.theme === 'sun' ? 'theme.workshop' : 'theme.sun')} data-testid="theme">
-            <Icon name={st.settings.theme === 'sun' ? 'moon' : 'sun'} />
-          </button>
+        <div class="top-tools">
+            <select
+              class="lang"
+              value={st.settings.lang}
+              onChange={async (e) => {
+                const code = (e.target as HTMLSelectElement).value as LangCode;
+                await setLang(code);
+                await saveSettings({ lang: code });
+              }}
+              aria-label={t('settings.language')}
+              data-testid="lang"
+            >
+              {LANGS.map((l) => (
+                <option value={l.code}>{l.name}</option>
+              ))}
+            </select>
+            <button class="icon-btn theme-btn" onClick={() => void saveSettings({ theme: st.settings.theme === 'sun' ? 'workshop' : 'sun' })} aria-label={t('settings.theme')} title={t(st.settings.theme === 'sun' ? 'theme.workshop' : 'theme.sun')} data-testid="theme">
+              <Icon name={st.settings.theme === 'sun' ? 'moon' : 'sun'} />
+            </button>
+        </div>
+        <nav class="nav" aria-label={t('nav.main')}>
+          {NAV.map((n) => (
+            <a href={n.href} class={page === n.page || (n.page === 'home' && !page) ? 'on' : ''} aria-label={t(n.label)} title={t(n.label)} data-testid={'nav-' + n.page}>
+              <Icon name={n.icon} />
+              <span class="nav-label">{t(n.label)}</span>
+            </a>
+          ))}
         </nav>
       </header>
       {!st.settings.seenIntro && page !== 'about' && (

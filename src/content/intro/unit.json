@@ -1,0 +1,18 @@
+{
+  "id": "intro",
+  "codes": [],
+  "title": "Academy: getting started",
+  "level": 0,
+  "status": "draft",
+  "verified": false,
+  "summary": "Start here. How the academy works, staying safe in a workshop, the trainer and its simulator, the welding station, your first weld, and choosing a course.",
+  "outcomes": [
+    { "id": "lo1", "text": "Explain how the courses, the trainer and the qualification fit together" },
+    { "id": "lo2", "text": "Follow the basic safety rules of a technical workshop" },
+    { "id": "lo3", "text": "Use the trainer: connect it, or practise with the emulator or by touch" },
+    { "id": "lo4", "text": "Name the parts of a stick-welding station and what each does" },
+    { "id": "lo5", "text": "Complete a first bead in the simulator and read its report" }
+  ],
+  "redSeal": [],
+  "practicals": []
+}

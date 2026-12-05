@@ -16,7 +16,7 @@ an optional **online class** (Supabase) syncs progress, assignments, messages an
 > emulator produces is labelled SIMULATED in the app and in every export. See
 > [STATUS.md](STATUS.md) and [docs/limitations.md](docs/limitations.md).
 
-![Weld report on a phone](docs/screenshots/phone-weld-report.png)
+![Home with the Academy](docs/screenshots/laptop-home-academy.png)
 
 ## Three ways to run it, one codebase
 

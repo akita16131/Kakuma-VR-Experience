@@ -362,18 +362,19 @@ function LessonView({ unitId, lessonId }: { unitId: string; lessonId: string }) 
   const finish = async () => {
     await db.recordLearning(learnerId, 'lesson', `${unitId}/${lessonId}`, unitId);
     setMarked(true);
-    navigate(next ? `#/learn/l/${unitId}/${next}` : '#/learn/u/' + unitId);
+    // the academy returns to Home after each level, where the next one opens
+    navigate(unitId === 'intro' ? '#/' : next ? `#/learn/l/${unitId}/${next}` : '#/learn/u/' + unitId);
   };
   return (
     <article class="learn lesson" data-testid="lesson">
-      <Head back={'#/learn/u/' + unitId} icon="book" title={l.title} />
+      <Head back={unitId === 'intro' ? '#/' : '#/learn/u/' + unitId} icon="book" title={l.title} />
       <p class="muted">
         {t('learn.lessonOf', { n: i + 1, of: ids.length })} · {t('learn.minutes', { n: l.minutes })}
         {l.lang !== lang() && <> · {t('learn.englishOnly')}</>}
       </p>
       <Blocks blocks={l.blocks} />
       <div class="actions">
-        <BigButton icon={next ? 'play' : 'check'} label={t(next ? 'learn.doneNext' : 'learn.doneUnit')} onClick={() => void finish()} disabled={marked} testid="lesson-done" />
+        <BigButton icon={next && unitId !== 'intro' ? 'play' : 'check'} label={t(unitId === 'intro' ? 'academy.levelDone' : next ? 'learn.doneNext' : 'learn.doneUnit')} onClick={() => void finish()} disabled={marked} testid="lesson-done" />
       </div>
     </article>
   );

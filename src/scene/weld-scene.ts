@@ -34,6 +34,7 @@ import {
 } from 'three';
 import type { SceneContent } from './host';
 import { glowTexture, mat, rulerTexture } from './materials';
+import { addWorkshop } from './workshop';
 import { quatFromTilt } from '../math/angles';
 import type { BeadBin } from '../domain/welding/bead';
 import { DEFECT_KINDS } from '../domain/welding/bead';
@@ -89,11 +90,8 @@ export class WeldScene implements SceneContent {
   ) {
     this.dRod = diameterMm;
     const s = this.scene;
-    s.background = new Color(0x22272d);
-    // bench
-    const bench = new Mesh(new BoxGeometry(520, 380, 20), mat.bench());
-    bench.position.set(100, 0, -14 - (joint === 'fillet' ? 4 : 6));
-    s.add(bench);
+    // the fixture table the coupon rests on, in the workshop
+    addWorkshop(s, { x: 100, y: 60, top: joint === 'fillet' ? -4 : -6 });
     if (joint === 'fillet') {
       const base = new Mesh(new BoxGeometry(200, 100, 4), mat.steel());
       base.position.set(100, -2, -2); // y ∈ [−52, 48]

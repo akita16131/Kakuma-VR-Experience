@@ -3,14 +3,14 @@
   "renderer": "SwiftShader (software WebGL)",
   "low": {
     "frames": 295,
-    "medianMs": 16.7,
-    "p95Ms": 33.3,
-    "fps": 59.9
+    "medianMs": 49.9,
+    "p95Ms": 83.2,
+    "fps": 20
   },
   "medium": {
     "frames": 295,
-    "medianMs": 33.4,
-    "p95Ms": 66.7,
-    "fps": 29.9
+    "medianMs": 83.4,
+    "p95Ms": 133.3,
+    "fps": 12
   }
 }

@@ -79,8 +79,8 @@ export const mat = {
   steel: () => new MeshStandardMaterial({ color: 0xa4a9af, map: steelTexture(), metalness: 0.55, roughness: 0.55 }),
   bench: () => new MeshStandardMaterial({ color: 0x3a3f45, metalness: 0.3, roughness: 0.8 }),
   handle: () => new MeshStandardMaterial({ color: 0x1f2a36, metalness: 0.1, roughness: 0.6 }),
-  core: () => new MeshStandardMaterial({ color: 0x2f5fa8, metalness: 0.1, roughness: 0.5 }),
-  housing: () => new MeshStandardMaterial({ color: 0xc8742a, metalness: 0.05, roughness: 0.7 }),
+  core: () => new MeshStandardMaterial({ color: 0x2a3038, metalness: 0.2, roughness: 0.45 }),
+  housing: () => new MeshStandardMaterial({ color: 0x1d5ca8, metalness: 0.15, roughness: 0.5 }),
   flux: (electrode: string) => new MeshStandardMaterial({ color: electrode === 'E7018' ? 0x8f8a7c : 0xc9b98f, roughness: 0.9 }),
   brass: () => new MeshStandardMaterial({ color: 0xb58a3a, metalness: 0.8, roughness: 0.35 }),
 };

@@ -721,6 +721,27 @@
     "class.acct.refused": "not approved",
     "class.approve": "Approve",
     "class.refuse": "Refuse",
-    "class.withdraw": "Withdraw approval"
+    "class.withdraw": "Withdraw approval",
+    "nav.main": "Main",
+    "academy.kicker": "Start here",
+    "academy.title": "Academy",
+    "academy.subtitle": "Six short levels: how it works, safety, the trainer, the welding station and your first weld. Then choose your course.",
+    "academy.complete": "Academy complete. Carry on with your course, or practise in the trainer below.",
+    "academy.progress": "{done} of {total} levels done",
+    "academy.begin": "Begin",
+    "academy.continue": "Continue",
+    "academy.level": "Level {n}",
+    "academy.state.done": "Done",
+    "academy.state.next": "Open now",
+    "academy.state.locked": "Complete the previous level to unlock",
+    "academy.l.welcome": "Welcome",
+    "academy.l.safety": "Safety first",
+    "academy.l.trainer": "The trainer",
+    "academy.l.station": "Welding station",
+    "academy.l.first-weld": "Your first weld",
+    "academy.l.path": "Choose your course",
+    "home.practice": "Practice in the trainer",
+    "home.setup": "Learner and connection",
+    "academy.levelDone": "Level done"
   }
 }

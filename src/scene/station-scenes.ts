@@ -5,7 +5,6 @@
 import {
   BoxGeometry,
   CanvasTexture,
-  Color,
   CylinderGeometry,
   Group,
   Mesh,
@@ -19,6 +18,7 @@ import {
   Vector3,
 } from 'three';
 import type { SceneContent } from './host';
+import { addWorkshop } from './workshop';
 import { mat } from './materials';
 import { boltPosition } from '../emulator/station';
 import { TERMINALS } from '../protocol/packets';
@@ -56,10 +56,7 @@ export class HubScene implements SceneContent {
 
   constructor() {
     const s = this.scene;
-    s.background = new Color(0x22272d);
-    const bench = new Mesh(new BoxGeometry(600, 400, 20), mat.bench());
-    bench.position.set(0, 0, -10);
-    s.add(bench);
+    addWorkshop(s, { x: 0, y: 0, top: 0, w: 1000, d: 700 });
     const disc = new Mesh(new CylinderGeometry(90, 90, 20, 64), mat.steel());
     disc.rotation.x = Math.PI / 2;
     disc.position.z = 10;
@@ -131,10 +128,7 @@ export class DeskScene implements SceneContent {
 
   constructor() {
     const s = this.scene;
-    s.background = new Color(0x22272d);
-    const bench = new Mesh(new BoxGeometry(600, 400, 20), mat.bench());
-    bench.position.set(0, 0, -10);
-    s.add(bench);
+    addWorkshop(s, { x: 0, y: 0, top: 0, w: 1000, d: 700 });
     const desk = new Mesh(new BoxGeometry(170, 70, 40), new MeshStandardMaterial({ color: 0xd9d4c4, roughness: 0.8 }));
     desk.position.set(0, 0, 20);
     s.add(desk);
